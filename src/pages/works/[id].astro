@@ -83,7 +83,8 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       {w.id === 'avengers-doomsday' && <section class="brief" id="guide">
         <b>中国内地 · {w.releaseDateCN} 上映</b>
         <h2>从《终局之战》接上复联 5</h2>
-        <p>不涉及本片结局。展开下方问题会看到前作剧情。</p>
+        <a class="explore-link" href="#after">观后回顾与资料来源 ↓</a>
+        <p>以下问答涉及前作剧情。看完本片可直接查看结局回顾。</p>
         <Guard works={['falcon-winter-soldier','loki','doctor-strange-2','fantastic-four-1','deadpool-3']} prompt="涉及前作剧情">
         {[
           ['谁接过了美国队长的盾牌？','史蒂夫把盾牌交给了山姆。山姆一度将它交给博物馆，直到亲眼看到约翰·沃克如何使用它，才决定亲自承担这份责任。','falcon-winter-soldier'],
@@ -94,21 +95,22 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
         </Guard>
       </section>}
       <section class="wd-section">
-        <h2>剧情导读</h2>
-        {branches.map(e=><a class="explore-link" href={pageUrl('multiverse/?event='+e[0])}>时间线 · {e[1]} ↗</a>)}
+        <h2>{w.releaseStatus==='upcoming'?'前瞻 · 公开信息':'剧情导读 · 编辑整理'}</h2>
+        {branches.filter(e=>e[0]!=='battleworld').map(e=><a class="explore-link" href={pageUrl('multiverse/?event='+e[0])}>时间线 · {e[1]} ↗</a>)}
         <p set:html={enrichText(w.summary)}></p>
         {w.overview && (
           <div class="wd-overview">
-            <b>剧情简介</b>
+            <b><a href={`https://www.themoviedb.org/${isSeries(w)?'tv':'movie'}/${w.tmdbId}`}>TMDB 简介 ↗</a></b>
             <p set:html={enrichText(w.overview)}></p>
           </div>
         )}
       </section>
 
+      {Object.values(conceptById).some(c=>c.imageWork && c.appearances.includes(w.id)) && <section class="wd-section"><h2>相关设定</h2>{Object.values(conceptById).filter(c=>c.imageWork && c.appearances.includes(w.id)).map(c=><a class="explore-link" href={pageUrl('concepts/'+c.id)}>{c.name.split('（')[0]} ↗ </a>)}</section>}
       {w.storyRole && (
         <section class="wd-story-role">
           <div class="wd-story-role__head">
-            <span class="wd-story-role__kicker">STORY POSITION</span>
+            <span class="wd-story-role__kicker">{w.releaseStatus==='upcoming'?'前瞻':'编辑解读'}</span>
             <h2>在主线中的位置</h2>
           </div>
           <p class="wd-story-role__text" set:html={enrichText(w.storyRole)}></p>
@@ -123,11 +125,13 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
           )}
 
           {w.aftermath && (
-            <details class="wd-aftermath"><summary>展开片后状态与伏笔 · 含剧透</summary>
-              <div class="wd-aftermath__grid">
+            <details id="after" class="wd-aftermath"><summary>观后回顾 · 含剧透</summary>
+              {w.id==='avengers-doomsday' && <a class="explore-link" href={pageUrl("multiverse/?event=battleworld")}>查看结局时间线 ↗</a>}<p>剧情整理 · {w.title.split('（')[0]}{isSeries(w)?'（按全剧整理）':''}</p>
+              {w.sources && <p>参考资料 {Object.entries(w.sources).map(([name,url])=><a class="explore-link" href={url}>{name} ↗ </a>)}</p>}
+              {(w.aftermath.setup.length>0 || w.aftermath.payoff.length>0) && <div class="wd-aftermath__grid">
                 {w.aftermath.setup?.length > 0 && (
                   <div>
-                    <b>埋下</b>
+                    <b>后续线索 · 编辑解读</b>
                     <Guard works={w.aftermath.setupWorks || [w.id]} prompt="伏笔涉及未看作品">
                     <ul>{w.aftermath.setup.map((item) => <li set:html={enrichText(item)}></li>)}</ul>
                     </Guard>
@@ -135,14 +139,14 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
                 )}
                 {w.aftermath.payoff?.length > 0 && (
                   <div>
-                    <b>回收</b>
+                    <b>关键结果</b>
                     <ul>{w.aftermath.payoff.map((item) => <li set:html={enrichText(item)}></li>)}</ul>
                   </div>
                 )}
-              </div>
+              </div>}
               {storyStates.length > 0 && (
                 <div class="wd-states">
-                  <b>本片之后</b>
+                  <b>结束时</b>
                   <div class="wd-states__grid">
                     {storyStates.map((state) => (
                       <div class="wd-state">
@@ -170,7 +174,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
 
       {w.crossUniverseNote && (
         <section class="wd-section">
-          <h2>跨宇宙注解</h2>
+          <h2>跨宇宙注解 · 编辑解读</h2>
           <p>{w.crossUniverseNote}</p>
         </section>
       )}
@@ -208,11 +212,11 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
     )}
 
     <!-- 经典台词 -->
-    {w.quotes?.length > 0 && (
+    {w.verifiedQuotes?.length > 0 && (
       <section class="wd-quotes" style={`--era-color:${eraColor};--era-soft:${eraSoft}`}>
         <div class="wd-quotes__inner">
-          <span class="wd-quotes__label">经典台词 · Iconic Quotes</span>
-          {w.quotes.map((q) => <blockquote class="wd-quotes__quote">{q}</blockquote>)}
+          <span class="wd-quotes__label">台词出处</span>
+          {w.verifiedQuotes.map((q) => <blockquote class="wd-quotes__quote">{q.text}<footer><a href={q.url}>{q.source} · {q.position} ↗</a></footer></blockquote>)}
         </div>
       </section>
     )}
@@ -222,15 +226,15 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       <Guard prompt="影评可能涉及其他作品">
       <section class="wd-reviews">
         <div class="wd-reviews__inner">
-          <h2>精选影评</h2>
+          <h2>TMDB 用户短评摘录</h2>
           {sortedReviews.map((r) => (
             <blockquote class="wd-review">
               <p>{excerpt(r.content)}</p>
               <footer>
                 <span class={`wd-review__lang${r.lang === 'zh' ? ' wd-review__lang--zh' : ''}`}>
-                  {r.lang === 'zh' ? '中文影评' : '外媒短评'}
+                  {r.lang === 'zh' ? '中文用户短评' : '英文用户短评'}
                 </span>
-                — {r.author}{r.rating && <span class="wd-review__rating"> ★ {r.rating}</span>}
+                — <a href={`https://www.themoviedb.org/${isSeries(w)?'tv':'movie'}/${w.tmdbId}/reviews`}>{r.author} ↗</a>{r.rating && <span class="wd-review__rating"> ★ {r.rating}</span>}
               </footer>
             </blockquote>
           ))}

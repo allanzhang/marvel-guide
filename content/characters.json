@@ -89,6 +89,22 @@
             "endgame",
             "falcon-winter-soldier"
           ]
+        },
+        {
+          "with": "natasha-romanoff",
+          "keyWorks": [
+            "winter-soldier"
+          ],
+          "type": "战友",
+          "evolution": "两人一起逃亡，查出洞察计划的真正目标。"
+        },
+        {
+          "with": "tchalla",
+          "keyWorks": [
+            "civil-war"
+          ],
+          "type": "冲突/盟友",
+          "evolution": "特查拉一心追捕巴基，得知真相后改变了立场。"
         }
       ]
     }
@@ -205,9 +221,12 @@
     "storyline": "自幼失明后被棍叟训练，成年后与弗吉·尼尔森和凯伦·佩吉开设律师事务所。他以夜魔侠身份对抗金并与（Kingpin）、惩罚者和手合会，多次重伤仍不退缩，成为地狱厨房不可替代的守护者。",
     "series": [
       "daredevil",
-      "defenders"
+      "defenders",
+      "she-hulk"
     ],
-    "movies": [],
+    "movies": [
+      "spider-man-no-way-home"
+    ],
     "characterArc": {
       "stages": [
         {
@@ -224,8 +243,28 @@
           "keyWorks": [
             "daredevil"
           ]
+        },
+        {
+          "with": "peter-parker",
+          "keyWorks": [
+            "spider-man-no-way-home"
+          ],
+          "type": "盟友",
+          "evolution": "马特为身份曝光的彼得提供法律意见。"
+        },
+        {
+          "with": "luke-cage",
+          "keyWorks": [
+            "defenders"
+          ],
+          "type": "队友",
+          "evolution": "两人在纽约联手对抗手合会。"
         }
       ]
+    },
+    "appearances": {
+      "spider-man-no-way-home": "客串",
+      "she-hulk": "客串"
     }
   },
   {
@@ -260,6 +299,22 @@
             "jessica-jones",
             "defenders"
           ]
+        },
+        {
+          "with": "matt-murdock",
+          "keyWorks": [
+            "defenders"
+          ],
+          "type": "队友",
+          "evolution": "杰西卡追查失踪案时与马特相遇，随后共同对敌。"
+        },
+        {
+          "with": "danny-rand",
+          "keyWorks": [
+            "defenders"
+          ],
+          "type": "队友",
+          "evolution": "两人共同追查米德兰金融大楼的秘密。"
         }
       ]
     }
@@ -358,7 +413,9 @@
       "punisher",
       "daredevil"
     ],
-    "movies": [],
+    "movies": [
+      "spider-man-brand-new-day"
+    ],
     "characterArc": {
       "stages": [
         {
@@ -376,8 +433,19 @@
             "daredevil",
             "punisher"
           ]
+        },
+        {
+          "with": "peter-parker",
+          "keyWorks": [
+            "spider-man-brand-new-day"
+          ],
+          "type": "临时搭档",
+          "evolution": "两人在纽约追查异常事件，手段不同却需要彼此协助。"
         }
       ]
+    },
+    "appearances": {
+      "spider-man-brand-new-day": "正式出演"
     }
   },
   {
@@ -497,6 +565,30 @@
             "endgame",
             "thor-4"
           ]
+        },
+        {
+          "with": "rocket",
+          "keyWorks": [
+            "infinity-war"
+          ],
+          "type": "战友",
+          "evolution": "火箭陪索尔前往尼达维勒打造新武器。"
+        },
+        {
+          "with": "groot",
+          "keyWorks": [
+            "infinity-war"
+          ],
+          "type": "战友",
+          "evolution": "格鲁特用自己的手臂做成风暴战斧的斧柄。"
+        },
+        {
+          "with": "thanos",
+          "keyWorks": [
+            "infinity-war"
+          ],
+          "type": "宿敌",
+          "evolution": "索尔用战斧重创灭霸，却没能阻止响指。"
         }
       ]
     }
@@ -518,7 +610,9 @@
       "age-of-ultron",
       "ragnarok",
       "infinity-war",
-      "endgame"
+      "endgame",
+      "spider-man-brand-new-day",
+      "shang-chi-1"
     ],
     "characterArc": {
       "stages": [
@@ -568,8 +662,28 @@
             "age-of-ultron",
             "endgame"
           ]
+        },
+        {
+          "with": "ancient-one",
+          "keyWorks": [
+            "endgame"
+          ],
+          "type": "盟友",
+          "evolution": "班纳承诺归还宝石，得到古一的帮助。"
+        },
+        {
+          "with": "thor",
+          "keyWorks": [
+            "ragnarok"
+          ],
+          "type": "战友",
+          "evolution": "两人在萨卡星重逢，一起逃离竞技场。"
         }
       ]
+    },
+    "appearances": {
+      "spider-man-brand-new-day": "正式出演",
+      "shang-chi-1": "彩蛋"
     }
   },
   {
@@ -662,7 +776,8 @@
       "avengers-1",
       "age-of-ultron",
       "civil-war",
-      "endgame"
+      "endgame",
+      "thor-1"
     ],
     "series": [
       "hawkeye"
@@ -720,8 +835,27 @@
           "keyWorks": [
             "hawkeye"
           ]
+        },
+        {
+          "with": "thor",
+          "keyWorks": [
+            "thor-1"
+          ],
+          "type": "临时对手",
+          "evolution": "克林特在高处瞄准闯入基地的索尔，等待科尔森命令。"
+        },
+        {
+          "with": "coulson",
+          "keyWorks": [
+            "thor-1"
+          ],
+          "type": "上下属",
+          "evolution": "科尔森让鹰眼保持警戒，观察索尔举锤。"
         }
       ]
+    },
+    "appearances": {
+      "thor-1": "客串"
     }
   },
   {
@@ -749,27 +883,32 @@
         {
           "title": "被托尼招募",
           "work": "civil-war",
-          "summary": "以邻家蜘蛛侠身份被带入英雄内战。"
+          "summary": "以邻家蜘蛛侠身份被带入英雄内战。",
+          "node": "peter-parker"
         },
         {
           "title": "学会等待",
           "work": "spider-man-homecoming",
-          "summary": "拒绝复仇者席位，明白英雄不需要在大舞台上证明自己。"
+          "summary": "拒绝复仇者席位，明白英雄不需要在大舞台上证明自己。",
+          "node": "peter-parker"
         },
         {
           "title": "泰坦化灰",
           "work": "infinity-war",
-          "summary": "在托尼怀中化灰，成为托尼终局动机的核心创伤。"
+          "summary": "在托尼怀中化灰，成为托尼终局动机的核心创伤。",
+          "node": "peter-parker"
         },
         {
           "title": "身份曝光",
           "work": "far-from-home",
-          "summary": "神秘客死后他被公开身份，生活彻底崩塌。"
+          "summary": "神秘客死后他被公开身份，生活彻底崩塌。",
+          "node": "peter-parker"
         },
         {
           "title": "世界遗忘",
           "work": "spider-man-no-way-home",
-          "summary": "为修复多元宇宙让全世界忘记彼得·帕克，独自承担匿名英雄身份。"
+          "summary": "为修复多元宇宙让全世界忘记彼得·帕克，独自承担匿名英雄身份。",
+          "node": "peter-parker"
         }
       ],
       "relationships": [
@@ -870,6 +1009,22 @@
             "doctor-strange-1",
             "endgame"
           ]
+        },
+        {
+          "with": "kaecilius",
+          "keyWorks": [
+            "doctor-strange-1"
+          ],
+          "type": "对手",
+          "evolution": "斯特兰奇在纽约圣殿阻止卡西利亚斯。"
+        },
+        {
+          "with": "thanos",
+          "keyWorks": [
+            "infinity-war"
+          ],
+          "type": "对手",
+          "evolution": "斯特兰奇在泰坦星交出时间宝石，换取托尼的性命。"
         }
       ]
     },
@@ -955,7 +1110,8 @@
     "movies": [
       "captain-marvel-1",
       "endgame",
-      "the-marvels"
+      "the-marvels",
+      "shang-chi-1"
     ],
     "characterArc": {
       "stages": [
@@ -1004,8 +1160,35 @@
             "ms-marvel",
             "the-marvels"
           ]
+        },
+        {
+          "with": "nebula",
+          "keyWorks": [
+            "endgame"
+          ],
+          "type": "救援/盟友",
+          "evolution": "卡罗尔在太空中找到星云和托尼，把飞船带回地球。"
+        },
+        {
+          "with": "thanos",
+          "keyWorks": [
+            "endgame"
+          ],
+          "type": "对手",
+          "evolution": "卡罗尔在决战中阻止灭霸握拳使用宝石。"
+        },
+        {
+          "with": "shang-chi",
+          "keyWorks": [
+            "shang-chi-1"
+          ],
+          "type": "盟友",
+          "evolution": "卡罗尔通过投影参与十环来源的讨论。"
         }
       ]
+    },
+    "appearances": {
+      "shang-chi-1": "彩蛋"
     }
   },
   {
@@ -1080,6 +1263,14 @@
             "guardians-2"
           ],
           "evolution": "从绑架者到真正的父亲，勇度在护卫队2中为他牺牲。"
+        },
+        {
+          "with": "peter-parker",
+          "keyWorks": [
+            "infinity-war"
+          ],
+          "type": "临时盟友",
+          "evolution": "奎尔和彼得在泰坦星联手制服灭霸。"
         }
       ]
     },
@@ -1108,17 +1299,20 @@
         {
           "title": "灭霸养女",
           "work": "guardians-1",
-          "summary": "被灭霸收养训练为刺客，逃离后加入护卫队。"
+          "summary": "被灭霸收养训练为刺客，逃离后加入护卫队。",
+          "node": "gamora"
         },
         {
           "title": "灵魂宝石代价",
           "work": "infinity-war",
-          "summary": "被灭霸献祭于沃米尔换取灵魂宝石。"
+          "summary": "被灭霸献祭于沃米尔换取灵魂宝石。",
+          "node": "gamora"
         },
         {
           "title": "分支版本",
           "work": "guardians-3",
-          "summary": "终局带来的另一个卡魔拉没有与奎尔的记忆，选择与掠夺者同行。"
+          "summary": "终局带来的另一个卡魔拉没有与奎尔的记忆，选择与掠夺者同行。",
+          "node": "gamora-2014"
         }
       ],
       "relationships": [
@@ -1211,6 +1405,14 @@
             "guardians-2",
             "guardians-3"
           ]
+        },
+        {
+          "with": "star-lord",
+          "keyWorks": [
+            "guardians-1"
+          ],
+          "type": "队友",
+          "evolution": "德拉克斯与奎尔从监狱结识到合力阻止罗南。"
         }
       ]
     }
@@ -1286,6 +1488,14 @@
           "keyWorks": [
             "guardians-2"
           ]
+        },
+        {
+          "with": "nebula",
+          "keyWorks": [
+            "guardians-3"
+          ],
+          "type": "队友",
+          "evolution": "星云为救火箭参与寻找解锁码的行动。"
         }
       ]
     }
@@ -1342,6 +1552,14 @@
             "infinity-war",
             "guardians-3"
           ]
+        },
+        {
+          "with": "drax",
+          "keyWorks": [
+            "guardians-1"
+          ],
+          "type": "队友",
+          "evolution": "格鲁特从黄色液体中救出德拉克斯。"
         }
       ]
     }
@@ -1424,6 +1642,30 @@
             "age-of-ultron",
             "civil-war"
           ]
+        },
+        {
+          "with": "ultron",
+          "keyWorks": [
+            "age-of-ultron"
+          ],
+          "type": "盟友/对手",
+          "evolution": "旺达发现奥创想毁灭人类，转而帮助复仇者。"
+        },
+        {
+          "with": "america-chavez",
+          "keyWorks": [
+            "doctor-strange-2"
+          ],
+          "type": "追捕",
+          "evolution": "旺达试图夺取查韦斯穿越宇宙的能力。"
+        },
+        {
+          "with": "monica-rambeau",
+          "keyWorks": [
+            "wandavision"
+          ],
+          "type": "冲突",
+          "evolution": "莫妮卡多次进入结界，劝旺达面对现实。"
         }
       ]
     }
@@ -1441,7 +1683,8 @@
     "storyline": "2015年奥创（Ultron）纪元中诞生并加入复仇者，与旺达建立感情，2018年无限战争中为阻止灭霸（Thanos）而牺牲，2023年终局之战后以另一种形式存在。",
     "movies": [
       "age-of-ultron",
-      "infinity-war"
+      "infinity-war",
+      "civil-war"
     ],
     "series": [
       "wandavision"
@@ -1482,6 +1725,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "civil-war": "正式出演"
     }
   },
   {
@@ -1497,7 +1743,9 @@
     "storyline": "多年间游走宇宙收集无限宝石（the Infinity Stones），2018年集齐宝石打响响指（the Snap），2019年（故事2023年）复仇者通过时间旅行逆转响指（the Snap）后，在终局决战中被钢铁侠（Iron Man）牺牲自己消灭。",
     "movies": [
       "infinity-war",
-      "endgame"
+      "endgame",
+      "avengers-1",
+      "guardians-1"
     ],
     "characterArc": {
       "stages": [
@@ -1552,6 +1800,10 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "avengers-1": "片尾客串",
+      "guardians-1": "正式出演"
     }
   },
   {
@@ -1582,27 +1834,32 @@
         {
           "title": "嫉妒的王子",
           "work": "thor-1",
-          "summary": "发现冰霜巨人后裔身份后堕入深渊，试图通过毁灭约顿海姆证明自己。"
+          "summary": "发现冰霜巨人后裔身份后堕入深渊，试图通过毁灭约顿海姆证明自己。",
+          "node": "loki"
         },
         {
           "title": "纽约入侵者",
           "work": "avengers-1",
-          "summary": "被灭霸利用率军入侵纽约，战败后被带回阿斯加德。"
+          "summary": "被灭霸利用率军入侵纽约，战败后被带回阿斯加德。",
+          "node": "loki"
         },
         {
           "title": "假死与摄政",
           "work": "thor-2",
-          "summary": "假死并伪装成奥丁统治阿斯加德。"
+          "summary": "假死并伪装成奥丁统治阿斯加德。",
+          "node": "loki"
         },
         {
           "title": "诸神黄昏兄弟",
           "work": "ragnarok",
-          "summary": "与索尔重新并肩，却因带走宇宙魔方引向灭霸。"
+          "summary": "与索尔重新并肩，却因带走宇宙魔方引向灭霸。",
+          "node": "loki"
         },
         {
           "title": "TVA与时间王座",
           "work": "loki",
-          "summary": "从追求王位到独自守护所有时间线，完成从诡计之神到时间守护者的转变。"
+          "summary": "从追求王位到独自守护所有时间线，完成从诡计之神到时间守护者的转变。",
+          "node": "loki-2012"
         }
       ],
       "relationships": [
@@ -1791,8 +2048,35 @@
             "endgame",
             "secret-invasion"
           ]
+        },
+        {
+          "with": "tony-stark",
+          "keyWorks": [
+            "iron-man-1"
+          ],
+          "type": "招募者/盟友",
+          "evolution": "弗瑞到托尼家中介绍复仇者计划。"
+        },
+        {
+          "with": "steve-rogers",
+          "keyWorks": [
+            "winter-soldier"
+          ],
+          "type": "盟友",
+          "evolution": "弗瑞遇袭后把存有秘密的资料交给史蒂夫。"
+        },
+        {
+          "with": "natasha-romanoff",
+          "keyWorks": [
+            "winter-soldier"
+          ],
+          "type": "上司/战友",
+          "evolution": "两人一起揭开九头蛇对神盾局的渗透。"
         }
       ]
+    },
+    "appearances": {
+      "iron-man-1": "彩蛋"
     }
   },
   {
@@ -1808,7 +2092,8 @@
     "storyline": "1943年参与超级士兵计划，与美国队长（Captain America）并肩作战并建立感情。史蒂夫坠海后她继续为神盾局（S.H.I.E.L.D.）的前身服务，终局之战中，老年史蒂夫将这段感情带到了圆满结局。",
     "movies": [
       "captain-america-first-avenger",
-      "avengers-doomsday"
+      "avengers-doomsday",
+      "endgame"
     ],
     "series": [
       "agent-carter"
@@ -1843,6 +2128,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "endgame": "回溯与尾声"
     }
   },
   {
@@ -1861,7 +2149,8 @@
       "winter-soldier",
       "civil-war",
       "thunderbolts",
-      "avengers-doomsday"
+      "avengers-doomsday",
+      "infinity-war"
     ],
     "series": [
       "falcon-winter-soldier"
@@ -1925,10 +2214,21 @@
             "black-panther-1",
             "infinity-war"
           ]
+        },
+        {
+          "with": "yelyena-belova",
+          "keyWorks": [
+            "thunderbolts"
+          ],
+          "type": "队友",
+          "evolution": "巴基与叶莲娜等人前往纽约阻止瓦伦蒂娜。"
         }
       ]
     },
-    "safeIntro": "史蒂夫的童年挚友"
+    "safeIntro": "史蒂夫的童年挚友",
+    "appearances": {
+      "infinity-war": "正式出演"
+    }
   },
   {
     "id": "sam-wilson",
@@ -2063,7 +2363,8 @@
       "iron-man-2",
       "iron-man-3",
       "civil-war",
-      "endgame"
+      "endgame",
+      "age-of-ultron"
     ],
     "characterArc": {
       "stages": [
@@ -2101,6 +2402,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "age-of-ultron": "正式出演"
     }
   },
   {
@@ -2170,6 +2474,30 @@
             "ant-man-and-wasp",
             "ant-man-3"
           ]
+        },
+        {
+          "with": "sam-wilson",
+          "keyWorks": [
+            "ant-man-1"
+          ],
+          "type": "对手",
+          "evolution": "斯科特潜入基地取零件时与山姆交手。"
+        },
+        {
+          "with": "steve-rogers",
+          "keyWorks": [
+            "civil-war"
+          ],
+          "type": "盟友",
+          "evolution": "斯科特加入史蒂夫的队伍，在机场变成巨人。"
+        },
+        {
+          "with": "bruce-banner",
+          "keyWorks": [
+            "endgame"
+          ],
+          "type": "伙伴",
+          "evolution": "班纳在基地用斯科特测试量子时间旅行。"
         }
       ]
     }
@@ -2286,6 +2614,14 @@
             "ant-man-and-wasp",
             "ant-man-3"
           ]
+        },
+        {
+          "with": "kang",
+          "keyWorks": [
+            "ant-man-3"
+          ],
+          "type": "对手",
+          "evolution": "霍普返回量子领域帮助斯科特对抗康。"
         }
       ]
     }
@@ -2304,7 +2640,10 @@
     "movies": [
       "doctor-strange-1",
       "infinity-war",
-      "endgame"
+      "endgame",
+      "spider-man-no-way-home",
+      "shang-chi-1",
+      "doctor-strange-2"
     ],
     "characterArc": {
       "stages": [
@@ -2335,10 +2674,27 @@
             "spider-man-no-way-home",
             "doctor-strange-2"
           ]
+        },
+        {
+          "with": "jennifer-walters",
+          "keyWorks": [
+            "she-hulk"
+          ],
+          "type": "盟友",
+          "evolution": "王求助珍妮弗，试图制止魔术师滥用传送门。"
         }
       ]
     },
-    "safeIntro": "卡玛泰姬的法师"
+    "safeIntro": "卡玛泰姬的法师",
+    "appearances": {
+      "spider-man-no-way-home": "客串",
+      "shang-chi-1": "客串",
+      "she-hulk": "客串",
+      "doctor-strange-2": "正式出演"
+    },
+    "series": [
+      "she-hulk"
+    ]
   },
   {
     "id": "ancient-one",
@@ -2352,7 +2708,8 @@
     "role": "魔法体系的奠基者与守护者。她守护时间宝石（Time Stone），也洞察着多元宇宙（the Multiverse）的真相，其遗志由斯特兰奇继承。",
     "storyline": "2016年收斯特兰奇为徒、传授魔法，为保护卡玛泰姬（Kamar-Taj）而牺牲，其选择与理念深刻影响了斯特兰奇的成长。",
     "movies": [
-      "doctor-strange-1"
+      "doctor-strange-1",
+      "endgame"
     ],
     "characterArc": {
       "stages": [
@@ -2382,6 +2739,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "endgame": "回溯客串"
     }
   },
   {
@@ -2626,6 +2986,22 @@
             "black-panther-1",
             "black-panther-2"
           ]
+        },
+        {
+          "with": "mbaku",
+          "keyWorks": [
+            "black-panther-2"
+          ],
+          "type": "盟友",
+          "evolution": "姆巴库在大战前劝苏睿考虑复仇的代价。"
+        },
+        {
+          "with": "bucky-barnes",
+          "keyWorks": [
+            "black-panther-1"
+          ],
+          "type": "伙伴",
+          "evolution": "苏睿在瓦坎达看望苏醒后的巴基。"
         }
       ]
     }
@@ -2666,6 +3042,30 @@
           "keyWorks": [
             "shang-chi-1"
           ]
+        },
+        {
+          "with": "wong",
+          "keyWorks": [
+            "shang-chi-1"
+          ],
+          "type": "伙伴",
+          "evolution": "王从餐厅带走尚气和凯蒂，一起研究十环发出的信号。"
+        },
+        {
+          "with": "bruce-banner",
+          "keyWorks": [
+            "shang-chi-1"
+          ],
+          "type": "盟友",
+          "evolution": "班纳参与分析十环的材质与年代。"
+        },
+        {
+          "type": "临时盟友",
+          "evolution": "两人联手试图阻止两颗地球相撞。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "magneto"
         }
       ]
     },
@@ -2768,17 +3168,20 @@
         {
           "title": "遗留之人",
           "work": "loki",
-          "summary": "通过TVA裁剪时间线阻止其他康变体，被希尔维杀死。"
+          "summary": "通过TVA裁剪时间线阻止其他康变体，被希尔维杀死。",
+          "node": "remains"
         },
         {
           "title": "量子领域康",
           "work": "ant-man-3",
-          "summary": "被困量子领域的变体试图重启时间征服，被蚁人一家击败。"
+          "summary": "被困量子领域的变体试图重启时间征服，被蚁人一家击败。",
+          "node": "kang"
         },
         {
           "title": "康议会",
           "work": "ant-man-3",
-          "summary": "片尾展示多个康变体已醒来，多元宇宙战争威胁形成。"
+          "summary": "众多变体在议会集结，讨论征服者之死。",
+          "node": "kang-council"
         }
       ],
       "relationships": [
@@ -2799,6 +3202,12 @@
           ]
         }
       ]
+    },
+    "series": [
+      "loki"
+    ],
+    "appearances": {
+      "loki": "变体·遗留之人等"
     }
   },
   {
@@ -2840,6 +3249,14 @@
             "ms-marvel",
             "the-marvels"
           ]
+        },
+        {
+          "with": "kate-bishop",
+          "keyWorks": [
+            "the-marvels"
+          ],
+          "type": "招募/伙伴",
+          "evolution": "卡玛拉拜访凯特，提出组建年轻英雄团队。"
         }
       ]
     }
@@ -2856,7 +3273,8 @@
     "role": "连接《惊奇队长（Captain Marvel）》与《旺达幻视（WandaVision）》两条线的关键人物，也是《惊奇队长（Captain Marvel）2》的光速纠缠核心之一。",
     "storyline": "1995 年以孩童身份登场，成年后在西景镇获得能力。到《惊奇队长2》时，她已经是宇航员，与卡罗尔和卡玛拉一起行动。",
     "movies": [
-      "the-marvels"
+      "the-marvels",
+      "captain-marvel-1"
     ],
     "series": [
       "wandavision"
@@ -2889,8 +3307,19 @@
             "wandavision",
             "the-marvels"
           ]
+        },
+        {
+          "with": "kamala-khan",
+          "keyWorks": [
+            "the-marvels"
+          ],
+          "type": "队友",
+          "evolution": "两人和卡罗尔练习在交换位置时配合作战。"
         }
       ]
+    },
+    "appearances": {
+      "captain-marvel-1": "童年"
     }
   },
   {
@@ -2946,7 +3375,8 @@
         {
           "title": "疲惫的变种人",
           "work": "deadpool-3",
-          "summary": "作为Fox X战警宇宙的经典金刚狼，通过死侍跨界进入MCU。"
+          "summary": "作为Fox X战警宇宙的经典金刚狼，通过死侍跨界进入MCU。",
+          "node": "wolverine"
         }
       ],
       "relationships": [
@@ -2974,14 +3404,16 @@
     "storyline": "地球-828 拥有复古未来风格的六十年代。太空任务改变了里德、苏、约翰尼和本。四年后，已是公众英雄的神奇四侠必须面对行星吞噬者的威胁，同时守护自己的家人。",
     "movies": [
       "fantastic-four-1",
-      "avengers-doomsday"
+      "avengers-doomsday",
+      "doctor-strange-2"
     ],
     "characterArc": {
       "stages": [
         {
           "title": "神奇先生",
           "work": "fantastic-four-1",
-          "summary": "平行宇宙中神奇四侠的领袖，宇宙级科学天才。"
+          "summary": "平行宇宙中神奇四侠的领袖，宇宙级科学天才。",
+          "node": "reed-richards"
         }
       ],
       "relationships": [
@@ -2994,6 +3426,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "doctor-strange-2": "变体·地球838"
     }
   },
   {
@@ -3027,6 +3462,14 @@
           "keyWorks": [
             "fantastic-four-1"
           ]
+        },
+        {
+          "with": "ben-grimm",
+          "keyWorks": [
+            "fantastic-four-1"
+          ],
+          "type": "家人/队友",
+          "evolution": "苏与本既是队友，也是共同照顾孩子的家人。"
         }
       ]
     }
@@ -3163,6 +3606,14 @@
           "keyWorks": [
             "black-panther-2"
           ]
+        },
+        {
+          "with": "mbaku",
+          "keyWorks": [
+            "black-panther-2"
+          ],
+          "type": "对手",
+          "evolution": "纳摩率军进攻瓦坎达，姆巴库正面迎战。"
         }
       ]
     }
@@ -3267,7 +3718,8 @@
       "guardians-1",
       "guardians-2",
       "infinity-war",
-      "endgame"
+      "endgame",
+      "guardians-3"
     ],
     "series": [],
     "characterArc": {
@@ -3326,6 +3778,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "guardians-3": "正式出演"
     }
   },
   {
@@ -3342,7 +3797,8 @@
     "movies": [
       "guardians-2",
       "infinity-war",
-      "endgame"
+      "endgame",
+      "guardians-3"
     ],
     "series": [],
     "characterArc": {
@@ -3381,8 +3837,19 @@
             "guardians-2",
             "guardians-3"
           ]
+        },
+        {
+          "with": "gamora",
+          "keyWorks": [
+            "guardians-2"
+          ],
+          "type": "队友",
+          "evolution": "螳螂女向护卫队揭露伊戈的秘密。"
         }
       ]
+    },
+    "appearances": {
+      "guardians-3": "正式出演"
     }
   },
   {
@@ -3398,7 +3865,8 @@
     "storyline": "2011年（雷神（Thor）1）劝说奥丁（Odin）不要放逐索尔（Thor），2013年（雷神（Thor）2）为保护简·福斯特（Jane Foster）被黑暗精灵（the Dark Elves）所杀，2013年（雷神（Thor）2）临终前与洛基（Loki）和解。",
     "movies": [
       "thor-1",
-      "thor-2"
+      "thor-2",
+      "endgame"
     ],
     "series": [],
     "characterArc": {
@@ -3440,6 +3908,9 @@
           ]
         }
       ]
+    },
+    "appearances": {
+      "endgame": "回溯客串"
     }
   },
   {
@@ -3828,6 +4299,14 @@
           "keyWorks": [
             "she-hulk"
           ]
+        },
+        {
+          "with": "matt-murdock",
+          "keyWorks": [
+            "she-hulk"
+          ],
+          "type": "对手/伙伴",
+          "evolution": "两人在法庭上针锋相对，又一起执行营救。"
         }
       ]
     }
@@ -3903,6 +4382,22 @@
             "fantastic-four-1"
           ],
           "with": "sue-storm"
+        },
+        {
+          "with": "ben-grimm",
+          "keyWorks": [
+            "fantastic-four-1"
+          ],
+          "type": "队友",
+          "evolution": "约翰尼与本共同守卫地球，也常在家中互相打趣。"
+        },
+        {
+          "with": "reed-richards",
+          "keyWorks": [
+            "fantastic-four-1"
+          ],
+          "type": "家人/队友",
+          "evolution": "约翰尼与姐夫里德合作研究吞星的使者。"
         }
       ]
     }
@@ -3970,6 +4465,14 @@
             "avengers-doomsday"
           ],
           "with": "magneto"
+        },
+        {
+          "type": "临时盟友",
+          "evolution": "教授试图引导鲍勃使用哨兵的力量。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "bob-reynolds"
         }
       ]
     },
@@ -4007,6 +4510,14 @@
             "avengers-doomsday"
           ],
           "with": "charles-xavier"
+        },
+        {
+          "with": "victor-von-doom",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "type": "对手",
+          "evolution": "万磁王所在的变种人阵营卷入了杜姆引发的危机。"
         }
       ]
     },
@@ -4202,6 +4713,22 @@
             "deadpool-3"
           ],
           "with": "deadpool"
+        },
+        {
+          "with": "wolverine",
+          "keyWorks": [
+            "deadpool-3"
+          ],
+          "type": "盟友",
+          "evolution": "牌皇与罗根在虚空并肩突袭卡桑德拉的基地。"
+        },
+        {
+          "type": "临时盟友",
+          "evolution": "牌皇与叶莲娜等人试图说服鲍勃帮助分开正在碰撞的地球。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "bob-reynolds"
         }
       ]
     },
@@ -4282,6 +4809,14 @@
             "black-panther-2"
           ],
           "with": "namor"
+        },
+        {
+          "with": "shuri",
+          "keyWorks": [
+            "black-panther-2"
+          ],
+          "type": "对手",
+          "evolution": "纳摩拉随塔洛坎部队与瓦坎达作战。"
         }
       ]
     }
@@ -4321,6 +4856,14 @@
             "falcon-winter-soldier"
           ],
           "with": "sam-wilson"
+        },
+        {
+          "with": "bucky-barnes",
+          "keyWorks": [
+            "falcon-winter-soldier"
+          ],
+          "type": "对手",
+          "evolution": "巴基和山姆联手夺回沃克手中的盾牌。"
         }
       ]
     },
@@ -4365,6 +4908,14 @@
             "black-widow"
           ],
           "with": "yelyena-belova"
+        },
+        {
+          "with": "natasha-romanoff",
+          "keyWorks": [
+            "black-widow"
+          ],
+          "type": "养父女",
+          "evolution": "阿列克谢曾在俄亥俄与娜塔莎扮演一家人。"
         }
       ]
     }
@@ -4405,6 +4956,22 @@
             "ant-man-and-wasp"
           ],
           "with": "scott-lang"
+        },
+        {
+          "with": "yelyena-belova",
+          "keyWorks": [
+            "thunderbolts"
+          ],
+          "type": "对手/队友",
+          "evolution": "两人在金库互相攻击，随后联手逃生。"
+        },
+        {
+          "with": "john-walker",
+          "keyWorks": [
+            "thunderbolts"
+          ],
+          "type": "队友",
+          "evolution": "他们放下金库中的敌意，与其他幸存者共同逃出陷阱。"
         }
       ]
     }
@@ -4439,6 +5006,22 @@
             "thunderbolts"
           ],
           "with": "yelyena-belova"
+        },
+        {
+          "with": "john-walker",
+          "keyWorks": [
+            "thunderbolts"
+          ],
+          "type": "队友",
+          "evolution": "两人从金库脱险，沃克随后进入虚无营救鲍勃。"
+        },
+        {
+          "with": "bucky-barnes",
+          "keyWorks": [
+            "thunderbolts"
+          ],
+          "type": "队友",
+          "evolution": "巴基进入虚无，帮助同伴带回鲍勃。"
         }
       ]
     },
@@ -4527,6 +5110,30 @@
             "ant-man-3"
           ],
           "with": "scott-lang"
+        },
+        {
+          "with": "hope-van-dyne",
+          "keyWorks": [
+            "ant-man-3"
+          ],
+          "type": "家人",
+          "evolution": "霍普和凯西一家被卷进量子领域，一起寻找出路。"
+        },
+        {
+          "with": "hank-pym",
+          "keyWorks": [
+            "ant-man-3"
+          ],
+          "type": "伙伴",
+          "evolution": "汉克帮助凯西研究量子领域。"
+        },
+        {
+          "with": "kang",
+          "keyWorks": [
+            "ant-man-3"
+          ],
+          "type": "对手",
+          "evolution": "康扣押凯西，逼斯科特取回能量核心。"
         }
       ]
     }

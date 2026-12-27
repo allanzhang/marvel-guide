@@ -1,4 +1,5 @@
 ---
+import {versions,originals} from '../lib/versions.mjs';
 import variants from '../../content/variants.json';
 import Base from '../layouts/Base.astro';
 import Explore from '../components/Explore.astro';
@@ -11,17 +12,18 @@ const people=characters.map(c=>{
   return {variant:variant && {note:variant[1],href:pageUrl('multiverse/?event='+variant[0])},id:c.id,name,alias,label,portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
     works:[...(c.movies||[]),...(c.series||[])],characterArc:{relationships:c.characterArc.relationships}};
 });
+const choices=people.flatMap(p=>[{id:p.id,name:p.name,label:p.label,version:originals[p.id]},...versions.filter(v=>v[1]===p.id).map(([id,,label,version])=>({id,label,name:label,version}))]);
 const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id),label:w.title.split('（')[0],href:pageUrl('works/'+w.id)}]));
 ---
 <Base title="人物关系图谱 · 漫威图鉴" description="查看人物关系的来龙去脉，沿着关键作品寻找任意两位角色之间的联系。">
 <div class="atlas container-wide">
   <Explore active="graph"/>
   <h1>人物关系图谱</h1>
-  <p>点击头像读关系，切换中心人物继续探索。选择第二个人可查最短关系路径。含剧情剧透。</p>
+  <p>点头像查看关系，展开多位人物的关系，选择第二人查找最短路径。</p>
   <div id="dataset" hidden data-people={JSON.stringify(people)} data-works={JSON.stringify(works)}></div>
   <div class="tools">
-    <label>中心人物<select id="center">{people.map(p=><option value={p.id}>{p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
-    <label>查找联系<select id="target"><option value="">选择另一位人物</option>{people.map(p=><option value={p.id}>{p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
+    <label>中心人物<select id="center">{choices.map(p=><option value={p.id}>{p.version?p.label+' · '+p.version:p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
+    <label>查找联系<select id="target"><option value="">选择另一位人物</option>{choices.map(p=><option value={p.id}>{p.version?p.label+' · '+p.version:p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
     <button id="reset">重置</button>
   </div>
   <div class="only-safe"><p style="margin-top:16px">仅展示关联作品全部看过的关系，路径也会同步缩短或隐藏。</p>
@@ -40,14 +42,18 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
         </svg>
         <div id="nodes"></div>
       </div>
-      <p class="hint">高亮线表示当前关系 · 中心头像打开档案</p>
+      <div id="ring-pages" class="kinds"></div>
+      <p class="hint">点 ＋ 展开二度关系，可同时展开多人</p>
+      <div class="kinds" id="expanders"></div>
+      <div id="fans"></div>
+      <p class="hint">金色连线为当前关系 · 点击中心头像打开档案</p>
     </div>
     <aside class="info pad" aria-live="polite">
       <span class="gold" id="direction"></span>
       <h2 id="relation"></h2>
       <p id="note"></p>
       <div class="tools"><button id="refocus"></button><a id="other" class="gold">人物档案 ↗</a></div>
-      <div id="version" hidden></div>
+      <div id="editions" class="chips"></div><div id="version" hidden></div>
       <div id="sources"><h3>关联作品</h3><div id="films"></div></div>
     </aside>
   </div>

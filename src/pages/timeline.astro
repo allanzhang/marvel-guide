@@ -12,12 +12,12 @@ const priorityMeta = {
 };
 ---
 
-<Base title="时间线 · 漫威电影世界图鉴" description="漫威电影宇宙剧情时间线：从二战到多元宇宙时代，按故事顺序排列的电影与剧集全览，每部附剧情导读与经典台词。">
+<Base title="时间线 · 漫威电影世界图鉴" description="漫威电影宇宙剧情时间线：从二战到多元宇宙时代，按故事顺序排列的电影与剧集全览，每部附剧情导读。">
   <!-- 页面大标题 -->
   <section class="tl-hero container-wide">
     <p class="tl-kicker">剧情时序 · 顺着读就懂 · TIMELINE</p>
-    <h1 class="tl-page-title">漫威电影世界的时间线 <span class="en">The Marvel Timeline</span></h1>
-    <p class="tl-page-desc">主线按故事时间大致排列，跨季剧集按起点归档。平行世界、TVA 与时间未定的作品单列在末尾。上映与播出年份仅供对照。</p>
+    <h1 class="tl-page-title">剧情时间线</h1>
+    <p class="tl-page-desc">按故事时间排列，跨季剧集按起点归档。平行世界、TVA 和时间未定作品单列。</p>
     <div style="margin-top:24px"><Explore active="time" /></div>
   </section>
 
@@ -44,7 +44,7 @@ const priorityMeta = {
             <div class="era-hero__shade"></div>
             <span class="era-hero__year-bg" aria-hidden="true">{era.startYear < 0 ? '远古' : Math.abs(era.startYear)}</span>
             <div class="era-hero__inner">
-              <p class="era-hero__tag">{era.name}</p>
+              <p class="era-hero__tag">{era.name.split('（')[0]}</p>
               <h2 class="era-hero__title spoiling">{era.heroTitle}</h2>
               <p class="era-hero__years">{era.years}</p>
               <p class="era-hero__intro spoiling">{era.intro}</p>
@@ -105,11 +105,11 @@ const priorityMeta = {
                     )}
                     {m.crossUniverseNote && <p class="entry__note">{m.crossUniverseNote}</p>}
                     </Guard>}
-                    {m.quotes && m.quotes.length > 0 && (
+                    {m.verifiedQuotes && m.verifiedQuotes.length > 0 && (
                       <div class="entry__quotes">
                         <span class="entry__quotes-label">经典台词 · Iconic Quotes</span>
-                        {m.quotes.map((q) => (
-                          <blockquote class="quote">{q}</blockquote>
+                        {m.verifiedQuotes.map((q) => (
+                          <blockquote class="quote">{q.text}<footer><a href={q.url}>{q.source} · {q.position} ↗</a></footer></blockquote>
                         ))}
                       </div>
                     )}
@@ -157,11 +157,11 @@ const priorityMeta = {
                     )}
                     {m.crossUniverseNote && <p class="entry__note">{m.crossUniverseNote}</p>}
                     </Guard>}
-                    {m.quotes && m.quotes.length > 0 && (
+                    {m.verifiedQuotes && m.verifiedQuotes.length > 0 && (
                       <div class="entry__quotes">
                         <span class="entry__quotes-label">经典台词 · Iconic Quotes</span>
-                        {m.quotes.map((q) => (
-                          <blockquote class="quote">{q}</blockquote>
+                        {m.verifiedQuotes.map((q) => (
+                          <blockquote class="quote">{q.text}<footer><a href={q.url}>{q.source} · {q.position} ↗</a></footer></blockquote>
                         ))}
                       </div>
                     )}

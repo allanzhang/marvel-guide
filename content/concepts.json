@@ -1985,5 +1985,213 @@
       ],
       "currentStatus": "泽侯贝里文明在灭霸屠杀后遭受重创；主宇宙卡魔拉已在沃米尔牺牲，《银河护卫队3》出现的是过去时间线分支中的卡魔拉变体。"
     }
+  },
+  {
+    "id": "incursion",
+    "name": "宇宙碰撞（Incursion）",
+    "category": "concept",
+    "summary": "两个宇宙的边界遭到侵蚀，可能导致一个或两个现实毁灭。",
+    "definition": "两个宇宙的边界遭到侵蚀，可能导致一个或两个现实毁灭。",
+    "origin": "跨界并不一定引发碰撞。地球-838 的里德向奇异博士解释过风险，《毁灭之日》则展示了不同世界为求生做出的选择。",
+    "appearances": [
+      "doctor-strange-2",
+      "avengers-doomsday"
+    ],
+    "related": [
+      "multiverse",
+      "earth-828"
+    ],
+    "relatedChars": [
+      "stephen-strange",
+      "reed-richards"
+    ],
+    "imageWork": "doctor-strange-2"
+  },
+  {
+    "id": "variant",
+    "name": "变体（Variant）",
+    "category": "concept",
+    "summary": "同一个人在不同时间线或宇宙中的版本，选择与记忆可能不同。",
+    "definition": "同一个人在不同时间线或宇宙中的版本，选择与记忆可能不同。",
+    "origin": "TVA 称偏离既定轨迹的人为变体。2012 年逃走的洛基与后来死在灭霸手中的洛基共享一段过去，此后经历分开。",
+    "appearances": [
+      "loki",
+      "endgame",
+      "infinity-war"
+    ],
+    "related": [
+      "time-branch",
+      "tva"
+    ],
+    "relatedChars": [
+      "loki",
+      "kang"
+    ],
+    "imageWork": "loki"
+  },
+  {
+    "id": "void",
+    "name": "虚空（The Void）",
+    "category": "place",
+    "summary": "被时间管理局裁剪的人和物会抵达时间尽头的荒原。",
+    "definition": "被时间管理局裁剪的人和物会抵达时间尽头的荒原。",
+    "origin": "洛基在这里遇见其他版本的自己和吞噬一切的艾里奥斯。死侍与金刚狼也曾被送到这里。注意与鲍勃的虚无区分。",
+    "appearances": [
+      "loki",
+      "deadpool-3"
+    ],
+    "related": [
+      "tva",
+      "variant"
+    ],
+    "relatedChars": [
+      "loki",
+      "deadpool",
+      "wolverine"
+    ],
+    "imageWork": "loki"
+  },
+  {
+    "id": "anchor-being",
+    "name": "锚定之人（Anchor Being）",
+    "category": "concept",
+    "summary": "按悖论先生的解释，某个关键人物的死亡会让所属时间线逐渐衰败。",
+    "definition": "按悖论先生的解释，某个关键人物的死亡会让所属时间线逐渐衰败。",
+    "origin": "韦德的世界失去了罗根。悖论先生打算用时间撕裂器加速毁灭，韦德则试图寻找别的罗根。影片没有确认替换一个人就一定有效。",
+    "appearances": [
+      "deadpool-3"
+    ],
+    "related": [
+      "void",
+      "variant"
+    ],
+    "relatedChars": [
+      "deadpool",
+      "wolverine"
+    ],
+    "imageWork": "deadpool-3"
+  },
+  {
+    "id": "temporal-loom",
+    "name": "时间织机（Temporal Loom）",
+    "category": "item",
+    "summary": "TVA 用于处理时间流的装置，同时也是遗留之人的保险机制。",
+    "definition": "TVA 用于处理时间流的装置，同时也是遗留之人的保险机制。",
+    "origin": "分支无限增加时，扩大容量也无法彻底解决过载。洛基最终摧毁织机，亲自维系分支。",
+    "appearances": [
+      "loki"
+    ],
+    "related": [
+      "tva",
+      "sacred-timeline",
+      "time-branch"
+    ],
+    "relatedChars": [
+      "loki",
+      "kang"
+    ],
+    "imageWork": "loki"
+  },
+  {
+    "id": "adamantium",
+    "name": "艾德曼合金（Adamantium）",
+    "category": "item",
+    "summary": "天神岛上发现的金属，与瓦坎达的振金是两种材料。",
+    "definition": "天神岛上发现的金属，与瓦坎达的振金是两种材料。",
+    "origin": "罗斯推动各国签署条约分配资源。金刚狼的骨骼也覆盖艾德曼合金，但不同宇宙中金属的来源不能直接画等号。",
+    "appearances": [
+      "captain-america-4",
+      "deadpool-3"
+    ],
+    "related": [
+      "vibranium",
+      "celestials"
+    ],
+    "relatedChars": [
+      "general-ross",
+      "sam-wilson",
+      "wolverine"
+    ],
+    "imageWork": "captain-america-4"
+  },
+  {
+    "id": "earth-828",
+    "name": "地球-828（Earth-828）",
+    "category": "place",
+    "summary": "神奇四侠生活的复古未来世界。",
+    "definition": "神奇四侠生活的复古未来世界。",
+    "origin": "这里的里德与苏已经成家，四人一同面对吞星。地球-838 光照会中的里德有独立的经历。",
+    "appearances": [
+      "fantastic-four-1",
+      "doctor-strange-2"
+    ],
+    "related": [
+      "multiverse",
+      "variant"
+    ],
+    "relatedChars": [
+      "reed-richards",
+      "sue-storm",
+      "johnny-storm",
+      "ben-grimm"
+    ],
+    "imageWork": "fantastic-four-1"
+  },
+  {
+    "id": "new-avengers",
+    "name": "新复仇者联盟（New Avengers）",
+    "category": "org",
+    "summary": "瓦伦蒂娜在记者会上给雷霆特攻队宣布的新身份。",
+    "definition": "瓦伦蒂娜在记者会上给雷霆特攻队宣布的新身份。",
+    "origin": "叶莲娜等人把鲍勃从虚无中拉回来，原本准备揭露幕后操纵，却被当众介绍成新团队。山姆也在筹备自己的队伍。",
+    "appearances": [
+      "thunderbolts"
+    ],
+    "related": [
+      "sentry-void"
+    ],
+    "relatedChars": [
+      "bucky-barnes",
+      "yelyena-belova",
+      "bob-reynolds"
+    ],
+    "imageWork": "thunderbolts"
+  },
+  {
+    "id": "latveria",
+    "name": "拉脱维利亚（Latveria）",
+    "category": "place",
+    "summary": "与维克多·冯·杜姆的国家身份和统治背景相关的虚构国度。",
+    "definition": "与维克多·冯·杜姆的国家身份和统治背景相关的虚构国度。",
+    "origin": "在漫画中，杜姆是拉脱维利亚的统治者。这里提供角色背景，不能据此推定电影沿用全部漫画历史。",
+    "appearances": [
+      "avengers-doomsday"
+    ],
+    "related": [
+      "multiverse"
+    ],
+    "relatedChars": [
+      "victor-von-doom"
+    ],
+    "imageWork": "avengers-doomsday"
+  },
+  {
+    "id": "sentry-void",
+    "name": "哨兵与虚无（Sentry and the Void）",
+    "category": "concept",
+    "summary": "哨兵与虚无是实验后鲍勃表现出的两面。",
+    "definition": "哨兵与虚无是实验后鲍勃表现出的两面。",
+    "origin": "虚无把人困在痛苦的记忆中。叶莲娜和队友进入其中，陪鲍勃面对创伤。这里的虚无与 TVA 的虚空没有相同的来源。",
+    "appearances": [
+      "thunderbolts"
+    ],
+    "related": [
+      "new-avengers"
+    ],
+    "relatedChars": [
+      "bob-reynolds",
+      "yelyena-belova"
+    ],
+    "imageWork": "thunderbolts"
   }
 ]

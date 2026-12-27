@@ -1,4 +1,5 @@
 ---
+import {versions,originals} from '../../lib/versions.mjs';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
 import { characters, eraById, storyOrder, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
@@ -55,6 +56,9 @@ const universeEn = {
   <!-- 三段式 -->
   <Guard works={[...cWorks.map(w=>w.id), ...arcStages.map(s=>s.work.id), ...arcRelationships.flatMap(r=>r.works.map(w=>w.id))]} prompt="人物经历和关系包含未看作品">
   <div class="container-text pd-body">
+    {originals[c.id] && <section class="pd-section"><h2 class="pd-section__title">按版本看关系</h2>
+    <a class="explore-link" href={pageUrl('relationships/?person='+c.id)}>{originals[c.id]}</a>
+    {versions.filter(v=>v[1]===c.id).map(v=><a class="explore-link" href={pageUrl('relationships/?person='+v[0])}>{v[2]} · {v[3]}</a>)}</section>}
     <section class="pd-section">
       <h2 class="pd-section__title">他是谁</h2>
       <p class="pd-section__text" set:html={linkConcepts(c.who)}></p>
@@ -78,6 +82,7 @@ const universeEn = {
             <li class="pd-arc__stage">
               <div class="pd-arc__dot">{i + 1}</div>
               <div class="pd-arc__content">
+                {stage.node && <a class="explore-link" href={pageUrl('relationships/?person='+stage.node)}>{originals[stage.node] || versions.find(v=>v[0]===stage.node)?.[3]} · 关系图谱 ↗</a>}
                 <h3 class="pd-arc__stage-title">{stage.title}</h3>
                 <a class="pd-arc__work" href={pageUrl(`works/${stage.work.id}`)} set:html={softenText(stage.work.title)}></a>
                 <p class="pd-arc__summary" set:html={linkConcepts(stage.summary)}></p>
@@ -128,9 +133,9 @@ const universeEn = {
               <img src={posterUrl(m.id)} alt={m.title} loading="lazy" />
             </div>
             <div class="film__info">
-              <span class="film__year">{m.yearLabel}</span>
+              <span class="film__year">{m.yearLabel}{c.appearances?.[m.id] && ' · '+c.appearances[m.id]}</span>
               {isSeries(m) && <span class="film__badge">剧集</span>}
-              <h3 class="film__title">{m.title}</h3>
+              <h3 class="film__title">{m.title.split('（')[0]}</h3>
             </div>
           </a>
         ))}

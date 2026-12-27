@@ -1,6 +1,7 @@
 ---
 // 全站基础布局：head + 顶部导航 + 页脚
 import '../styles/global.css';
+import '../styles/guide.css';
 import Search from '../components/Search.astro';
 const { title = '漫威电影世界图鉴', description = '把看过的 MCU 重新串起来：主线复盘、剧情时序、作品图鉴、人物弧线与概念解释。' } = Astro.props;
 const path = Astro.url.pathname;
@@ -10,6 +11,9 @@ const BASE = import.meta.env.BASE_URL || '/';
 const canonical = `${Astro.url.origin}${path === '/' ? '/' : path}`;
 const nav = [
   { href: `${BASE}`, label: '首页' },
+  { href: `${BASE}multiverse/`, label: '多元宇宙' },
+  { href: `${BASE}relationships/`, label: '关系图谱' },
+  { href: `${BASE}plan/`, label: '智能补课' },
   { href: `${BASE}recap`, label: '主线复盘' },
   { href: `${BASE}timeline`, label: '时间线' },
   { href: `${BASE}works`, label: '作品图鉴' },
@@ -47,8 +51,8 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
 <body id="top">
   <header class="site-nav">
     <div class="inner">
-      <a class="brand" href={`${BASE}`}><strong>漫威</strong>图鉴</a>
-      <nav class="links">
+      <a class="brand" href={`${BASE}`}><img src={BASE+"favicon.svg"} alt="" width="35" height="35"/>漫威图鉴</a>
+      <nav class="links" id="nav-links" aria-label="全站导航">
         {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} class:list={['', { active: isActive(n.href) }]} aria-label={n.label}><span>{n.label}</span><small>{({'主线复盘':'主线','作品图鉴':'作品','人物墙':'人物','概念库':'概念','常见疑问':'问答'})[n.label] || n.label}</small></a>)}
       </nav>
       <div class="nav-tools">
@@ -57,11 +61,14 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
           防剧透<span class="only-safe">开</span>
         </button>
         <Search />
+        <button id="menu" aria-controls="nav-links" aria-expanded="false">菜单</button>
       </div>
     </div>
   </header>
 
   <div role="status" id="shield-note" hidden></div>
+  <nav hidden id="trail" aria-label="探索路径" class="container-wide"></nav>
+  <script>import '../lib/navigation'</script>
   <main>
     <slot />
   </main>

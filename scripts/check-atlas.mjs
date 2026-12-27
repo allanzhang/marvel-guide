@@ -31,3 +31,29 @@ const example=new Map([['a',new Map([['b',1],['c',1]])],['b',new Map([['c',1]])]
 assert.deepEqual(shortestPath(example,'a','d'),['a','c','d']);
 assert.deepEqual(shortestPath(example,'d','a'),[]);
 console.log('交互图鉴校验通过，'+events.length+' 个事件，'+total/2+' 对关系。');
+
+import {splitVersions} from '../src/lib/versions.mjs';
+const resolved=network(splitVersions(people));
+for(const [id,edges] of resolved){
+  for(const edge of edges.values()){
+    assert(edge.works.size,id);
+    for(const key of edge.works)assert(works.has(key),key);
+  }
+}
+assert(!resolved.get('loki').has('kang'));
+assert(resolved.get('loki-2012').has('remains'));
+assert(!resolved.get('reed-838').has('sue-storm'));
+assert(shortestPath(resolved,'gambit','tony-stark').length);
+for(const [i,[id,,,,,,flow]] of events.entries()){
+  assert(flow.kind && flow.route,id);
+  for(const key of [flow.previous,...flow.context||[]].filter(Boolean))
+    assert(events.slice(0,i).some(e=>e[0]===key),id+' → '+key);
+}
+for(const p of people){
+  const appearances=new Set([...p.movies,...p.series||[]]);
+  for(const stage of p.characterArc.stages)assert(appearances.has(stage.work),p.id+' '+stage.work);
+  for(const w of works.values())assert.equal(appearances.has(w.id),w.characters.includes(p.id),p.id+' '+w.id);
+}
+console.log('按版本拆分后共 '+resolved.size+' 个节点、'+[...resolved.values()].reduce((n,m)=>n+m.size,0)/2+' 对关系。');
+for(const p of people)for(const s of p.characterArc.stages)if(s.node)assert(resolved.has(s.node),s.node);
+for(const w of works.values())for(const s of w.aftermath?.characterStates||[])assert(w.characters.includes(s.id),w.id+' '+s.id);

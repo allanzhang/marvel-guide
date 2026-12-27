@@ -8,10 +8,11 @@ const byCat = (cat) => concepts.filter((c) => c.category === cat);
 
 <Base title="概念库 · 漫威电影世界图鉴" description="漫威电影宇宙核心概念词条：无限宝石、魔法体系、神秘组织、地点领域与重要事件，帮你读懂剧情里的设定名词。">
   <section class="cg-hero container-wide">
-    <p class="cg-kicker">图鉴词条 · LORE</p>
-    <h1 class="cg-title">概念库 <span class="en">Concepts & Lore</span></h1>
-    <p class="cg-desc">无限宝石、魔法体系、神秘组织、宇宙领域——看懂剧情前，先弄懂这些设定名词。</p>
+    <p class="cg-kicker">{concepts.length} 个设定</p>
+    <h1 class="cg-title">概念库</h1>
+    <p class="cg-desc">从“变体”到“宇宙碰撞”，先弄清容易混淆的设定。</p>
   </section>
+  <nav class="lexicon container-wide" aria-label="常用设定">{concepts.filter(c=>c.imageWork).map(c=><a href={pageUrl('concepts/'+c.id)}>{c.name.split('（')[0]}</a>)}</nav>
   <FilterBar filters={[['category','全部概念',conceptOrder]]} />
 
   {
@@ -25,10 +26,10 @@ const byCat = (cat) => concepts.filter((c) => c.category === cat);
             {members.map((c) => (
               <a data-entry class="ccard" href={pageUrl(`concepts/${c.id}`)}>
                 <div class="ccard__media">
-                  <img src={backdropUrl(c.id)} alt={c.name} loading="lazy" />
+                  <img src={backdropUrl(c.imageWork?'work-'+c.imageWork:c.id)} alt={c.name} loading="lazy" />
                 </div>
                 <div class="ccard__body">
-                  <h3 class="ccard__name">{c.name}</h3>
+                  <h3 class="ccard__name">{c.name.split('（')[0]}</h3>
                   <p class="ccard__summary spoiling">{c.summary}</p>
                 </div>
               </a>

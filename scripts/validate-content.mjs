@@ -143,14 +143,6 @@ for (const c of characters) {
   }
 }
 
-// 作品详情页主线信息：核心作品必须补齐全局定位、关键记忆点和片后状态
-const storyRoleRequiredWorks = new Set([
-  'captain-america-first-avenger', 'iron-man-1', 'thor-1', 'avengers-1',
-  'winter-soldier', 'guardians-1', 'age-of-ultron', 'civil-war',
-  'doctor-strange-1', 'ragnarok', 'ant-man-and-wasp', 'infinity-war',
-  'endgame', 'spider-man-no-way-home', 'doctor-strange-2', 'ant-man-3',
-  'avengers-doomsday', 'avengers-secret-wars', 'loki', 'wandavision'
-]);
 const narrativeRoleRequiredConcepts = new Set([
   'infinity-stones', 'space-stone', 'reality-stone', 'power-stone',
   'mind-stone', 'time-stone', 'soul-stone', 'multiverse', 'sacred-timeline',
@@ -160,16 +152,17 @@ const narrativeRoleRequiredConcepts = new Set([
 
 function validateStoryRole(work, label) {
   if (work.releaseStatus && !['released','upcoming'].includes(work.releaseStatus)) err(label + ' 上映状态无效');
+  if (!isNonEmptyString(work.storyRole)) err(label + ' 缺主线定位');
+  for(const q of work.verifiedQuotes||[]){
+    if(!q.text||!q.source||!q.position||!q.url?.startsWith('https://'))err(label+' 公开台词必须有出处和场景');
+  }
   if (work.releaseStatus === 'upcoming') {
     if (work.aftermath || work.watchPriority || work.keyTakeaways) err(label + ' 未上映作品不可预填观后结论');
     return;
   }
   if (work.releaseStatus === 'released' && /未上映|待上映|待正片/.test(JSON.stringify(work))) err(label + ' 含过期前瞻');
-  const required = storyRoleRequiredWorks.has(work.id) || work.storyRole || work.keyTakeaways || work.aftermath;
-  if (!required) return;
-  if (!isNonEmptyString(work.storyRole)) err(`${label} 缺 storyRole`);
   if (!isNonEmptyArray(work.keyTakeaways)) err(`${label} 缺 keyTakeaways`);
-  if (!work.aftermath && work.releaseStatus === 'released') return;
+
   if (!work.aftermath || typeof work.aftermath !== 'object') err(`${label} 缺 aftermath`);
   if (work.aftermath) {
     for (const bucket of ['setup', 'payoff']) {

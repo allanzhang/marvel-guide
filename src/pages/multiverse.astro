@@ -5,52 +5,68 @@ import Explore from '../components/Explore.astro';
 import {workById,charById,pageUrl,portraitUrl,mediaUrl} from '../lib/data.mjs';
 import {events,lanes} from '../../content/branches.json';
 import '../styles/atlas.css';
+function nodeFor(event,person){
+  if(person==='loki' && event!=='new-york')return 'loki-2012';
+  if(person==='kang' && event!=='council')return 'remains';
+  if(person==='gamora')return 'gamora-2014';
+  if(person==='wolverine' && event==='anchor')return 'logan-original';
+  if(person==='reed-richards' && event==='838')return 'reed-838';
+  return person;
+}
 const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
 ---
 <Base title="多元宇宙时间线 · 漫威图鉴" description="从纽约大战到毁灭之日，沿五条故事线追踪时间分支、跨宇宙相遇和关键人物。">
 <div class="atlas container-wide">
   <Explore active="time"/>
   <h1>多元宇宙时间线</h1>
-  <p>沿着颜色追踪故事，点击交点看不同世界如何相遇。按剧情阅读顺序排列，含前作剧透。</p>
+  <p>颜色标记地点或时间分支，箭头表示流向。按故事线阅读，编号顺序不代表因果。</p>
   <div class="tools spoiling" aria-label="筛选故事线">
     <button data-lane="all" aria-pressed="true">全部</button>
     {lanes.map(([id,label,color])=><button data-lane={id} style={'--tone:'+color}><i></i>{label}</button>)}
   </div>
   <div class="split">
     <div class="surface" id="tracks">
-      <div class="legend"><span id="total"></span><span class="spoiling">连线表示故事交集，非宇宙合并</span><span class="only-safe">未看事件已隐藏</span></div>
-      {events.map(([id,title,work,tracks],i)=>{
-        const x=pos(tracks[0]);
+      <div class="legend"><span id="total"></span><span class="spoiling">实心点为起点，箭头为去向</span><span class="only-safe">未看事件已隐藏</span></div>
+      {events.map(([id,title,work,tracks,,,flow],i)=>{
+        const x=pos(tracks[0]), end=pos(tracks.at(-1));
+        const color=lanes.find(l=>l[0]===tracks[0])[2];
         return <div class="row">
           <button class="event" data-event={id} data-lanes={tracks.join(' ')} aria-controls={'story-'+id}>
             <svg data-guard={work} viewBox="0 0 158 80" preserveAspectRatio="none" aria-hidden="true">
               {lanes.map(([lane,,color])=>{
                 const u=pos(lane), hit=tracks.includes(lane);
-                return <g stroke={color} fill="none" opacity={hit?1:0.26} stroke-width={hit?3:1.6}>
-                  <path d={'M'+u+' -1 V81'}/>
-                  {hit && x!==u && <path d={'M'+u+' 0 C'+u+' 33 '+x+' 7 '+x+' 40 S'+u+' 47 '+u+' 80'}/>}
-                  {hit && <circle cx={u} cy="40" r="5" fill={color} stroke="#101622" stroke-width="2"/>}
+                return <g stroke={color} fill="none" opacity={hit?1:0.22} stroke-width={hit?3:1.6}>
+                  <path d={id==='heist'&&lane==='parallel'?'M'+u+' 58 V81':'M'+u+' -1 V81'}/>
+                  {hit && <circle cx={u} cy={u===x?24:58} r="4" fill={color}/>}
                 </g>
               })}
-              <circle cx={x} cy="40" r="10" stroke={lanes.find(l=>l[0]===tracks[0])[2]} fill="none" stroke-width="2"/>
+              {tracks.length>1 && tracks.slice(1).map(dest=><path d={`M${x} 24 C${x} 48 ${pos(dest)} 30 ${pos(dest)} 58`} stroke={color} stroke-width="3" fill="none"/>)}
+              {flow.kind==='分支' && <path d={`M${x-6} 58 h12 l-6 10 Z`} fill={color}/>}
+              <circle cx={x} cy="24" r="8" stroke={color} fill={color} stroke-width="2"/>
+              <path d={`M${end-8} 54 h16 l-8 12 Z`} fill="white"/>
             </svg>
-            <span class="label"><small>{String(i+1).padStart(2,'0')}　{workById[work].title.split('（')[0]}</small><strong data-guard={work}>{title}</strong><strong class="locked-title">事件已隐藏</strong></span>
+            <span class="label"><small>{String(i+1).padStart(2,'0')}　{workById[work].title.split('（')[0]}</small><strong data-guard={work}><em>{flow.kind}</em> {title}</strong><strong class="locked-title">事件已隐藏</strong></span>
             <span class="arrow">›</span>
           </button>
         </div>
       })}
     </div>
     <div class="info" id="story" aria-live="polite">
-    {events.map(([id,title,work,tracks,people,description])=>
+    {events.map(([id,title,work,tracks,people,description,flow])=>
       <article id={'story-'+id} hidden>
         <Guard works={[work]} prompt="事件与剧照已隐藏">
         <img class="still" loading="lazy" src={mediaUrl(workById[work].stills[0])} alt=""/>
         <div class="pad">
           <span class="gold">{tracks.map(t=>lanes.find(l=>l[0]===t)[1]).join(' × ')}</span>
-          <h2>{title}</h2><p>{description}</p>
+          <h2>{title}</h2><strong class="flow">{flow.route}</strong><p>{description}</p>
+          <div class="causes">
+            {flow.previous && <a href={pageUrl('multiverse/?event='+flow.previous)}>← 前因 · 第 {events.findIndex(e=>e[0]===flow.previous)+1} 项</a>}
+            {events.map((e,i)=>flow.context?.includes(e[0]) && flow.previous!==e[0] && <a href={pageUrl('multiverse/?event='+e[0])}>背景 · 第 {i+1} 项</a>)}
+            {events.map((e,i)=>e[6].previous===id && <a href={pageUrl('multiverse/?event='+e[0])}>后续 · 第 {i+1} 项 →</a>)}
+          </div>
           <a class="source" href={pageUrl('works/'+work)}>回顾《{workById[work].title.split('（')[0]}》 ↗</a>
           <p>在关系图谱中查看</p>
-          <div class="chips">{people.map(person=><a href={pageUrl('relationships/?person='+person)}><img loading="lazy" alt="" src={portraitUrl(person)}/>{charById[person].name.split('（')[0]}</a>)}</div>
+          <div class="chips">{people.map(person=><a href={pageUrl('relationships/?person='+nodeFor(id,person))}><img loading="lazy" alt="" src={portraitUrl(person)}/>{charById[person].name.split('（')[0]}</a>)}</div>
         </div>
         </Guard>
         <a class="locked-link" href={pageUrl('works/'+work)}>查看《{workById[work].title.split('（')[0]}》并标记进度 ↗</a>
@@ -117,6 +133,9 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
   restore();
 </script>
 <style>
+.flow,.label em,.causes a{color:var(--gold);font-weight:600;font-style:normal;font-size:13px}
+.flow{display:block;margin:8px 0}
+.causes{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 .label .locked-title,.locked-link{display:none}
 :global(html[data-safe]) .event:not(:has(svg[data-clear])){grid-template-columns:1fr 22px;padding-left:24px}
 :global(html[data-safe]) .event:not(:has(svg[data-clear])) .locked-title{display:block;color:var(--ink-soft)}

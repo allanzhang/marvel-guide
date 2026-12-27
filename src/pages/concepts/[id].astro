@@ -15,10 +15,10 @@ const firstAppearanceWork = narrative ? workById[narrative.firstAppearance] : nu
 const relatedChars = [
   ...new Set([...(c.relatedChars || []), ...(narrative?.relatedCharacters || [])])
 ].map((id) => charById[id]).filter(Boolean);
-const cBackdrop = backdropUrl(c.id);
+const cBackdrop = backdropUrl(c.imageWork?'work-'+c.imageWork:c.id);
 ---
 
-<Base title={`${c.name} · 漫威概念库`} description={`${c.summary}——${c.name}的来源、背景与在漫威电影宇宙中的出现。`}>
+<Base title={`${c.name} · 漫威概念库`} description={`${c.name}的来源、背景与在漫威电影宇宙中的出现。`}>
   <section class="cd-hero full-bleed">
     <img class="cd-hero__bg spoiling" src={cBackdrop} alt="" aria-hidden="true" />
     <div class="cd-hero__shade"></div>

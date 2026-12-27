@@ -26,14 +26,22 @@ import { pageUrl } from '../lib/data.mjs';
     const pool=document.documentElement.hasAttribute('data-safe')?data.filter(x=>!['主线','问答'].includes(x.kind)):data;
     const hits:Entry[] = search(pool,term);
     status.textContent = term ? (hits.length ? '找到 '+hits.length+' 条结果' : '没有匹配结果，试试更短的关键词') : '近期作品';
-    list.replaceChildren(...hits.map(x=>{
+    const groups=new Map<string,Entry[]>();
+    for(const hit of hits){
+      if(!groups.has(hit.kind))groups.set(hit.kind,[]);
+      groups.get(hit.kind)!.push(hit);
+    }
+    list.replaceChildren();
+    for(const [category,rows] of groups){
+      const head=document.createElement('h3');
+      head.textContent=category+' · '+rows.length;
+      list.append(head,...rows.map(x=>{
       const a=document.createElement('a');
       a.href=x.href;
-      const kind=document.createElement('small');
-      kind.textContent=x.kind;
-      a.append(kind,x.label);
+      a.textContent=x.label;
       return a;
     }));
+    }
     list.scrollTop=0;
   }
   window.addEventListener('shieldchange',()=>{if(data.length)render()});
@@ -60,6 +68,13 @@ import { pageUrl } from '../lib/data.mjs';
   input.addEventListener('keydown',e=>{
     if(e.key==='Enter' && !e.isComposing){e.preventDefault();list.querySelector('a')?.click()}
     if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('a')?.focus()}
+  });
+  list.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    e.preventDefault();
+    const links=Array.from(list.querySelectorAll('a'));
+    const index=links.indexOf(document.activeElement as HTMLAnchorElement)+(e.key==='ArrowDown'?1:-1);
+    (links[index]||input).focus();
   });
   list.addEventListener('click',()=>modal.close());
   modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});

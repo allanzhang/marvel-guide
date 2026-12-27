@@ -1,24 +1,527 @@
 {
   "lanes": [
-    ["main","主宇宙","#f2c285"],
-    ["tva","洛基 / TVA","#62e0b0"],
-    ["parallel","其他平行世界","#b5a1ff"],
-    ["mutants","变种人","#6acaff"],
-    ["four","神奇四侠","#ff878f"]
+    [
+      "main",
+      "主世界 616",
+      "#f2c285"
+    ],
+    [
+      "tva",
+      "时间之外 / TVA",
+      "#62e0b0"
+    ],
+    [
+      "parallel",
+      "其他现实与分支",
+      "#b5a1ff"
+    ],
+    [
+      "mutants",
+      "地球 10005",
+      "#6acaff"
+    ],
+    [
+      "four",
+      "地球 828",
+      "#ff878f"
+    ]
   ],
   "events": [
-    ["new-york","纽约大战","avengers-1",["main"],["steve-rogers","tony-stark","loki"],"2012 年，复仇者第一次并肩作战。记住战败后被押送的洛基，后来有人回到了这个时刻。"],
-    ["heist","回到纽约，洛基逃走","endgame",["main","tva"],["loki","tony-stark","scott-lang"],"为了挽回响指造成的损失，复仇者回到过去寻找宝石。行动出了意外，2012 年的洛基拿到宇宙魔方逃走。这条分支通向《洛基》，原来那段历史依然存在。"],
-    ["variant","变体被 TVA 逮捕","loki",["tva"],["loki","kang"],"第一季里，洛基得知有人在裁剪偏离既定轨迹的时间线。他和希尔维追到时间尽头，见到了维持这套秩序的遗留之人。"],
-    ["westview","西景镇的告别","wandavision",["main"],["wanda-maximoff","vision","monica-rambeau"],"旺达撤去笼罩西景镇的结界，也失去了在那里建立的家庭。她对孩子的思念，将她引向其他现实。"],
-    ["spiders","三个彼得相遇","spider-man-no-way-home",["main","parallel"],["peter-parker","stephen-strange"],"失控的咒语把其他世界的访客带到彼得身边。三位蜘蛛侠都叫彼得·帕克，却各有自己的过去。"],
-    ["incursion","奇异博士穿越现实","doctor-strange-2",["main","parallel"],["stephen-strange","america-chavez","wanda-maximoff"],"查韦斯能打开通往不同世界的入口。奇异博士跟着她穿越现实，了解到两个宇宙之间的边界被侵蚀时，碰撞可能毁掉整个世界。"],
-    ["council","量子领域里的康","ant-man-3",["main"],["scott-lang","kang"],"蚁人一家遇见被放逐的征服者康。他和洛基遇到的遗留之人是不同变体，不能把两人的行动视作同一个人的经历。"],
-    ["tree","洛基托起时间线","loki",["tva"],["loki"],"第二季结尾，洛基选择维系众多时间线，让不同的人生继续展开。他守住了选择的可能，各个世界仍要面对自己的危机。"],
-    ["void","死侍寻找金刚狼","deadpool-3",["mutants","tva"],["deadpool","wolverine"],"死侍为拯救自己的世界，找到了另一个宇宙的金刚狼。他们与 TVA 发生交集。这里的金刚狼有自己的经历。"],
-    ["family","另一颗地球的第一家庭","fantastic-four-1",["four"],["reed-richards","sue-storm","johnny-storm","ben-grimm"],"在复古未来风格的平行地球，神奇四侠早已家喻户晓。里德和苏既要保护家人，也要为自己的星球寻找出路。"],
-    ["shield","山姆接过责任","captain-america-4",["main"],["sam-wilson","general-ross"],"从史蒂夫交出盾牌到山姆以美国队长的身份行动，新一代英雄开始面对自己的政治与信任危机。"],
-    ["team","另一支队伍集结","thunderbolts",["main"],["bucky-barnes","yelyena-belova","bob-reynolds","john-walker","red-guardian","ghost"],"叶莲娜等人逃出金库后，与巴基一起面对哨兵的另一面「虚无」。瓦伦蒂娜在记者面前宣布他们是新复仇者。"],
-    ["doomsday","毁灭之日，三方相遇","avengers-doomsday",["main","mutants","four"],["victor-von-doom","sam-wilson","reed-richards","sue-storm","thor","charles-xavier","magneto"],"复仇者、X 战警与神奇四侠共同面对毁灭博士。这里仅展示公开的阵营关系，不涉及结局，也不代表三个世界已经合并。"]
+    [
+      "new-york",
+      "纽约大战",
+      "avengers-1",
+      [
+        "main"
+      ],
+      [
+        "steve-rogers",
+        "tony-stark",
+        "loki"
+      ],
+      "2012 年，复仇者第一次并肩作战。战败的洛基被押走。",
+      {
+        "kind": "起点",
+        "previous": null,
+        "route": "纽约大战留下可供回溯的历史节点"
+      }
+    ],
+    [
+      "heist",
+      "回到纽约，洛基逃走",
+      "endgame",
+      [
+        "main",
+        "parallel"
+      ],
+      [
+        "loki",
+        "tony-stark",
+        "scott-lang"
+      ],
+      "复仇者回到过去寻找宝石。2012 年的洛基拿到宇宙魔方逃走。新的经历从这里开始，原来那段历史依然存在。",
+      {
+        "kind": "分支",
+        "previous": "new-york",
+        "route": "主世界 → 2012 年分支"
+      }
+    ],
+    [
+      "gamora",
+      "2014 年的卡魔拉来到未来",
+      "endgame",
+      [
+        "parallel",
+        "main"
+      ],
+      [
+        "gamora",
+        "nebula"
+      ],
+      "来自过去的卡魔拉与未来的星云联手。她留在这个时代，却没有与星爵相爱的那段经历。",
+      {
+        "kind": "穿越",
+        "previous": "heist",
+        "route": "2014分支→主世界"
+      }
+    ],
+    [
+      "variant",
+      "变体被 TVA 逮捕",
+      "loki",
+      [
+        "parallel",
+        "tva"
+      ],
+      [
+        "loki",
+        "kang"
+      ],
+      "TVA 重置逃走现场，把这个洛基带回总部。他接下追捕另一位洛基变体的任务，在追查中开始怀疑 TVA。",
+      {
+        "kind": "拘捕",
+        "previous": "heist",
+        "route": "逃走分支→TVA"
+      }
+    ],
+    [
+      "prune",
+      "被裁剪者抵达虚空",
+      "loki",
+      [
+        "tva"
+      ],
+      [
+        "loki"
+      ],
+      "裁剪把洛基送到时间尽头。他与不同版本的自己相遇，穿过艾里奥斯，找到时间尽头的城堡。",
+      {
+        "kind": "裁剪",
+        "previous": "variant",
+        "route": "TVA→虚空"
+      }
+    ],
+    [
+      "choice",
+      "希尔维打破既定秩序",
+      "loki",
+      [
+        "tva",
+        "parallel"
+      ],
+      [
+        "loki",
+        "kang"
+      ],
+      "希尔维杀死遗留之人，原本受管控的分支不断增加。TVA 也必须重新决定如何对待分支。",
+      {
+        "kind": "分岔",
+        "previous": "prune",
+        "route": "时间尽头→多条分支"
+      }
+    ],
+    [
+      "loom",
+      "织机过载，分支面临消亡",
+      "loki",
+      [
+        "parallel",
+        "tva"
+      ],
+      [
+        "loki"
+      ],
+      "洛基反复尝试扩容，最终发现织机的保险机制会清除神圣时间线以外的分支。",
+      {
+        "kind": "过载",
+        "previous": "choice",
+        "route": "不断增加的分支→织机"
+      }
+    ],
+    [
+      "tree",
+      "洛基托起时间线",
+      "loki",
+      [
+        "tva",
+        "parallel"
+      ],
+      [
+        "loki"
+      ],
+      "第二季结尾，洛基选择维系众多时间线，让不同的人生继续展开。他守住了选择的可能，各个世界仍要面对自己的危机。",
+      {
+        "kind": "维系",
+        "previous": "loom",
+        "route": "洛基 → 存续的分支"
+      }
+    ],
+    [
+      "westview",
+      "西景镇的告别",
+      "wandavision",
+      [
+        "main"
+      ],
+      [
+        "wanda-maximoff",
+        "vision",
+        "monica-rambeau"
+      ],
+      "旺达撤去笼罩西景镇的结界，也失去了在那里建立的家庭。她对孩子的思念，将她引向其他现实。",
+      {
+        "kind": "起点",
+        "previous": null,
+        "route": "西景镇的家庭与失去"
+      }
+    ],
+    [
+      "spiders",
+      "三个彼得相遇",
+      "spider-man-no-way-home",
+      [
+        "parallel",
+        "main"
+      ],
+      [
+        "peter-parker",
+        "stephen-strange"
+      ],
+      "失控的咒语把其他世界的访客带到彼得身边。三位蜘蛛侠都叫彼得·帕克，却各有自己的过去。",
+      {
+        "kind": "跨界",
+        "previous": null,
+        "route": "其他现实→主世界"
+      }
+    ],
+    [
+      "return",
+      "访客返回各自的世界",
+      "spider-man-no-way-home",
+      [
+        "main",
+        "parallel"
+      ],
+      [
+        "peter-parker",
+        "stephen-strange"
+      ],
+      "彼得请斯特兰奇让所有人忘记彼得·帕克。访客回到原来的世界，主世界的人也失去了关于他的记忆。",
+      {
+        "kind": "回归",
+        "previous": "spiders",
+        "route": "主世界→访客原世界"
+      }
+    ],
+    [
+      "incursion",
+      "奇异博士穿越现实",
+      "doctor-strange-2",
+      [
+        "main",
+        "parallel"
+      ],
+      [
+        "stephen-strange",
+        "america-chavez",
+        "wanda-maximoff"
+      ],
+      "查韦斯能打开通往不同世界的入口。奇异博士跟着她穿越现实，了解到两个宇宙之间的边界被侵蚀时，碰撞可能毁掉整个世界。",
+      {
+        "kind": "穿越",
+        "previous": "westview",
+        "route": "主世界→其他现实"
+      }
+    ],
+    [
+      "838",
+      "光照会解释宇宙碰撞",
+      "doctor-strange-2",
+      [
+        "parallel"
+      ],
+      [
+        "reed-richards",
+        "stephen-strange"
+      ],
+      "地球-838 的里德警告奇异博士，跨宇宙干预可能侵蚀现实边界。他所在的光照会曾经面对过这种危机。",
+      {
+        "kind": "风险",
+        "previous": "incursion",
+        "route": "地球838的碰撞记录"
+      }
+    ],
+    [
+      "book",
+      "旺达终止梦行",
+      "doctor-strange-2",
+      [
+        "parallel",
+        "main"
+      ],
+      [
+        "wanda-maximoff",
+        "america-chavez"
+      ],
+      "查韦斯让旺达看见另一个家庭的恐惧。旺达放弃夺取孩子，摧毁各个世界的黑暗神书。",
+      {
+        "kind": "终止",
+        "previous": "838",
+        "route": "838的梦行→主世界"
+      }
+    ],
+    [
+      "council",
+      "量子领域里的康",
+      "ant-man-3",
+      [
+        "main"
+      ],
+      [
+        "scott-lang",
+        "kang"
+      ],
+      "斯科特在量子领域遇到被流放的征服者康。康企图利用皮姆粒子重启自己的飞船。",
+      {
+        "kind": "独立",
+        "previous": null,
+        "route": "主世界→量子领域"
+      }
+    ],
+    [
+      "rift",
+      "莫妮卡被留在另一侧",
+      "the-marvels",
+      [
+        "main",
+        "parallel"
+      ],
+      [
+        "monica-rambeau",
+        "beast"
+      ],
+      "莫妮卡封住裂缝后在陌生的实验室醒来，见到了野兽。仅凭这场相遇还不能确定地球编号。",
+      {
+        "kind": "滞留",
+        "previous": null,
+        "route": "主世界→编号未明的现实",
+        "context": [
+          "westview"
+        ]
+      }
+    ],
+    [
+      "anchor",
+      "锚定之人离世",
+      "deadpool-3",
+      [
+        "mutants",
+        "tva"
+      ],
+      [
+        "deadpool",
+        "wolverine"
+      ],
+      "悖论先生告诉死侍，原世界的罗根死亡后，时间线会慢慢衰败。他决定用装置提前结束这个世界。",
+      {
+        "kind": "危机",
+        "previous": null,
+        "route": "地球10005→TVA"
+      }
+    ],
+    [
+      "void",
+      "死侍寻找金刚狼",
+      "deadpool-3",
+      [
+        "parallel",
+        "tva"
+      ],
+      [
+        "deadpool",
+        "wolverine"
+      ],
+      "死侍为拯救自己的世界，找到了另一个宇宙的金刚狼。他们与 TVA 发生交集。这里的金刚狼有自己的经历。",
+      {
+        "kind": "寻人",
+        "previous": "anchor",
+        "route": "另一位罗根→虚空",
+        "context": [
+          "prune"
+        ]
+      }
+    ],
+    [
+      "rescue",
+      "联手阻止时间撕裂器",
+      "deadpool-3",
+      [
+        "tva",
+        "mutants"
+      ],
+      [
+        "wolverine",
+        "deadpool"
+      ],
+      "两人从虚空返回，分担能量令装置失效。韦德的世界得以延续，同行的罗根留下来。",
+      {
+        "kind": "回归",
+        "previous": "void",
+        "route": "虚空→地球10005"
+      }
+    ],
+    [
+      "family",
+      "另一颗地球的第一家庭",
+      "fantastic-four-1",
+      [
+        "four"
+      ],
+      [
+        "reed-richards",
+        "sue-storm",
+        "johnny-storm",
+        "ben-grimm"
+      ],
+      "在复古未来风格的平行地球，神奇四侠早已家喻户晓。里德和苏既要保护家人，也要为自己的星球寻找出路。",
+      {
+        "kind": "起点",
+        "previous": null,
+        "route": "地球828的第一家庭"
+      }
+    ],
+    [
+      "shield",
+      "山姆接过责任",
+      "captain-america-4",
+      [
+        "main"
+      ],
+      [
+        "sam-wilson",
+        "general-ross"
+      ],
+      "从史蒂夫交出盾牌到山姆以美国队长的身份行动，新一代英雄开始面对自己的政治与信任危机。",
+      {
+        "kind": "传承",
+        "previous": null,
+        "route": "主世界的盾牌"
+      }
+    ],
+    [
+      "team",
+      "另一支队伍集结",
+      "thunderbolts",
+      [
+        "main"
+      ],
+      [
+        "bucky-barnes",
+        "yelyena-belova",
+        "bob-reynolds",
+        "john-walker",
+        "red-guardian",
+        "ghost"
+      ],
+      "叶莲娜等人逃出金库后，与巴基一起面对哨兵的另一面「虚无」。瓦伦蒂娜在记者面前宣布他们是新复仇者。",
+      {
+        "kind": "集结",
+        "previous": null,
+        "route": "主世界的新队伍"
+      }
+    ],
+    [
+      "signal",
+      "轨道上出现陌生飞船",
+      "thunderbolts",
+      [
+        "main"
+      ],
+      [
+        "bucky-barnes",
+        "yelyena-belova"
+      ],
+      "新复仇者收到来自太空的警报，画面中飞船带有四字标志。仅凭标志无法判断船内成员。",
+      {
+        "kind": "预警",
+        "previous": "team",
+        "route": "主世界近地轨道"
+      }
+    ],
+    [
+      "doomsday",
+      "毁灭之日，三方相遇",
+      "avengers-doomsday",
+      [
+        "four",
+        "mutants",
+        "main"
+      ],
+      [
+        "victor-von-doom",
+        "sam-wilson",
+        "reed-richards",
+        "sue-storm",
+        "thor",
+        "charles-xavier",
+        "magneto"
+      ],
+      "多个现实遭遇碰撞危机。地球-828 的神奇四侠与主世界英雄、变种人都被卷入其中。",
+      {
+        "kind": "碰撞",
+        "previous": null,
+        "route": "地球828、10005与主世界交汇",
+        "context": [
+          "family",
+          "signal",
+          "rescue",
+          "838"
+        ]
+      }
+    ],
+    [
+      "battleworld",
+      "斗界出现",
+      "avengers-doomsday",
+      [
+        "main",
+        "mutants",
+        "four",
+        "parallel"
+      ],
+      [
+        "victor-von-doom",
+        "reed-richards"
+      ],
+      "杜姆重塑现实，斗界出现。这里标出新秩序的形成，不把它视为普通的跨界旅行，也不预判下一部的结局。",
+      {
+        "kind": "重塑",
+        "previous": "doomsday",
+        "route": "多个现实→斗界",
+        "context": [
+          "doomsday"
+        ]
+      }
+    ]
   ]
 }

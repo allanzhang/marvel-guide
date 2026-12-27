@@ -17,7 +17,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       </div>
       <p id="logic"></p>
       <p id="count" aria-live="polite"></p>
-      <progress id="progress" aria-label="路线进度"></progress>
+      <p id="omitted"></p><details><summary>查看可略过的作品</summary><p id="titles"></p></details><progress id="progress" aria-label="路线进度"></progress>
       <a class="library" href={pageUrl('works/?watch=seen')}>管理看过的作品 ↗</a>
     </aside>
     <section>
@@ -47,7 +47,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
   const instructions=new Map([
     ['short','只看最直接的核心前作，适合快速接上主线。'],
     ['standard','加入与人物、设定相关的前作，兼顾背景和篇幅。'],
-    ['full','沿推荐清单继续追溯前作。遇到看过的作品，就停止追溯该分支。']
+    ['full','沿推荐清单继续追溯前作。总数固定，进度含已看与可略过的前作。']
   ]);
   let mode='standard';
   const focus:Record<string,string>={
@@ -74,24 +74,33 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     const seen=new Set(all.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
     const steps=plan(rules,target.id,mode,seen);
     const pending=steps.filter(s=>!s.seen);
-    const finished=steps.length-pending.length;
+    const baseline=plan(rules,target.id,mode,new Set());
+    const finished=baseline.filter(s=>seen.has(s.id)).length;
+    const skipped=baseline.length-finished-pending.length;
+    const omitted=baseline.filter(s=>!seen.has(s.id)&&!steps.some(x=>x.id===s.id));
+    get('omitted').hidden=!skipped;
+    get('omitted').textContent=skipped?'已看过后续作品，可略过 '+skipped+' 部前作。它们不计入已看。':'';
+    get('titles').textContent=omitted.map(s=>works.get(s.id)!.title).join('、');
+    get('titles').parentElement!.hidden=!skipped;
     (get('poster') as HTMLImageElement).src=target.poster;
     get('chosen').textContent=target.title;
     get('status').textContent=target.future?'未上映 · 前瞻':seen.has(target.id)?'已看过 · 重温':target.type;
     (get('go') as HTMLAnchorElement).href=target.href;
     modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
     get('logic').textContent=instructions.get(mode)!;
-    get('count').textContent=steps.length?'已看 '+finished+' / '+steps.length+'　还需补 '+pending.length+' 部':'本档无需补课';
+    get('count').textContent=steps.length?'已看 '+finished+' / '+baseline.length+'　还需补 '+pending.length+' 部':'本档无需补课';
     progress.hidden=!steps.length;
-    progress.max=steps.length||1;
-    progress.value=finished;
+    progress.max=baseline.length||1;
+    progress.value=finished+skipped;
+    progress.setAttribute('aria-valuetext','已看 '+finished+' 部，可略过 '+skipped+' 部，待补 '+pending.length+' 部');
+    progress.title='路线完成度包含已看和可略过的作品';
     get('empty').textContent=!steps.length?'可以直接看目标作品。':!pending.length?'这条路线已完成，可以开始看目标作品了。':'';
     get('queue').replaceChildren();
     done.hidden=!finished;
-    done.querySelector('summary')!.textContent='已跳过 '+finished+' 部看过的作品';
+    done.querySelector('summary')!.textContent='已看 '+finished+' 部 · 可撤销';
     done.querySelector('ol')!.replaceChildren();
     let index=0;
-    for(const step of steps){
+    for(const step of [...pending,...baseline.filter(s=>seen.has(s.id)).map(s=>({...s,seen:true}))]){
       const w=works.get(step.id)!;
       const item=document.createElement('li');
       const link=document.createElement('a');

@@ -1,11 +1,12 @@
 import { protectedMode,unlocked } from './shield';
 import { network, shortestPath, categories } from './network.mjs';
 
-type Person = {variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
+import {splitVersions,originals} from './versions.mjs';
+type Person = {base?:string;variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
 type Edge = {records:{from:string;type:string;text:string}[];works:Set<string>};
 const el = (id:string) => document.getElementById(id)!;
 const data = el('dataset').dataset;
-const people:Person[] = JSON.parse(data.people!);
+const people:Person[] = splitVersions(JSON.parse(data.people!));
 const works:Record<string,{poster:string;label:string;href:string}> = JSON.parse(data.works!);
 const byId = new Map(people.map(p=>[p.id,p]));
 const complete:Map<string,Map<string,Edge>> = network(people);
@@ -13,6 +14,12 @@ let graph=complete;
 let preview=false;
 function limitGraph(){
   const limited=protectedMode()&&!preview;
+  for(const option of document.querySelectorAll<HTMLOptionElement>('#center option,#target option')){
+    const p=byId.get(option.value);
+    if(!p)continue;
+    option.hidden=limited&&!!p.base;
+    if(originals[p.id])option.textContent=limited?p.label:p.label+' · '+originals[p.id];
+  }
   graph=limited?new Map([...complete].map(([id,edges])=>[id,new Map([...edges].filter(([,edge])=>unlocked([...edge.works])))])):complete;
   el('show-graph').textContent=preview?'恢复防剧透':'临时查看完整图谱';
 }
@@ -25,6 +32,9 @@ const focusButton = el('refocus') as HTMLButtonElement;
 const other = el('other') as HTMLAnchorElement;
 const kinds=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-kind]'));
 let kind='全部';
+let page=0;
+const expanded=new Set<string>();
+const nameOf=(id:string)=>label(id)+(originals[id]&&graph===complete?' · '+originals[id]:'');
 let selected = '';
 let route:string[] = [];
 
@@ -57,7 +67,7 @@ function avatar(id:string, index?:number){
       select(id);
       updateUrl();
       if(matchMedia('(max-width:900px)').matches && el('relation').getBoundingClientRect().bottom>innerHeight)
-        el('orbit').scrollIntoView({block:'start',behavior:'instant'});
+        el('relation').scrollIntoView({block:'center',behavior:'instant'});
     };
   }
   return node;
@@ -78,6 +88,18 @@ function select(id:string){
     focusButton.textContent='以'+label(id)+'为中心';
     other.href=person(id).href;
   }
+  const editions=el('editions');
+  editions.replaceChildren();
+  const base=person(root).base||root;
+  if(originals[base] && graph===complete){
+    for(const p of people.filter(p=>p.id===base||p.base===base)){
+      const button=document.createElement('button');
+      button.textContent=p.id===base?originals[base]:p.name;
+      button.disabled=p.id===root;
+      button.onclick=()=>{display(p.id,'',target.value);updateUrl()};
+      editions.append(button);
+    }
+  }
   const version=el('version');
   version.replaceChildren();
   for (const key of [root,selected]) {
@@ -87,7 +109,7 @@ function select(id:string){
     link.href=variant.href;
     link.className='gold';
     link.textContent=label(key)+' · 版本辨析 ↗';
-    text.textContent=variant.note;
+    text.textContent=variant.note+' 不同版本共用人物档案肖像。';
     version.append(link,text);
   }
   version.hidden=!version.childElementCount;
@@ -104,6 +126,12 @@ function select(id:string){
 }
 
 function display(root:string, picked='', to='', filter='全部'){
+  if(graph!==complete){
+    root=person(root).base||root;
+    if(to)to=person(to).base||to;
+  }
+  if(root!==center.dataset.last)expanded.clear();
+  center.dataset.last=root;
   center.value=root;
   target.value=to===root?'':to;
   for(const option of target.options)option.disabled=option.value===root;
@@ -114,8 +142,53 @@ function display(root:string, picked='', to='', filter='全部'){
     b.disabled=b.dataset.kind!=='全部'&&![...links.keys()].some(id=>match(id,b.dataset.kind!));
     b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
   }
-  const neighbors=[...links.keys()].filter(id=>match(id,kind));
-  el('count').textContent=label(root)+' · '+neighbors.length+' 位关联人物';
+  const matches=[...links.keys()].filter(id=>match(id,kind));
+  route=target.value?shortestPath(graph,root,target.value):[];
+  const choice=matches.includes(picked)?picked:route[1];
+  const size=7;
+  page=Math.max(0,Math.floor(matches.indexOf(choice)/size));
+  const neighbors=matches.slice(page*size,page*size+size);
+  const pages=el('ring-pages');
+  pages.replaceChildren();
+  pages.hidden=matches.length<=size;
+  for(let i=0;i<matches.length;i+=size){
+    const btn=document.createElement('button');
+    btn.textContent=(i+1)+'–'+Math.min(matches.length,i+size)+' 位';
+    btn.setAttribute('aria-pressed',String(page===i/size));
+    btn.onclick=()=>{display(root,matches[i],to,kind);updateUrl()};
+    pages.append(btn);
+  }
+  for(const id of expanded)if(!matches.includes(id))expanded.delete(id);
+  function fans(){
+    const controls=el('expanders'),panels=el('fans');
+    controls.replaceChildren();panels.replaceChildren();
+    for(const id of neighbors){
+      const btn=document.createElement('button');
+      btn.textContent=(expanded.has(id)?'− ':'＋ ')+label(id);
+      btn.setAttribute('aria-expanded',String(expanded.has(id)));
+      btn.onclick=()=>{if(expanded.has(id))expanded.delete(id);else expanded.add(id);fans()};
+      controls.append(btn);
+    }
+    for(const id of expanded){
+      const branch=document.createElement('section');
+      const close=document.createElement('button');
+      close.textContent=label(root)+' → '+label(id)+'　收起 ×';
+      close.onclick=()=>{expanded.delete(id);fans()};
+      branch.append(close);
+      for(const [next,edge] of graph.get(id)!){
+        if(next===root)continue;
+        const button=document.createElement('button');
+        const img=new Image();img.src=person(next).portrait;img.alt='';
+        button.append(img,label(next)+' · '+edge.records[0].type);
+        button.onclick=()=>{display(id,next);updateUrl();el('orbit').scrollIntoView({block:'center'})};
+        branch.append(button);
+      }
+      if(branch.childElementCount===1)branch.append('暂无更多可见关系');
+      panels.append(branch);
+    }
+  }
+  fans();
+  el('count').textContent=nameOf(root)+' · '+matches.length+' 位关联人物';
   (el('profile') as HTMLAnchorElement).href=person(root).href;
   el('nodes').replaceChildren(avatar(root));
   el('edges').replaceChildren();
@@ -132,16 +205,40 @@ function display(root:string, picked='', to='', filter='全部'){
   });
   tray.hidden=!target.value;
   tray.replaceChildren();
-  route=target.value?shortestPath(graph,root,target.value):[];
   if(target.value){
     const caption=document.createElement('p');
     caption.textContent=route.length?'最短路径 · '+(route.length-1)+' 段关系，点击任一段查看依据':'当前收录的关系中找不到连接这两人的路径。';
     tray.append(caption);
+    if(!route.length){
+      const chips=document.createElement('div');
+      chips.className='chips';
+      for(const id of [root,target.value]){
+        const link=document.createElement('a');
+        link.href=person(id).href;
+        link.textContent=label(id)+' · 人物档案 ↗';
+        chips.append(link);
+        if(graph===complete && person(id).works.length){
+          const w=works[person(id).works[0]];
+          const film=document.createElement('a');film.href=w.href;film.textContent=w.label+' ↗';
+          chips.append(film);
+        }
+      }
+      tray.append(chips);
+    }
     route.slice(1).forEach((id,i)=>{
       const btn=document.createElement('button');
-      btn.textContent=label(route[i])+' → '+label(id);
-      btn.onclick=()=>{display(route[i],id);updateUrl()};
-      tray.append(btn);
+      const edge=graph.get(route[i])!.get(id)!;
+      const photo=new Image();photo.src=person(route[i]).portrait;photo.alt='';
+      const end=new Image();end.src=person(id).portrait;end.alt='';
+      const note=document.createElement('small');
+      note.textContent=edge.records[0].type;
+      btn.append(photo,nameOf(route[i]),note,end,nameOf(id));
+      btn.setAttribute('aria-expanded','false');
+      const explanation=document.createElement('p');
+      explanation.hidden=true;
+      explanation.textContent=edge.records[0].text+' · '+[...edge.works].map(w=>works[w].label).join('、');
+      btn.onclick=()=>{explanation.hidden=!explanation.hidden;btn.setAttribute('aria-expanded',String(!explanation.hidden))};
+      tray.append(btn);tray.append(explanation);
     });
   }
   select(neighbors.includes(picked)?picked:((neighbors.includes(route[1])&&route[1])||neighbors[0]||''));
@@ -155,7 +252,7 @@ kinds.forEach(b=>b.onclick=()=>{display(center.value,selected,'',b.dataset.kind)
 center.onchange=()=>{display(center.value,'',target.value);updateUrl()};
 target.onchange=()=>{display(center.value,'',target.value);updateUrl()};
 focusButton.onclick=()=>{display(selected,center.value);updateUrl()};
-el('reset').onclick=()=>{display('tony-stark');updateUrl()};
+el('reset').onclick=()=>{expanded.clear();display('tony-stark');updateUrl()};
 el('show-graph').onclick=()=>{preview=!preview;limitGraph();restore()};
 window.addEventListener('shieldchange',()=>{preview=false;limitGraph();restore()});
 window.addEventListener('popstate',restore);

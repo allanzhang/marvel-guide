@@ -11,7 +11,7 @@ const description = '按五大篇章和跨作品大事件复盘 MCU 主线，把
 <Base title={title} description={description}>
   <div id="recap-top"></div>
   <RecapIntro intro={recap.intro} />
-  <RecapToc eras={recap.eras} />
+  <details class="container-wide"><summary>展开篇章目录</summary><RecapToc eras={recap.eras} /></details>
   {recap.eras.map((era, index) => <RecapEra era={era} index={index} />)}
   <section class="recap-closure container-wide">
     <h2>继续查漏补缺</h2>

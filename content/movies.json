@@ -18,10 +18,6 @@
       "bucky-barnes"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I can do this all day.",
-      "The price of freedom is high, and I can pay that price."
-    ],
     "tmdbId": 1771,
     "overview": "上世纪 40 年代，纳粹及其邪恶轴心的战火烧遍世界各个角落。居住在布鲁克林的小个子史蒂夫·罗杰斯（克里斯·埃文斯 Chris Evans 饰）心系国家，一心上阵杀敌，可是糟糕的体格让他始终被征兵办拒之门外。偶然的机会，在德籍科学家厄斯金博士（Stanley Tucci 饰）的帮助下，这个小个子男孩得以走入兵营，并接受了博士的试验，化身成为高大健壮、膂力过人的超级战士。与此同时，德国纳粹红骷髅部队的首领约翰·施密特（雨果·维文 Hugo Weaving 饰）依靠超自然的力量建立起一支超级战队，企图称霸全世界。为了营救好友，史蒂夫以美国队长的形象闯入施密特的军营，正邪两大超级战士的战斗就此展开……",
     "reviews": [
@@ -82,7 +78,11 @@
         "winter-soldier"
       ]
     },
-    "releaseLabel": "2011"
+    "releaseLabel": "2011",
+    "unverifiedQuotes": [
+      "I can do this all day.",
+      "The price of freedom is high, and I can pay that price."
+    ]
   },
   {
     "id": "captain-marvel-1",
@@ -98,13 +98,10 @@
     "summary": "时间线回溯到九十年代。空军试飞员卡罗尔·丹佛斯（Carol Danvers）在执行任务时被卷入克里人与斯克鲁人两大外星种族的战争，在一次坠机中她摧毁了科学家劳森（Lawson），即克里人玛威尔（Mar-Vell））制造的光速引擎（the Light-Speed Engine），吸收了引擎核心中宇宙魔方（the Tesseract），即空间宝石（Space Stone））的能量，从此获得超能力，却也因此失忆、被克里人洗脑成战士。她逐步揭开被抹去的过去，选择站到被追杀的斯克鲁难民一边，最终觉醒全部力量，成为连接地球与广袤宇宙的关键桥梁。",
     "characters": [
       "carol-danvers",
-      "nick-fury"
+      "nick-fury",
+      "monica-rambeau"
     ],
     "crossUniverseNote": "本片中的斯克鲁人（Skrull）是漫威漫画中的经典外星种族，首次在电影宇宙登场。他们在本片中被塑造为被追杀的一方，这一设定在后续剧集《秘密入侵》中会再次反转。",
-    "quotes": [
-      "I have nothing to prove to you.",
-      "Higher, further, faster, baby!"
-    ],
     "tmdbId": 299537,
     "overview": "在围剿斯克鲁人的战斗中，克里人星际战队成员弗斯（布丽·拉尔森 Brie Larson 饰）不幸成为对方的俘虏。斯克鲁人尝试探究弗斯的记忆，最终发现连弗斯本人都不知道的一段往事，进而也得知名为温迪·劳森博士的女子掌握着他们急于得到的时空引擎。趁对方不备，拥有强大超能力的弗斯摆脱束缚，逃到了代号为 C-53 的地球，而这里也正是她那段失落的记忆的发生地。未过多久，神盾局探员弗瑞特工（塞缪尔·杰克逊 Samuel L. Jackson 饰）找上门来，而紧随其后的斯克鲁人更是引发了地球人前所未见的大骚动。在这一过程中，弗瑞特工意识到事态的严重性，并且帮助弗斯认清本来的自己。倔强的弗斯，终于找到了真正需要保护的东西……",
     "reviews": [
@@ -133,7 +130,25 @@
       "/stills/still-captain-marvel-1-3.webp",
       "/stills/still-captain-marvel-1-4.webp"
     ],
-    "releaseLabel": "2019"
+    "releaseLabel": "2019",
+    "storyRole": "弗瑞第一次亲眼见到星际战争，也有了组建复仇者的想法。",
+    "keyTakeaways": [
+      "克里人的叙事被推翻，斯克鲁难民终于有机会寻找家园。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "carol-danvers",
+          "state": "取回记忆，离开地球护送难民，把改装过的呼机留给弗瑞。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I have nothing to prove to you.",
+      "Higher, further, faster, baby!"
+    ]
   },
   {
     "id": "iron-man-1",
@@ -154,10 +169,6 @@
       "nick-fury"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I am Iron Man.",
-      "My armor was never a distraction or a hobby; it was a cocoon, and now I'm a changed man."
-    ],
     "tmdbId": 1726,
     "overview": "斯塔克工业是美国军方的重要武器供应商，掌门人托尼·斯塔克天资聪颖，却也过着放纵不羁的富豪生活，在助手维吉尼亚·波茨和公司元老俄巴迪亚·斯坦的协助下经营着庞大的军火事业。一次前往中东展示新型武器时，托尼遭到武装分子袭击并被俘，体内残留的弹片随时可能危及心脏。在英森博士的帮助下，他利用微型电弧反应炉维持胸前的电磁装置，并暗中制造出一套钢铁盔甲逃离囚禁。回到美国后，托尼重新审视自己的事业，并不断改进这套战甲，却也逐渐发现斯塔克工业背后隐藏着更危险的秘密……",
     "reviews": [
@@ -219,7 +230,18 @@
         "iron-man-2"
       ]
     },
-    "releaseLabel": "2008"
+    "releaseLabel": "2008",
+    "unverifiedQuotes": [
+      "My armor was never a distraction or a hobby; it was a cocoon, and now I'm a changed man."
+    ],
+    "verifiedQuotes": [
+      {
+        "text": "I am Iron Man.",
+        "position": "片尾记者会",
+        "source": "英文剧本",
+        "url": "https://f004.backblazeb2.com/file/screenplays/posts/iron-man-2008/scripts/Iron%20Man%20-%20Screenplay.pdf#page=179"
+      }
+    ]
   },
   {
     "id": "incredible-hulk",
@@ -238,9 +260,6 @@
       "general-ross"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "Hulk smash!"
-    ],
     "tmdbId": 1724,
     "overview": "因受到辐射而基因变异的科学家布鲁斯·班纳，仍然在想尽办法寻找能够治愈他那被毒害了的细胞的方法，布鲁斯愤怒的时候，放肆的暴力倾向会让他的身体机能迅速蠕动，变成一个力大无穷、像小山一样高的绿色巨人，可是他不想这样，即使他能够得到神奇的超能力，却宁可过回普通的平淡生活。为了躲避美国军方的追捕，布鲁斯只好把自己藏在隐蔽的地方，与以前的生活、包括他心爱的女人贝蒂·罗斯完全切断了联系，而紧随在他之后的，正是贝蒂的父亲——撒迪厄斯·罗斯将军，这个冷酷的战争机器想要抓住布鲁斯，就是为了研究他身体里产生的异变，然后将这种力量据为己用。后来，“绿巨人”为什么会出现的谜底也渐渐浮出了水面，同样的基因经过复制后，另一个变异人“憎恶”埃米尔·布朗斯基被制造出来了，同样破坏力惊人，却是一个令人讨厌的畸形怪物，将会是“绿巨人”需要对抗的最有威胁性的敌人。与此同时，布鲁斯还必须得做出一个让人苦恼的最终选择：是重新当回普通的科学家，还是继续背负着那个一直隐藏在他内心深处的绿色生物，以求寻找到真正勇敢与侠气并重的英雄气节。",
     "reviews": [
@@ -269,7 +288,24 @@
       "/stills/still-incredible-hulk-3.webp",
       "/stills/still-incredible-hulk-4.webp"
     ],
-    "releaseLabel": "2008"
+    "releaseLabel": "2008",
+    "storyRole": "班纳逃避军方的追捕，军方却想复制他的力量。",
+    "keyTakeaways": [
+      "布朗斯基变成憎恶，班纳选择在纽约阻止他。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "bruce-banner",
+          "state": "再次隐居，开始尝试主动控制变身。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "Hulk smash!"
+    ]
   },
   {
     "id": "iron-man-2",
@@ -291,10 +327,6 @@
       "natasha-romanoff"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "If you're nothing without this suit, then you shouldn't have it.",
-      "Sometimes you gotta run before you can walk."
-    ],
     "tmdbId": 10138,
     "overview": "公开钢铁侠身份后，托尼·斯塔克成为全球瞩目的焦点，却也面临来自政府和军方要求交出钢铁战甲技术的巨大压力。与此同时，胸口微型电弧反应炉所使用的钯元素正不断毒害他的身体，令他的生命陷入危机。为了处理公司事务，托尼将斯塔克工业交给佩珀·波茨管理，而自己则继续寻找解决身体问题的方法。此时，与斯塔克家族有着旧怨的伊凡·万科利用相似的技术制造武器，向托尼展开报复，军火商贾斯汀·汉默也试图借机挑战斯塔克工业。内外交困之下，托尼与好友詹姆斯·罗德斯之间的关系也开始出现裂痕……",
     "reviews": [
@@ -323,7 +355,25 @@
       "/stills/still-iron-man-2-3.webp",
       "/stills/still-iron-man-2-4.webp"
     ],
-    "releaseLabel": "2010"
+    "releaseLabel": "2010",
+    "storyRole": "托尼公开身份后，战甲技术成为政府和企业争抢的对象。",
+    "keyTakeaways": [
+      "霍华德留下的线索帮助托尼解决钯中毒。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "james-rhodes",
+          "state": "穿上武装战甲，与托尼并肩迎战鞭索。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "If you're nothing without this suit, then you shouldn't have it.",
+      "Sometimes you gotta run before you can walk."
+    ]
   },
   {
     "id": "thor-1",
@@ -343,13 +393,10 @@
       "jane-foster",
       "odin",
       "frigga",
-      "heimdall"
+      "heimdall",
+      "clint-barton"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "Whosoever holds this hammer, if he be worthy, shall possess the power of Thor.",
-      "I'm not worthy."
-    ],
     "tmdbId": 10195,
     "overview": "勇敢善战雷神托尔（克里斯·海姆斯沃斯 Chris Hemsworth 饰），作为永恒境界阿斯加德的王位继承人，受人敬仰。然而由于一次鲁莽的行动，险些挑起一场古老的战争，因此被父亲天神奥丁（安东尼·霍普金斯 Anthony Hopkins 饰）流放到人间。托尔在人间认识了 美丽的女科学家珍•福斯特（娜塔莉·波特曼 Natalie Portman 饰）和她的工作伙伴，在他们的帮助下，托尔找到了和自己一起被贬的雷神之锤，但此时的雷神之锤并不属于他。此间，托尔的弟弟洛基为了成为阿斯加德的王，居然联合寒冰巨人，企图在永恒境界掀起一场腥风血雨。为了维持永恒之界的法度，托尔的四位朋友也来到人间，他们决定带托尔返回永恒之境。此时，为了阻止雷神重归永恒境界，洛基派出巨人杀死托尔。丧失能力和法战的托尔为了保护无辜的人类与自己的朋友，献出了自己的生命。托尔的死打破了天神的的咒语，托尔复活并重获雷神之力战胜巨人。此时，天神生命危在旦夕，托尔必须与自己的朋友们重返永恒之界，维护那里的法度……",
     "reviews": [
@@ -411,7 +458,11 @@
         "thor-2"
       ]
     },
-    "releaseLabel": "2011"
+    "releaseLabel": "2011",
+    "unverifiedQuotes": [
+      "Whosoever holds this hammer, if he be worthy, shall possess the power of Thor.",
+      "I'm not worthy."
+    ]
   },
   {
     "id": "avengers-1",
@@ -434,14 +485,10 @@
       "clint-barton",
       "loki",
       "nick-fury",
-      "coulson"
+      "coulson",
+      "thanos"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "That's my secret, Captain. I'm always angry.",
-      "There's only one God, ma'am, and I'm pretty sure he doesn't dress like that.",
-      "You want to protect the Earth? You better plan on coming out of the shadows and telling people who you are."
-    ],
     "tmdbId": 24428,
     "overview": "当洛基带着来自宇宙的威胁降临地球，并夺走拥有强大力量的宇宙魔方，一场前所未有的危机随之爆发。面对任何单一英雄都难以应对的敌人，神盾局局长尼克·弗瑞启动“复仇者计划”，试图将钢铁侠、美国队长、雷神、绿巨人、黑寡妇和鹰眼召集到一起。然而，这群性格与立场各不相同的超级英雄首先要面对的，却是彼此之间的矛盾与不信任。随着危机不断升级，他们必须学会并肩作战，共同迎战足以威胁地球的强敌……",
     "reviews": [
@@ -506,7 +553,12 @@
         "age-of-ultron"
       ]
     },
-    "releaseLabel": "2012"
+    "releaseLabel": "2012",
+    "unverifiedQuotes": [
+      "That's my secret, Captain. I'm always angry.",
+      "There's only one God, ma'am, and I'm pretty sure he doesn't dress like that.",
+      "You want to protect the Earth? You better plan on coming out of the shadows and telling people who you are."
+    ]
   },
   {
     "id": "thor-2",
@@ -528,10 +580,6 @@
       "frigga"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "Trust my rage.",
-      "You'd be surprised what people will do when they think they have nothing left to lose."
-    ],
     "tmdbId": 76338,
     "overview": "纽约大战后，雷神索尔（克里斯·海姆斯沃斯 Chris Hemsworth 饰）将弟弟洛基（汤姆·希德勒斯顿 Tom Hiddleston 饰）带回仙宫囚禁起来，此外帮助九大国度平定纷争，威名扶摇直上。虽然父王奥丁（安东尼·霍普金斯 Anthony Hopkins 饰）劝其及早即位，但索尔念念不忘地球的美丽女孩简·福斯特（娜塔丽·波特曼 Natalie Portman 饰）。与此同时，简在和黛西及其助手伊安调查某个区域时意外被神秘物质入侵，却也因此重逢索尔，并随其返回仙宫。令人意想不到的是，藏在简体内的物质来自远古的黑暗精灵玛勒基斯（克里斯托弗·埃克莱斯顿 Christopher Eccleston 饰）。在“天体汇聚”的时刻再次到来之际，玛勒基斯企图摧毁九大国度，缔造一个全然黑暗的宇宙。藏匿简的仙宫受到重创，而索尔和洛基这对冤家兄弟也不得不联手迎战宿命的强敌……",
     "reviews": [
@@ -560,7 +608,25 @@
       "/stills/still-thor-2-3.webp",
       "/stills/still-thor-2-4.webp"
     ],
-    "releaseLabel": "2013"
+    "releaseLabel": "2013",
+    "storyRole": "以太粒子把九界的冲突与无限宝石的争夺连起来。",
+    "keyTakeaways": [
+      "简体内的以太被取出，黑暗精灵的计划失败。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "loki",
+          "state": "假扮奥丁坐上王位，索尔没有察觉。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "Trust my rage.",
+      "You'd be surprised what people will do when they think they have nothing left to lose."
+    ]
   },
   {
     "id": "iron-man-3",
@@ -580,10 +646,6 @@
       "james-rhodes"
     ],
     "crossUniverseNote": "片中满大人的真实身份在片尾反转，其真正设定涉及漫威漫画中的经典反派。电影版与漫画版差别较大，此处以电影呈现为准。",
-    "quotes": [
-      "You know who I am? I'm the guy who kills the Mandarin.",
-      "I'm happy to say I am Iron Man."
-    ],
     "tmdbId": 68721,
     "overview": "纽约大战之后，托尼·斯塔克一直受到严重焦虑和恐慌发作的困扰，只能疯狂投入钢铁战甲的研发来获得安全感，甚至因此忽略了佩珀·波茨。与此同时，自称“满大人”的神秘恐怖分子制造了一连串爆炸袭击，托尼的好友哈皮也在其中一次袭击中身受重伤。愤怒的托尼公开向对方发起挑战，却很快遭到猛烈报复，自己的住所和生活也被彻底摧毁。失去往日资源与依靠后，他不得不独自寻找袭击背后的真相，而线索逐渐指向多年前结识的科学家奥尔德里奇·基里安以及一种名为“绝境病毒”的危险技术……",
     "reviews": [
@@ -612,7 +674,25 @@
       "/stills/still-iron-man-3-3.webp",
       "/stills/still-iron-man-3-4.webp"
     ],
-    "releaseLabel": "2013"
+    "releaseLabel": "2013",
+    "storyRole": "纽约大战的创伤让托尼把安全感寄托在不断增加的战甲上。",
+    "keyTakeaways": [
+      "满大人的恐怖形象是基里安安排的骗局。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "tony-stark",
+          "state": "接受手术取出弹片，胸口不再需要反应堆。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "You know who I am? I'm the guy who kills the Mandarin.",
+      "I'm happy to say I am Iron Man."
+    ]
   },
   {
     "id": "winter-soldier",
@@ -634,10 +714,6 @@
       "sam-wilson"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I don't know if I'm worth all of this, Steve.",
-      "But you're not. You're a target. I need you to trust me."
-    ],
     "tmdbId": 100402,
     "overview": "渐渐习惯了现代生活的美国队长史蒂夫·罗杰斯（克里斯·埃文斯 Chris Evans 饰），在一次行动后隐隐嗅到神盾局内部所弥漫出来的凶险气味。而当得知神盾局正秘密进行的“洞察计划”后，他更为此感到愤怒。某天，神盾局指挥官尼克·弗瑞（塞缪尔·杰克逊 Samuel L. Jackson 饰）遭到一群武装分子袭击，他拼尽全力将一支U盘交到美国队长手中，这里面藏着该局二战以来最重要且最可怕的秘密。在此之后，美国队长因涉嫌杀害尼克而遭到前局长亚历山大·皮尔斯（罗伯特·雷德福 Robert Redford 饰）的通缉和追杀，逃亡中他得到黑寡妇（斯嘉丽·约翰逊 Scarlett Johansson 饰）和退伍老兵“猎鹰”（安东尼·麦凯 Anthony Mackie 饰）的帮助。他们必须争分夺秒解开神盾局的秘密，阻止“洞察计划”的施行……",
     "reviews": [
@@ -702,7 +778,11 @@
         "civil-war"
       ]
     },
-    "releaseLabel": "2014"
+    "releaseLabel": "2014",
+    "unverifiedQuotes": [
+      "I don't know if I'm worth all of this, Steve.",
+      "But you're not. You're a target. I need you to trust me."
+    ]
   },
   {
     "id": "guardians-1",
@@ -723,13 +803,10 @@
       "rocket",
       "groot",
       "yondu",
-      "nebula"
+      "nebula",
+      "thanos"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "We are Groot.",
-      "You're welcome? ... The great thing about your sacrifice is you get to hear it. No, wait, that's dying."
-    ],
     "tmdbId": 118340,
     "overview": "彼得·奎尔（克里斯·帕拉特 Chris Pratt 饰）是一个从小被劫持到外太空的地球人，在义父勇度（迈克尔·鲁克 Michael Rooker 饰）的培养下成了一个终极混混，自称“星爵”。一次行动中他偷了一块神秘球体，便成为了赏金猎人“火箭浣熊”（布莱德利·库珀 Bradley Cooper 配音）、树人格鲁特（范·迪塞尔 Vin Diesel 配音）的绑架目标，而神秘的卡魔拉（佐伊·索尔达娜 Zoe Saldana 饰）也对神秘球体势在必得。经过笑料百出的坎坷遭遇，星爵被迫和这三人，以及复仇心切的“毁灭者”德拉克斯（戴夫·巴蒂斯塔 Dave Bautista 饰）组成小分队逃避“指控者”罗南（李·佩斯 Lee Pace 饰）的追杀。然而这个神秘球体拥有无穷的力量，小分队必须团结一致对付罗南，才有可能解救整个银河系，银河护卫队由此诞生。",
     "reviews": [
@@ -794,7 +871,11 @@
         "infinity-war"
       ]
     },
-    "releaseLabel": "2014"
+    "releaseLabel": "2014",
+    "unverifiedQuotes": [
+      "We are Groot.",
+      "You're welcome? ... The great thing about your sacrifice is you get to hear it. No, wait, that's dying."
+    ]
   },
   {
     "id": "guardians-2",
@@ -819,10 +900,6 @@
       "mantis"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "He's not my dad, he's my father.",
-      "Sometimes the thing you're looking for your whole life is right there beside you all along."
-    ],
     "tmdbId": 283995,
     "overview": "　　火箭浣熊偷走了大祭司阿耶莎的能量电池，包括星爵、卡魔拉、德拉克斯在内的一行人遭到了后者派出的舰队的袭击。一个神秘人物乘坐着飞船救下了银河护卫队的众人，而驾驶着飞船的不是别人，竟然正是星爵的亲生父亲伊戈。 在伊戈的带领下，星爵、卡魔拉和德拉克斯来到了由伊戈一手制造的星球上，而剩下的成员们则着手修复损坏的飞船。那边厢，阿耶莎委托勇度抓住星爵替自己报仇，而卡魔拉亦渐渐发现了伊戈和善面目下隐藏的巨大阴谋。",
     "reviews": [
@@ -851,7 +928,25 @@
       "/stills/still-guardians-2-3.webp",
       "/stills/still-guardians-2-4.webp"
     ],
-    "releaseLabel": "2017"
+    "releaseLabel": "2017",
+    "storyRole": "奎尔找到生父，护卫队也重新理解了家人的含义。",
+    "keyTakeaways": [
+      "伊戈的扩张计划被阻止，勇度为救奎尔牺牲。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "star-lord",
+          "state": "失去伊戈赋予的力量，承认勇度才是养育自己的父亲。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "He's not my dad, he's my father.",
+      "Sometimes the thing you're looking for your whole life is right there beside you all along."
+    ]
   },
   {
     "id": "age-of-ultron",
@@ -874,13 +969,10 @@
       "clint-barton",
       "wanda-maximoff",
       "vision",
-      "ultron"
+      "ultron",
+      "james-rhodes"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I'm going to present it to him in the strongest possible way.",
-      "You're not going to be a jolly green giant, you're going to need to be a hero."
-    ],
     "tmdbId": 99861,
     "overview": "托尼·斯塔克试图启动一项旨在保护地球的维和计划，却意外催生出拥有自我意识的人工智能“奥创”。奥创很快认定人类才是地球最大的威胁，并开始实施自己的毁灭计划。钢铁侠、美国队长、雷神、绿巨人、黑寡妇和鹰眼不得不再次集结，却在面对奥创的同时遭遇旺达·马克西莫夫和皮特罗·马克西莫夫这对拥有特殊能力的兄妹。随着奥创的力量不断壮大，复仇者联盟内部的矛盾与恐惧也逐渐显现，一场关系到人类未来的危机由此展开……",
     "reviews": [
@@ -948,7 +1040,11 @@
         "doctor-strange-2"
       ]
     },
-    "releaseLabel": "2015"
+    "releaseLabel": "2015",
+    "unverifiedQuotes": [
+      "I'm going to present it to him in the strongest possible way.",
+      "You're not going to be a jolly green giant, you're going to need to be a hero."
+    ]
   },
   {
     "id": "ant-man-1",
@@ -969,10 +1065,6 @@
       "cassie-lang"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I don't answer to you, I don't fly. Wait, no, I do fly.",
-      "It's not about saving our world, it's about saving their world."
-    ],
     "tmdbId": 102899,
     "overview": "前工程师斯科特·朗（保罗·路德 Paul Rudd 饰）由于劫富济贫进了监狱，出狱后的他为了争取看望女儿的权利又走上了盗窃之路。没想到一次意外的偷盗事件让他成为了新一代“蚁人”，老蚁人汉克.皮姆博士（迈克尔·道格拉斯 Michael Douglas 饰）成为了他的导师，可皮姆博士的女儿霍普（伊万杰琳·莉莉 Evangeline Lilly 饰）却并不看好他。但是危机迫在眉睫，为了对付强大的敌人拯救世界，斯科特不得不叫来自己的一帮狐朋狗友帮助自己完成一个不可能完成的任务。而取得任务的成功也是斯科特挽回女儿的关键，屌丝能否逆袭就看最后一击。",
     "reviews": [
@@ -1001,7 +1093,25 @@
       "/stills/still-ant-man-1-3.webp",
       "/stills/still-ant-man-1-4.webp"
     ],
-    "releaseLabel": "2015"
+    "releaseLabel": "2015",
+    "storyRole": "皮姆粒子让普通人能改变尺度，也打开了量子领域的入口。",
+    "keyTakeaways": [
+      "斯科特破坏黄蜂战衣，成功从亚原子尺度返回。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "hope-van-dyne",
+          "state": "汉克向她展示尚未完成的黄蜂女战衣。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I don't answer to you, I don't fly. Wait, no, I do fly.",
+      "It's not about saving our world, it's about saving their world."
+    ]
   },
   {
     "id": "civil-war",
@@ -1027,13 +1137,10 @@
       "clint-barton",
       "james-rhodes",
       "scott-lang",
-      "general-ross"
+      "general-ross",
+      "vision"
     ],
     "crossUniverseNote": "蜘蛛侠（Spider-Man）在本片首次登场，由索尼与漫威合作引入。荷兰弟版蜘蛛侠（Spider-Man）属于 MCU 正史，与索尼此前两代蜘蛛侠（Spider-Man）——托比、加菲版——属于不同电影宇宙。",
-    "quotes": [
-      "I can do this all day.",
-      "So was I."
-    ],
     "tmdbId": 271110,
     "overview": "美国队长史蒂夫·罗杰斯（克里斯·埃文斯 Chris Evans 饰）带领着全新组建的复仇者联盟，继续维护世界和平。然而，一次执行任务时联盟成员不小心造成大量平民伤亡，从而激发政治压力，政府决定通过一套监管系统来管理和领导复仇者联盟。联盟内部因此分裂为两派：一方由史蒂夫· 罗杰斯领导，他主张维护成员自由，在免受政府干扰的情况下保护世界；另一方则追随托尼·斯塔克（小罗伯特·唐尼 Robert Downey Jr. 饰），他令人意外地决定支持政府的监管和责任制体系。神秘莫测的巴基（塞巴斯蒂安·斯坦 Sebastian Stan 饰）似乎成为内战的关键人物……",
     "reviews": [
@@ -1099,7 +1206,11 @@
         }
       ]
     },
-    "releaseLabel": "2016"
+    "releaseLabel": "2016",
+    "unverifiedQuotes": [
+      "I can do this all day.",
+      "So was I."
+    ]
   },
   {
     "id": "black-widow",
@@ -1119,10 +1230,6 @@
       "red-guardian"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I've got red in my ledger. I'd like to wipe it out.",
-      "I don't want the red in my ledger. I want to wipe it out."
-    ],
     "tmdbId": 497698,
     "overview": "随着新劲敌的出现，黑寡妇成为复仇者联盟成员前从未曝光的经历浮出水面，这位初代复联女英雄的黑暗过去即将揭开隐藏的面纱。一股不惜一切要击倒她的力量袭来，娜塔莎必须面对自己在成为复仇者之前作为间谍的过往和曾远离的破碎关系。",
     "reviews": [
@@ -1151,7 +1258,25 @@
       "/stills/still-black-widow-3.webp",
       "/stills/still-black-widow-4.webp"
     ],
-    "releaseLabel": "2021"
+    "releaseLabel": "2021",
+    "storyRole": "内战后的娜塔莎回到旧日家庭，追查红房怎样控制寡妇。",
+    "keyTakeaways": [
+      "叶莲娜与娜塔莎一起摧毁红房的控制系统。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "yelyena-belova",
+          "state": "带着解药与其他寡妇离开，继续寻找受控制的同伴。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I've got red in my ledger. I'd like to wipe it out.",
+      "I don't want the red in my ledger. I want to wipe it out."
+    ]
   },
   {
     "id": "black-panther-1",
@@ -1171,10 +1296,6 @@
       "mbaku"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "Wakanda forever!",
-      "I never yielded, and as you can plainly see, I am not dead."
-    ],
     "tmdbId": 284054,
     "overview": "在美国队长内战事件后，特查拉国王回到与世隔绝但科技先进的非洲国家瓦坎达，继任王位。然而特查拉很快发现，王权遭遇国内势力的挑战。当两名敌人密谋摧毁瓦坎达时，这位被称为黑豹的英雄必须与中央情报局探员埃弗雷特·K·罗斯以及瓦坎达特种部队朵拉侍卫队联手，才能阻止瓦坎达被卷入世界大战。",
     "reviews": [
@@ -1203,7 +1324,25 @@
       "/stills/still-black-panther-1-3.webp",
       "/stills/still-black-panther-1-4.webp"
     ],
-    "releaseLabel": "2018"
+    "releaseLabel": "2018",
+    "storyRole": "特查拉必须决定瓦坎达如何使用振金带来的优势。",
+    "keyTakeaways": [
+      "王位之争结束，孤立政策开始改变。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "tchalla",
+          "state": "在奥克兰设立援助中心，向联合国宣布开放合作。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "Wakanda forever!",
+      "I never yielded, and as you can plainly see, I am not dead."
+    ]
   },
   {
     "id": "spider-man-homecoming",
@@ -1223,10 +1362,6 @@
       "vulture"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "If you're nothing without the suit, then you shouldn't have it.",
-      "I just have to say, I cannot afford you. But I need you on this."
-    ],
     "tmdbId": 315635,
     "overview": "彼得·帕克（汤姆·赫兰德 Tom Holland 饰）在内战后受到了钢铁侠托尼·斯塔克（小罗伯特·唐尼 Robert Downey Jr. 饰）的赏识，表面上，彼得进入托尼的公司成为了一名实习生，实际上，他和复仇者联盟的成员们一起接受了各种各样的训练。托尼虽然欣赏彼得的勇敢和正直，却并不认为他目前已经拥有加入复联的实力，他派出了特工哈皮（乔恩·费儒 Jon Favreau 饰）暗中观察，这让十分想证明自己的彼得感到万分焦躁。在对付两个银行劫匪的过程中，彼得发现劫匪们使用的是一种前所未见的新型武器，他孤身一人深入敌后顺藤摸瓜找到了幕后主使秃鹰（迈克尔·基顿 Michael Keaton 饰），让他彼得没有想到的是，秃鹰竟然是他爱慕的女生利兹（劳拉·海瑞尔 Laura Harrier 饰）的父亲。",
     "reviews": [
@@ -1255,7 +1390,25 @@
       "/stills/still-spider-man-homecoming-3.webp",
       "/stills/still-spider-man-homecoming-4.webp"
     ],
-    "releaseLabel": "2017"
+    "releaseLabel": "2017",
+    "storyRole": "彼得在街区追查外星武器，学习独立承担英雄责任。",
+    "keyTakeaways": [
+      "彼得救出秃鹫，阻止他夺走运输机上的装备。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "peter-parker",
+          "state": "暂时谢绝加入复仇者，梅姨撞见他身穿战衣。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "If you're nothing without the suit, then you shouldn't have it.",
+      "I just have to say, I cannot afford you. But I need you on this."
+    ]
   },
   {
     "id": "doctor-strange-1",
@@ -1277,10 +1430,6 @@
       "kaecilius"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I am Dr. Strange.",
-      "The bill comes due, and it always comes due."
-    ],
     "tmdbId": 284052,
     "overview": "史蒂芬·斯特兰奇博士是一名外科手术医生，他拥有着高超的智商和精湛的技艺，是医院乃至整个医学界的传奇人物。某一日，斯特兰奇博士遭遇了一场可怕的车祸，尽管保住了双手，但这双手伤痕累累不住颤抖，这也就意味着，他再也不能拿起手术刀，站在无影灯下了。斯特兰奇博士的生活就此失去了意义陷入了绝望之中，他决定远赴尼泊尔，寻找传说中能够治愈他双手的神秘力量。在尼泊尔，风尘仆仆的斯特兰奇博士拜入了神秘的古一法师门下，成为了其弟子，与此同时，古一法师曾经的弟子卡西利亚斯亦在虎视眈眈，企图完成他获得永生的大业。",
     "reviews": [
@@ -1342,7 +1491,11 @@
         "spider-man-no-way-home"
       ]
     },
-    "releaseLabel": "2016"
+    "releaseLabel": "2016",
+    "unverifiedQuotes": [
+      "I am Dr. Strange.",
+      "The bill comes due, and it always comes due."
+    ]
   },
   {
     "id": "ragnarok",
@@ -1366,10 +1519,6 @@
       "surtur"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "Get help!",
-      "Asgard is not a place, it's a people."
-    ],
     "tmdbId": 284053,
     "overview": "在“索科维亚战役”两年后，雷神索尔（克里斯·海姆斯沃斯 Chris Hemsworth 饰）识破了洛基（汤姆·希德勒斯顿 Tom Hiddleston 饰）的伪装，辗转找到了被放逐到地球的奥丁（安东尼·霍普金斯 Anthony Hopkins 饰）。然而垂死的奥丁却告知两个儿子，“诸神的黄昏”已经开始，曾遭到奥丁封禁的死亡女神海拉（凯特·布兰切特 Cate Blanchett 饰）即将重返阿斯加德。与海拉的初次对决中，索尔失去了雷神之锤，他和洛基也被打落至混乱不堪的萨卡星。在萨卡的决斗场上，索尔重逢失踪许久的绿巨人，也见到了曾从海拉魔爪下逃得一生的女武神。历经千辛万苦，索尔和战友们重返阴云密布的阿斯加德，去正视这注定要到来的“诸神的黄昏”……",
     "reviews": [
@@ -1434,7 +1583,11 @@
         "infinity-war"
       ]
     },
-    "releaseLabel": "2017"
+    "releaseLabel": "2017",
+    "unverifiedQuotes": [
+      "Get help!",
+      "Asgard is not a place, it's a people."
+    ]
   },
   {
     "id": "ant-man-and-wasp",
@@ -1456,10 +1609,6 @@
       "cassie-lang"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I connect with some ants, I shrink. I fly. It's a whole thing.",
-      "Time is so much more complicated than I realized."
-    ],
     "tmdbId": 363088,
     "overview": "由于在“内战”中站到了美国队长的一方，蚁人斯科特·朗（保罗·路德 Paul Rudd 饰）遭到了FBI的禁足惩罚。眼看离真正的自由还有几天功夫，偏偏麻烦找上门来。原来初代蚁人汉克·皮姆（迈克尔·道格拉斯 Michael Douglas 饰）通过研究发现，他的妻子初代黄蜂女珍妮特（米歇尔·菲佛 Michelle Pfeiffer 饰）一定还活在量子领域，而斯科特是能够将妻子带回现实世界的唯一希望。不由分说，汉克的女儿霍普（伊万杰琳·莉莉 Nicole Lilly 饰）将斯科特带出房间。此后不久，他们不仅要躲避FBI的纠缠，更要提防来自神秘势力的袭击，而“幽灵”的出现更将斯科特等人带向前所未有的混乱当中。斯科特能否顺利获得自由？初代黄蜂女是否还存活在量子领域的某处？",
     "reviews": [
@@ -1512,7 +1661,11 @@
         "endgame"
       ]
     },
-    "releaseLabel": "2018"
+    "releaseLabel": "2018",
+    "unverifiedQuotes": [
+      "I connect with some ants, I shrink. I fly. It's a whole thing.",
+      "Time is so much more complicated than I realized."
+    ]
   },
   {
     "id": "infinity-war",
@@ -1550,13 +1703,10 @@
       "nebula",
       "mantis",
       "heimdall",
-      "mbaku"
+      "mbaku",
+      "bucky-barnes"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "Mr. Stark, I don't feel so good.",
-      "You should have gone for the head."
-    ],
     "tmdbId": 299536,
     "overview": "来自宇宙深处的强大敌人灭霸开始寻找六颗无限宝石，企图利用它们的力量实现自己的计划。随着他的军团向地球和宇宙各处发动袭击，复仇者联盟、银河护卫队以及众多超级英雄被迫卷入这场前所未有的战争。此时的复仇者们仍因过去的分裂而各自行动，却不得不在不断逼近的危机中寻找彼此的力量。面对一个远比以往任何敌人都更加强大的对手，他们必须竭尽所能阻止灭霸集齐无限宝石，而整个宇宙的命运也因此悬于一线……",
     "reviews": [
@@ -1626,7 +1776,11 @@
         "wandavision"
       ]
     },
-    "releaseLabel": "2018"
+    "releaseLabel": "2018",
+    "unverifiedQuotes": [
+      "Mr. Stark, I don't feel so good.",
+      "You should have gone for the head."
+    ]
   },
   {
     "id": "endgame",
@@ -1670,14 +1824,12 @@
       "nebula",
       "mantis",
       "mbaku",
-      "cassie-lang"
+      "cassie-lang",
+      "peggy-carter",
+      "ancient-one",
+      "frigga"
     ],
     "crossUniverseNote": "终局之战是无限传奇（the Infinity Saga）的收官之作，也是初代复仇者中钢铁侠（Iron Man）与黑寡妇（Black Widow）的谢幕。此后漫威电影宇宙（the Marvel Cinematic Universe）进入多元宇宙（the Multiverse）时代。",
-    "quotes": [
-      "Whatever it takes.",
-      "I am Iron Man.",
-      "I love you 3000."
-    ],
     "tmdbId": 299534,
     "overview": "灭霸集齐六颗无限宝石后的一声响指，让宇宙中半数生命灰飞烟灭。幸存的复仇者们几近绝望，即使找到灭霸，也发现无限宝石已经被毁，希望似乎彻底破灭。五年后，迷失在量子领域的蚁人意外回到现实世界，并带来了一个可能逆转一切的办法。托尼·斯塔克、美国队长等幸存的英雄再度集结，尝试穿越不同的时间节点寻找过去的无限宝石。然而在行动过程中，过去的灭霸也逐渐察觉了他们的计划。为了挽回失去的一切，复仇者们不得不再次面对一场决定整个宇宙命运的终极挑战……",
     "reviews": [
@@ -1747,7 +1899,19 @@
         "falcon-winter-soldier"
       ]
     },
-    "releaseLabel": "2019"
+    "releaseLabel": "2019",
+    "unverifiedQuotes": [
+      "Whatever it takes.",
+      "I am Iron Man."
+    ],
+    "verifiedQuotes": [
+      {
+        "text": "I love you 3000.",
+        "position": "托尼留给家人的录像",
+        "source": "英文剧本",
+        "url": "https://disneystudiosawards.s3.amazonaws.com/avengers-endgame/Avengers_Endgame.pdf#page=139"
+      }
+    ]
   },
   {
     "id": "far-from-home",
@@ -1766,10 +1930,6 @@
       "nick-fury"
     ],
     "crossUniverseNote": "片中的神秘客（Mysterio）自称来自平行宇宙，实为骗局。真正的多元宇宙（the Multiverse）危机将在下一阶段《蜘蛛侠（Spider-Man）：英雄无归》中爆发，届时索尼电影宇宙的托比、加菲两代蜘蛛侠（Spider-Man）会正式登场。",
-    "quotes": [
-      "With great power comes great responsibility.",
-      "The whole world's gonna know my name."
-    ],
     "tmdbId": 429617,
     "overview": "在与灭霸史诗般的终局之战结束后，地球似乎暂时回归和平。彼得（汤姆·赫兰德 Tom Holland 饰）回到了校园生活之中，他和好友相谈甚欢，并且有了心仪的女孩，然而内心最深处依然放不下对钢铁侠的追悼缅怀。去往欧洲游学的路上，彼得试图找机会和个性女孩米歇尔（赞达亚 Zendaya 饰）表白，谁知接连出现的元素怪兽打乱了他的表白计划。在这一过程中，与神盾局合作的神秘客（杰克·吉伦哈尔 Jake Gyllenhaal 饰）挺身而出，击退怪兽。自感不堪大任的彼得谢绝了尼克·弗瑞（塞缪尔·杰克逊 Samuel L. Jackson 饰），情愿将钢铁侠继承者的重任交到神秘客手中。令他意想不到的是，更可怕的危机接二连三袭来……",
     "reviews": [
@@ -1798,7 +1958,25 @@
       "/stills/still-far-from-home-3.webp",
       "/stills/still-far-from-home-4.webp"
     ],
-    "releaseLabel": "2019"
+    "releaseLabel": "2019",
+    "storyRole": "托尼留下的技术成为彼得面对的第一场信任危机。",
+    "keyTakeaways": [
+      "神秘客用无人机制造的幻象被识破。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "peter-parker",
+          "state": "被剪辑过的视频指控，真实身份遭到曝光。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "With great power comes great responsibility.",
+      "The whole world's gonna know my name."
+    ]
   },
   {
     "id": "shang-chi-1",
@@ -1814,12 +1992,12 @@
     "summary": "隐姓埋名的青年尚气（Shang-Chi）在旧金山过着普通生活，却被卷入父亲文武（Wenwu）的十环帮往事。文武（Wenwu）是活了千年的传奇武者，手握十枚威力无穷的十环，他试图召唤早已去世的妻子——却误入了神秘村落塔罗的结界，惊动了传说中的神龙。尚气（Shang-Chi）必须在父亲的执念与保护塔罗之间做出抉择，最终真正继承十环的力量。本片首次将神秘的十环组织（Ten Rings）带回主线——它正是当年绑架托尼·斯塔克（Tony Stark）的组织。",
     "characters": [
       "shang-chi",
-      "wenwu"
+      "wenwu",
+      "wong",
+      "carol-danvers",
+      "bruce-banner"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "You're a warrior, whether you like it or not."
-    ],
     "tmdbId": 566525,
     "overview": "故事发生在《复仇者联盟4：终局之战》事件之后，尚气（刘思慕 饰）自幼接受父亲（梁朝伟 饰）的铁血战斗培训，精通各种武术招式。长大后为了逃离家乡，他改名换姓展开新生活，认识了新挚友凯蒂（奥卡菲娜 饰），平静日子就这样过了十年，直到过去再度找上门……尚气必须面对自己以为摆脱了的过去，并与身为邪恶十环帮帮主的父亲对抗。",
     "reviews": [
@@ -1848,7 +2026,24 @@
       "/stills/still-shang-chi-1-3.webp",
       "/stills/still-shang-chi-1-4.webp"
     ],
-    "releaseLabel": "2021"
+    "releaseLabel": "2021",
+    "storyRole": "尚气回到家庭冲突的中心，十环的力量也进入法师的视野。",
+    "keyTakeaways": [
+      "文武把十环交给儿子，大罗危机解除。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "shang-chi",
+          "state": "和凯蒂一起接受王的邀请，得知十环正在发送信号。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "You're a warrior, whether you like it or not."
+    ]
   },
   {
     "id": "eternals-1",
@@ -1867,9 +2062,6 @@
       "sersi"
     ],
     "crossUniverseNote": "永恒族（Eternals）与天神族（Celestials）是漫威宇宙最古老的种族设定之一。本片风格与主线复仇者电影差异较大，独立成章，但交代了地球隐藏的更古老历史。",
-    "quotes": [
-      "To be worthy of this planet, we must rise above the shadows of our past."
-    ],
     "tmdbId": 524434,
     "overview": "公元前 5000 年，“天神族”的“审判者”阿里瑟姆从奥林匹亚星挑选 10 位拥有超能力的“永恒族”，派遣他们前往地球抵御“变异族”的入侵。几千年来，永恒族一直帮助人类抵御变异族入侵。最后一批变异族在 1521 年被消灭后，永恒族内部对于是否继续保护人类一事产生分歧，最终决定分开，并等待阿里瑟姆将他们召唤回母星。时间到了现在，瑟西（嘉玛·陈 Gemma Chan 饰）和丝派特（莉亚·麦克休 Lia McHugh 饰）一同住在英国伦敦。500 年前，瑟西与前男友伊卡瑞斯（理查德·麦登 Richard Madden 饰）分开，并结交了在伦敦自然史博物馆工作的戴恩·惠特曼（基特·哈灵顿 Kit Harington 饰）。一天晚上，一位名叫克罗的变异族突袭三人，伊卡瑞斯却突然出现，暂时击退克罗。瑟西、丝派特和伊卡瑞斯意识到情况不妙，于是决定紧急召集其他人以应对新的威胁……",
     "reviews": [
@@ -1898,7 +2090,24 @@
       "/stills/still-eternals-1-3.webp",
       "/stills/still-eternals-1-4.webp"
     ],
-    "releaseLabel": "2021"
+    "releaseLabel": "2021",
+    "storyRole": "这群守护者发现自己的真正使命与保护人类发生冲突。",
+    "keyTakeaways": [
+      "瑟西借助同伴的力量阻止天神从地球诞生。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "sersi",
+          "state": "被阿里瑟姆带走，人类能否通过审判仍无定论。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "To be worthy of this planet, we must rise above the shadows of our past."
+    ]
   },
   {
     "id": "spider-man-no-way-home",
@@ -1914,13 +2123,11 @@
     "summary": "神秘客（Mysterio）临终前公开了蜘蛛侠（Spider-Man）的真实身份，彼得·帕克（Peter Parker）的生活彻底崩塌。走投无路的他请求奇异博士（Doctor Strange）施展遗忘咒语，却因反复修改咒语撕开了多元宇宙（the Multiverse）的裂缝——来自其他宇宙的「蜘蛛侠（Spider-Man）宿敌」接连涌入。更惊人的是，这些反派都来自另外两个平行宇宙，而那两个宇宙的蜘蛛侠（Spider-Man）——托比·马奎尔版与安德鲁·加菲尔德版——也一同出现。三版蜘蛛侠（Spider-Man）并肩作战，彼得最终让全世界忘记自己，独自背负英雄之名。这是多元宇宙（the Multiverse）真正打开大门的时刻。",
     "characters": [
       "peter-parker",
-      "stephen-strange"
+      "stephen-strange",
+      "wong",
+      "matt-murdock"
     ],
     "crossUniverseNote": "本片是多元宇宙（the Multiverse）时代的开篇。托比（Tobey Maguire）与加菲（Andrew Garfield）两代蜘蛛侠（Spider-Man）来自索尼影业的平行宇宙，与荷兰弟（Tom Holland）版并非同一人，但同属「蜘蛛侠（Spider-Man）」的多重变体。漫威与索尼的合作关系让三版同框成为可能。",
-    "quotes": [
-      "With great power comes great responsibility.",
-      "No one deserves this."
-    ],
     "tmdbId": 634649,
     "overview": "在费了九牛二虎之力好不容易打败了神秘客之后，蜘蛛侠彼得·帕克（汤姆·赫兰德 Tom Holland 饰）却被濒死之际的神秘客揭露了真实身份。随后主流媒体对超能力者滥用权力造成普通平民生活无数困扰的行为大加挞伐，一时间彼得的生活乱作一团，甚至影响到了MJ（赞达亚 Zendaya 饰）和好朋友内德（雅各布·巴特朗 Jacob Batalon 饰）的生活。备受困扰的彼得找到了奇异博士（本尼迪克特·康伯巴奇 Benedict Cumberbatch 饰），希望对方施展一条能够让世人忘记他真实身份的咒语。谁知乱中出错，这条咒语将其他宇宙中认识彼得·帕克的人陆续带来，其中包括章鱼博士、绿魔、沙人等其他蜘蛛侠的死对头。  　　担心这些“对手”回到各自宇宙后迎来灭亡的命运，彼得决定拯救他们，却无意中带来让他无法承受的因果……",
     "reviews": [
@@ -1982,7 +2189,11 @@
         "doctor-strange-2"
       ]
     },
-    "releaseLabel": "2021"
+    "releaseLabel": "2021",
+    "unverifiedQuotes": [
+      "With great power comes great responsibility.",
+      "No one deserves this."
+    ]
   },
   {
     "id": "doctor-strange-2",
@@ -1999,13 +2210,11 @@
     "characters": [
       "stephen-strange",
       "wanda-maximoff",
-      "america-chavez"
+      "america-chavez",
+      "reed-richards",
+      "wong"
     ],
     "crossUniverseNote": "本片正式展开多元宇宙（the Multiverse）叙事。绯红女巫（Scarlet Witch）的失控源于剧集《旺达幻视（WandaVision）》（WandaVision）中失去孩子与爱人的创伤，建议先看该剧再观影，更理解她的动机。",
-    "quotes": [
-      "I can't change what happened. I can only try to protect it.",
-      "The dreams are not real. They're versions of you from other universes."
-    ],
     "tmdbId": 453395,
     "overview": "奇异博士史蒂芬·斯特兰奇正在参加克里斯汀·帕尔默的婚礼，这时外面的街道上出了乱子，一只巨大的章鱼怪正在跨越维度追逐名叫阿美莉卡·查维兹的女孩。奇异博士和王联手救下女孩，并得知阿美莉卡遭追杀是因其拥有穿越平行宇宙的能力，不过她无法真正控制自己的能力。奇异博士怀疑这其中涉及巫术，遂向旺达求助。不料，正是因失去孩子而悲痛的旺达要不惜一切代价生活在她仍然有孩子的宇宙中，才给奇异博士、王和阿美莉卡带来了一系列的大麻烦……",
     "reviews": [
@@ -2042,7 +2251,7 @@
     ],
     "aftermath": {
       "setup": [
-        "美国小姐的能力仍可能在多元宇宙大战中发挥作用。",
+        "查韦斯留在卡玛泰姬接受训练。",
         "斯特兰奇经历多元宇宙后更清楚傲慢的代价。"
       ],
       "payoff": [
@@ -2055,7 +2264,7 @@
         },
         {
           "id": "wanda-maximoff",
-          "state": "看似随万达格山崩塌，最终生死仍保留多元宇宙变体空间。"
+          "state": "万达格山坍塌后，本片没有给出她生还的证据。"
         },
         {
           "id": "america-chavez",
@@ -2067,7 +2276,14 @@
         }
       ]
     },
-    "releaseLabel": "2022"
+    "releaseLabel": "2022",
+    "sources": {
+      "制片人访谈": "https://comicbook.com/marvel/news/doctor-strange-in-the-multiverse-of-madness-incursions-producer-explains/"
+    },
+    "unverifiedQuotes": [
+      "I can't change what happened. I can only try to protect it.",
+      "The dreams are not real. They're versions of you from other universes."
+    ]
   },
   {
     "id": "thor-4",
@@ -2087,9 +2303,6 @@
       "valkyrie"
     ],
     "crossUniverseNote": "观众须知·衔接：简·福斯特（Jane Foster）能举起雷神之锤（Mjolnir），是因为雷神（Thor）3中神锤（Mjolnir）碎片与她产生的共鸣——她因此成为「神威雷神（Thor）」。建议先看《雷神（Thor）1-3》理解索尔（Thor）与简的感情线，以及格尔（Gorr）为何憎恨神明。",
-    "quotes": [
-      "I need you to be what I never could be: a god worth loving."
-    ],
     "tmdbId": 616037,
     "overview": "雷神托尔（克里斯·海姆斯沃斯 饰）踏上了一段他从未经历过的旅程：找回自我。但托尔的退休计划却被企图消灭众神的屠神者格尔（克里斯蒂安·贝尔 饰）打断，他只好与女武神瓦尔基里（泰莎·汤普森 饰）和寇格（塔伊加·维迪提 饰）再次联手，其间更发现自己八年未见的前女友简·福斯特（娜塔莉·波特曼 饰）获得了雷神之力、挥舞着多年前在自己面前毁灭的雷神之锤，令托尔惊讶不已。他们一起踏上了星际冒险，以揭开格尔的复仇之谜，并在为时已晚之前阻止他。",
     "reviews": [
@@ -2118,7 +2331,24 @@
       "/stills/still-thor-4-3.webp",
       "/stills/still-thor-4-4.webp"
     ],
-    "releaseLabel": "2022"
+    "releaseLabel": "2022",
+    "storyRole": "雷神的称号由两个人共同承担，索尔也开始重新面对失去。",
+    "keyTakeaways": [
+      "简最后一次举起锤子，帮助摧毁黑死剑。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "thor",
+          "state": "收养格尔的女儿，父女一起出发冒险。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I need you to be what I never could be: a god worth loving."
+    ]
   },
   {
     "id": "black-panther-2",
@@ -2140,9 +2370,6 @@
       "namora"
     ],
     "crossUniverseNote": "本片是查德维克·博斯曼（Chadwick Boseman）去世后的传承之作，黑豹（Black Panther）的衣钵在片中正式传给苏睿（Shuri）。",
-    "quotes": [
-      "Show them who we are."
-    ],
     "tmdbId": 505642,
     "overview": "由于特查拉的逝去，再度失去国王的瓦坎达陷入动荡与不安。与此同时，就读于MIT的天才少女莉莉·威廉姆斯受导师格拉汉姆博士利用，其研发的振金探测装置被用作大规模杀伤性武器，屠杀海底王国塔罗肯的人民。塔罗肯国王纳摩误将莉莉当做元凶，展开复仇。随后，瓦坎达遭受隐匿国籍与身份的军队攻击，特查拉的母亲拉曼达认为，有强国觊觎瓦坎达的振金资源。纳摩亦在此时由海洋进入瓦坎达境内，提出两国合作，守卫陆上及海底的振金的建议。前提是瓦坎达能够帮他找到莉莉。然而，苏睿与奥克耶将军选择了保护而非交出莉莉。愤怒的纳摩将海水引入瓦坎达，导致大量人民与拉曼达的死亡。失去所有亲人的苏睿公主，依靠终于研制出的人工心形草成为新的黑豹，并与穿着高科技战甲的莉莉联手，准备杀死纳摩，为母亲报仇。两国战争，一触即发……",
     "reviews": [
@@ -2171,7 +2398,24 @@
       "/stills/still-black-panther-2-3.webp",
       "/stills/still-black-panther-2-4.webp"
     ],
-    "releaseLabel": "2022"
+    "releaseLabel": "2022",
+    "storyRole": "特查拉离世后，瓦坎达面对另一支拥有振金的文明。",
+    "keyTakeaways": [
+      "苏睿放下复仇，向纳摩提出停战。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "shuri",
+          "state": "继承黑豹身份，在海地见到哥哥的儿子。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "Show them who we are."
+    ]
   },
   {
     "id": "ant-man-3",
@@ -2193,9 +2437,6 @@
       "cassie-lang"
     ],
     "crossUniverseNote": "征服者康和《洛基》中的遗留之人是不同的变体。《蚁人3》展示了康议会，《复仇者联盟5》公开的对手则是毁灭博士。",
-    "quotes": [
-      "I am Kang. And I have conquered more worlds than you can imagine."
-    ],
     "tmdbId": 640146,
     "overview": "在与灭霸的终极决战结束后，“蚁人”斯科特·朗（保罗·路德 Paul Rudd 饰）和“黄蜂女”霍普·凡·戴恩（伊万杰琳·莉莉 Evangeline Lilly 饰）一家迎来了分外难得的平静生活，当然两个人作为救世主也得到周遭人的喜爱和敬仰。可是短暂的安逸之后，新的危机突然袭来。斯科特的女儿凯茜（凯瑟琳·纽 顿 Kathryn Newton 饰）一次失误操作，将父母以及外公外婆重新带回量子世界。在那个光怪陆离的世界里，珍妮特（米歇尔·菲佛 Michelle Pfeiffer）与老友重逢，斯科特等也结识新的朋友。与此同时，他们发现曾在量子世界得到珍妮特帮助的征服者康（乔纳森·梅杰斯 Jonathan Majors 饰）已经建立起一个强大的帝国。而这个号称宇宙最强存在的反派，正意图逃离这个禁缚他许久的量子世界……",
     "reviews": [
@@ -2253,7 +2494,10 @@
         }
       ]
     },
-    "releaseLabel": "2023"
+    "releaseLabel": "2023",
+    "unverifiedQuotes": [
+      "I am Kang. And I have conquered more worlds than you can imagine."
+    ]
   },
   {
     "id": "guardians-3",
@@ -2272,12 +2516,11 @@
       "gamora",
       "drax",
       "rocket",
-      "groot"
+      "groot",
+      "nebula",
+      "mantis"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I didn't have a family until you guys showed up. And now I know what I'm fighting for."
-    ],
     "tmdbId": 447365,
     "overview": "历经磨难与考验，银河护卫队总算暂时安顿下来。可就在某一天，不速之客亚当术士（威尔·保尔特 Will Poulter 饰）的闯入不仅打破了这里的安宁与祥和，更将一场生死危机带到这群好朋友中间。战斗中，火箭浣熊（布莱德利·库珀 Bradley Cooper 配音）身负重伤，奄奄一息。为了拯救好友的生命，星爵（克里斯·帕拉特 Chris Pratt 饰）和星云（戴夫·巴蒂斯塔 Dave Bautista 饰）、毁灭者（戴夫·巴蒂斯塔 Dave Bautista 饰）、螳螂女（庞·克莱门捷夫 Pom Klementieff 饰）、格鲁特（庞·克莱门捷夫 Pom Klementieff 饰）卡魔拉（佐伊·索尔达娜 Zoe Saldana 饰）前往创造了火箭的地方寻找拯救火箭浣熊的办法。然而在那个诡异的世界，他们意外发现了火箭浣熊不为人知的悲惨过往……",
     "reviews": [
@@ -2306,7 +2549,24 @@
       "/stills/still-guardians-3-3.webp",
       "/stills/still-guardians-3-4.webp"
     ],
-    "releaseLabel": "2023"
+    "releaseLabel": "2023",
+    "storyRole": "营救火箭让护卫队直面他的实验经历，老队伍由此走向告别。",
+    "keyTakeaways": [
+      "伙伴们救出实验体，火箭接下队长职责。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "star-lord",
+          "state": "回地球探望外公，接受另一位卡魔拉有自己的生活。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I didn't have a family until you guys showed up. And now I know what I'm fighting for."
+    ]
   },
   {
     "id": "the-marvels",
@@ -2327,9 +2587,6 @@
       "beast"
     ],
     "crossUniverseNote": "《惊奇队长》里，莫妮卡还是玛丽亚的年幼女儿。《旺达幻视》讲述她成年后获得能力的经过。《惊奇女士》则介绍了崇拜卡罗尔的少女卡玛拉。",
-    "quotes": [
-      "Higher, further, faster, baby!"
-    ],
     "tmdbId": 609681,
     "overview": "“惊奇队长”卡罗尔·丹弗斯从残暴的克里人手中夺回了属于自己的身份，也对至高智慧完成了复仇。然而，意想不到的后果出现了。面对动荡脆弱的宇宙，她毅然决然地挺身而出。执行任务时，她来到一个神秘的特殊虫洞。在这里，她与另外两位女英雄产生了能力纠缠——一位是来自泽西市、惊奇队长的超级粉丝卡玛拉·克汗，另一位是曾与卡罗尔亲密无间的小侄女、如今长大在天剑局担任宇航员的莫妮卡·兰博队长。看似不搭界的三人必须齐心协力，以“惊奇联盟”的身份拯救宇宙。",
     "reviews": [
@@ -2358,7 +2615,24 @@
       "/stills/still-the-marvels-3.webp",
       "/stills/still-the-marvels-4.webp"
     ],
-    "releaseLabel": "2023"
+    "releaseLabel": "2023",
+    "storyRole": "三人能力纠缠，把克里危机与宇宙边界的破裂联系起来。",
+    "keyTakeaways": [
+      "卡玛拉和卡罗尔给莫妮卡提供封闭裂缝所需的能量。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "monica-rambeau",
+          "state": "从另一侧封住裂缝，醒来后见到野兽和与母亲长相相同的双星。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "Higher, further, faster, baby!"
+    ]
   },
   {
     "id": "deadpool-3",
@@ -2378,10 +2652,6 @@
       "gambit"
     ],
     "crossUniverseNote": "本片是跨宇宙/版权方人物最密集的作品。死侍（Deadpool）与金刚狼（Wolverine）原属福克斯（Fox）的 X 战警宇宙，与 MCU 是平行世界；在迪士尼收购福克斯后，两个宇宙通过多元宇宙（the Multiverse）正式打通。片中大量老角色客串（如《刀锋战士》《夜魔侠》旧版），属于情怀彩蛋。",
-    "quotes": [
-      "I'm the best at what I do, and what I do is change the rules.",
-      "It's not what I am. It's who I am."
-    ],
     "tmdbId": 533535,
     "overview": "史上最另类超级英雄、语不惊人死不休的死侍睽违六年终于重返大银幕，首次加入漫威电影宇宙！除了与一众昔日战友重新聚首，更与睽别15年的金刚狼二度并肩作战、再续兄弟情谊。直面时间变异管理局的追捕，迎战让人意想不到的神秘劲敌卡桑德拉·诺瓦。即便如此，死侍也毫不畏惧，自信满满地宣称自己就是“漫威救世主”，并将改写漫威电影宇宙！",
     "reviews": [
@@ -2411,7 +2681,25 @@
       "/stills/still-deadpool-3-4.webp"
     ],
     "releaseLabel": "2024",
-    "timelineTrack": "parallel"
+    "timelineTrack": "parallel",
+    "storyRole": "死侍试图用另一位金刚狼挽救自己的时间线，由此揭开悖论先生的越权行动。",
+    "keyTakeaways": [
+      "两人分担时间撕裂器的能量，装置被摧毁，时间线恢复稳定。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "wolverine",
+          "state": "这位来自异世界的罗根活了下来，受邀加入韦德的家庭聚会。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I'm the best at what I do, and what I do is change the rules.",
+      "It's not what I am. It's who I am."
+    ]
   },
   {
     "id": "captain-america-4",
@@ -2431,9 +2719,6 @@
       "joaquin-torres"
     ],
     "crossUniverseNote": "观众须知·衔接：山姆·威尔逊（Sam Wilson）在《复仇者联盟4：终局之战（Avengers: Endgame）》结尾接过美国队长（Captain America）的盾牌，并在剧集《猎鹰与冬兵（The Falcon and the Winter Soldier）》中正式确立「以信念而非血清成为美队（Cap）」的身份。建议先看该剧集，再理解本片中他作为新任美队（Cap）的立场。",
-    "quotes": [
-      "I'm not Steve Rogers. But that doesn't mean I can't be Captain America."
-    ],
     "tmdbId": 822119,
     "overview": "能够展翅高飞的猎鹰山姆·威尔逊受史蒂夫·罗杰斯的信任所托，接过盾牌，正式成为美国队长。在与美国总统罗斯会面后，山姆发现自己被卷入了一场国际事件。他必须赶在真正的幕后黑手让全世界陷入混乱之前查明真相，揭露这起波及全球的阴谋。",
     "reviews": [
@@ -2462,7 +2747,24 @@
       "/stills/still-captain-america-4-3.webp",
       "/stills/still-captain-america-4-4.webp"
     ],
-    "releaseLabel": "2025"
+    "releaseLabel": "2025",
+    "storyRole": "天神岛上的艾德曼合金引发国际争端，山姆要避免各国走向战争。",
+    "keyTakeaways": [
+      "山姆用罗斯与贝蒂的记忆平息红浩克的怒火。"
+    ],
+    "aftermath": {
+      "setup": [],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "general-ross",
+          "state": "辞去总统职务，被关进木筏监狱，终于与女儿重聚。"
+        }
+      ]
+    },
+    "unverifiedQuotes": [
+      "I'm not Steve Rogers. But that doesn't mean I can't be Captain America."
+    ]
   },
   {
     "id": "thunderbolts",
@@ -2485,9 +2787,6 @@
       "bob-reynolds"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "We may not be heroes. But we're what the world has."
-    ],
     "tmdbId": 986056,
     "overview": "在《雷霆特攻队*》电影里，漫威组建了一支非常规的反英雄团队——叶莲娜·贝洛娃、巴基·巴恩斯、红色守卫者、幽灵、模仿大师和约翰·沃克。当他们发现自己陷入了瓦伦蒂娜·阿莱格拉·德拉方丹设置的死亡陷阱后，这些幻想破灭的弃儿必须执行一项危险的任务，这迫使他们将直面过去那些最黑暗的角落。最后他们是会分崩离析，还是会救赎自己并团结起来？",
     "reviews": [
@@ -2540,7 +2839,13 @@
         }
       ]
     },
-    "releaseLabel": "2025"
+    "releaseLabel": "2025",
+    "sources": {
+      "Disney": "https://thewaltdisneycompany.com/news/bob-thunderbolts-lewis-pullman/"
+    },
+    "unverifiedQuotes": [
+      "We may not be heroes. But we're what the world has."
+    ]
   },
   {
     "id": "fantastic-four-1",
@@ -2561,9 +2866,6 @@
       "ben-grimm"
     ],
     "crossUniverseNote": "神奇四侠（Fantastic Four）是漫威漫画的「第一家庭」，此前已有福克斯（Fox）的三版电影。本片首次由漫威影业亲自制作，主角团来自另一个平行宇宙，是多元宇宙（the Multiverse）时代的关键新力量。",
-    "quotes": [
-      "When the world's in trouble, the Fantastic Four answer the call."
-    ],
     "reviews": [],
     "stills": [
       "/stills/still-fantastic-four-1-1.webp",
@@ -2574,7 +2876,29 @@
     "tmdbId": 617126,
     "overview": "神奇先生、隐形女、霹雳火和石头人面对来自宇宙级威胁“行星吞噬者”及其使者“银影侠”对地球上所有生灵的威胁，四人必须在家庭羁绊与英雄使命间抉择，挺身而出接受这个前所未有的严峻挑战。更令人措手不及的是，这场关乎地球存亡的危机竟与他们有着意想不到的关联。",
     "releaseLabel": "2025",
-    "timelineTrack": "parallel"
+    "timelineTrack": "parallel",
+    "storyRole": "地球-828 的英雄家庭要在保护孩子和拯救地球之间找出第三条路。",
+    "keyTakeaways": [
+      "四人联手将吞星送过传送门，富兰克林让力竭的母亲恢复生机。"
+    ],
+    "aftermath": {
+      "setup": [
+        "访客的出现给富兰克林的未来留下疑问。"
+      ],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "sue-storm",
+          "state": "回到家人身边。数年后，她在家中发现一位戴斗篷的访客靠近儿子。"
+        }
+      ]
+    },
+    "sources": {
+      "Disney+": "https://www.disneyplus.com/explore/articles/fantastic-four-first-steps-movie"
+    },
+    "unverifiedQuotes": [
+      "When the world's in trouble, the Fantastic Four answer the call."
+    ]
   },
   {
     "id": "spider-man-brand-new-day",
@@ -2589,14 +2913,12 @@
     "order": 2,
     "summary": "《英雄无归》之后，身边的人忘记了彼得·帕克。他独自在纽约重新开始，也要面对新的威胁。",
     "characters": [
-      "peter-parker"
+      "peter-parker",
+      "frank-castle",
+      "bruce-banner"
     ],
     "crossUniverseNote": "",
-    "quotes": [
-      "I choose to be Spider-Man. I always have."
-    ],
     "tmdbId": 969681,
-    "overview": "重建普通生活后，彼得一边在大学完成学业、一边从事兼职以维持生计，同时仍肩负着守护纽约街头的蜘蛛侠责任。然而，当一个神秘力量从内部腐蚀这座城市的安全与秩序，彼得被迫再次披上战衣。他必须在强大的敌人与昔日纽带之间找到平衡，并重新定义英雄的意义。",
     "reviews": [
       {
         "author": "label2001",
@@ -2623,7 +2945,29 @@
       "/stills/still-spider-man-brand-new-day-3.webp",
       "/stills/still-spider-man-brand-new-day-4.webp"
     ],
-    "releaseLabel": "2026"
+    "releaseLabel": "2026",
+    "storyRole": "彼得把全部时间交给蜘蛛侠，身体的变化迫使他重新面对普通人的生活。",
+    "keyTakeaways": [
+      "面对琴·葛蕾，彼得尝试接纳身体变化带来的力量。"
+    ],
+    "aftermath": {
+      "setup": [
+        "片尾留下了关于旧日记忆能否恢复的疑问。"
+      ],
+      "payoff": [],
+      "characterStates": [
+        {
+          "id": "peter-parker",
+          "state": "重新尝试与人建立联系，旧日友谊能否恢复仍有悬念。"
+        }
+      ]
+    },
+    "sources": {
+      "NME": "https://www.nme.com/news/film/spider-man-brand-new-day-ending-explained-peter-parker-3959873"
+    },
+    "unverifiedQuotes": [
+      "I choose to be Spider-Man. I always have."
+    ]
   },
   {
     "id": "avengers-doomsday",
@@ -2671,7 +3015,6 @@
       "cassie-lang"
     ],
     "crossUniverseNote": "",
-    "quotes": [],
     "tmdbId": 1003596,
     "reviews": [],
     "stills": [
@@ -2695,7 +3038,28 @@
       "复仇者联盟5"
     ],
     "releaseLabel": "2026",
-    "timelineTrack": "parallel"
+    "timelineTrack": "parallel",
+    "aftermath": {
+      "setup": [],
+      "payoff": [
+        "宇宙碰撞接连发生，英雄没能阻止杜姆重塑现实。"
+      ],
+      "characterStates": [
+        {
+          "id": "victor-von-doom",
+          "state": "在重塑后的斗界居于统治地位。尾声中的另一位托尼来自不同现实。"
+        },
+        {
+          "id": "reed-richards",
+          "state": "在斗界的新秩序中，里德和家人效忠杜姆。"
+        }
+      ]
+    },
+    "sources": {
+      "Radio Times": "https://www.radiotimes.com/movies/scifi/avengers-doomsday-ending-explained-spoilers",
+      "Nerdist": "https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/"
+    },
+    "unverifiedQuotes": []
   },
   {
     "id": "avengers-secret-wars",
@@ -2709,7 +3073,6 @@
     "summary": "《毁灭之日》之后的系列续作。各个宇宙的命运和英雄阵容仍有待正片揭晓。",
     "characters": [],
     "crossUniverseNote": "",
-    "quotes": [],
     "tmdbId": 1003598,
     "reviews": [],
     "stills": [
@@ -2723,6 +3086,8 @@
       "复仇者联盟6"
     ],
     "releaseLabel": "2027",
-    "timelineTrack": "parallel"
+    "timelineTrack": "parallel",
+    "storyRole": "系列后续篇章。具体人物归宿和宇宙走向以公映内容为准。",
+    "unverifiedQuotes": []
   }
 ]

@@ -13,6 +13,7 @@ for (const file of readdirSync(root, { recursive:true })) {
   const url = base + file.replace(/index\.html$/, '');
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   if (new Set(ids).size !== ids.length) errors.add(url+' 存在重复 id');
+  if (/title="[^"]*<span/.test(html)) errors.add(url+' 术语提示包含非法标签');
   pages.set(url, new Set(ids));
   for (const [,ref] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) refs.push([url,ref]);
 }

@@ -187,13 +187,11 @@ export function linkConcepts(text) {
       // （较短的候选词同样属于该专名内部），回落到逐字输出。
       const next = text[end];
       if (next && /[0-9A-Za-z]/.test(next)) break;
-      // 优先用词条自带英文注音，保证全站链接统一为「中文（English）」；
+      // 保留原名供链接提示，正文只显示中文。
       // 词条无英文时回退到原文紧邻的括号英文。
-      // 统一为「（English）」形式，与卡片/标题里 softenText 生成的注音一致。
-      // en 为纯英文需补全角括号；m[0] 已含括号则直接复用。
-      const enText = en ? `（${en}）` : (m && m[0]) || '';
-      const enSpan = enText ? `<span class="c-en">${enText}</span>` : '';
-      out += `<a class="c-link" href="${href}">${zh}${enSpan}</a>`;
+      const original = en || (m ? m[0].slice(1,-1) : '');
+      const hint = original ? ` title="${original.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}"` : '';
+      out += `<a class="c-link" href="${href}"${hint}>${zh}</a>`;
       i = end;
       continue outer;
     }
