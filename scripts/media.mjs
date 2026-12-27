@@ -31,8 +31,10 @@ for(const w of works){
     add('stills/still-'+id+'-'+(k+1),path,'w1280');
   });
 }
-for(const [id,p] of Object.entries(manifest.portraits)){
-  assert(people.some(c=>c.id===id),id);
+const portraits=Object.entries(manifest.portraits);
+assert.deepEqual(Object.keys(manifest.portraits).sort(),people.map(c=>c.id).sort(),'每位人物必须在选图清单中有造型照');
+for(const [id,p] of portraits){
+  assert(['movie','tv'].includes(p.type) && Number.isInteger(p.tmdbId) && p.tmdbId>0,id);
   assert(p.frame.length===3 && p.frame.every(n=>n>=0 && n<=1) && p.frame[1]+p.frame[2]<=1,id);
   add('portraits/portrait-'+id,p.image,'original',p.frame);
 }
@@ -87,13 +89,6 @@ for(const a of images){
   const aspect=a.frame?.length?0.75:a.size==='w780'?2/3:16/9;
   assert(Math.abs(width/height-aspect)<0.04 && width>=(a.frame?220:a.size==='w780'?470:1200),target+' '+width+'x'+height);
   updated[target]={key,sha256};
-}
-for(const c of people){
-  const file='public/portraits/portrait-'+c.id+'.webp';
-  assert(pending.has(file)||existsSync(file),c.id);
-}
-for(const id of works.find(w=>w.id==='avengers-doomsday').characters){
-  assert(manifest.portraits[id],'缺少角色造型照 '+id);
 }
 // 全批下载、解码与校验成功后再替换，避免一次失败导致之前的选图失去锁定。
 for(const [target,bytes] of pending){

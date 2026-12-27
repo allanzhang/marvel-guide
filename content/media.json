@@ -1037,6 +1037,588 @@
         0.012,
         0.98
       ]
+    },
+    "tony-stark": {
+      "tmdbId": 299534,
+      "type": "movie",
+      "image": "/sa4iZ5QpvWmuGT2sDjfgfqy7ArE.jpg",
+      "frame": [
+        0.565,
+        0.0,
+        0.997
+      ]
+    },
+    "matt-murdock": {
+      "tmdbId": 61889,
+      "type": "tv",
+      "image": "/iiNq7vQrgZXHxhHLzJID47TyccM.jpg",
+      "frame": [
+        0.659,
+        0.001,
+        0.993
+      ]
+    },
+    "jessica-jones": {
+      "tmdbId": 38472,
+      "type": "tv",
+      "image": "/nTTQv6XEsBd7dY8LcvD0UKoGwkf.jpg",
+      "frame": [
+        0.541,
+        0.0,
+        0.93
+      ]
+    },
+    "luke-cage": {
+      "tmdbId": 62126,
+      "type": "tv",
+      "image": "/yetJ3E392yKQaG5FkHsEN7xwUrM.jpg",
+      "frame": [
+        0.665,
+        0.0,
+        0.99
+      ]
+    },
+    "danny-rand": {
+      "tmdbId": 62127,
+      "type": "tv",
+      "image": "/usaahoewrcCAD0fFOb9DoUg8hOR.jpg",
+      "frame": [
+        0.49,
+        0.027,
+        0.85
+      ]
+    },
+    "frank-castle": {
+      "tmdbId": 67178,
+      "type": "tv",
+      "image": "/r9rv62NhrUTYdC81jXCBv7G3rnh.jpg",
+      "frame": [
+        0.524,
+        0.0,
+        0.76
+      ]
+    },
+    "steven-grant": {
+      "tmdbId": 92749,
+      "type": "tv",
+      "image": "/1uegR4uAxRxiMyX4nQnpzbXhrTw.jpg",
+      "frame": [
+        0.46,
+        0.0,
+        0.88
+      ]
+    },
+    "bruce-banner": {
+      "tmdbId": 99861,
+      "type": "movie",
+      "image": "/3D2BMQ9wgmcUHuRLzJv3Odj3kF0.jpg",
+      "frame": [
+        0.619,
+        0.001,
+        0.964
+      ]
+    },
+    "natasha-romanoff": {
+      "tmdbId": 99861,
+      "type": "movie",
+      "image": "/jkkRsZxKn0HHSzXqyesSrl1ITHf.jpg",
+      "frame": [
+        0.394,
+        0.002,
+        0.94
+      ]
+    },
+    "clint-barton": {
+      "tmdbId": 299534,
+      "type": "movie",
+      "image": "/g0EppcEywb728qVGcQL7DRlZfI2.jpg",
+      "frame": [
+        0.618,
+        0.0,
+        0.997
+      ]
+    },
+    "peter-parker": {
+      "tmdbId": 315635,
+      "type": "movie",
+      "image": "/24GSBmRoQlX7tnHvH5BTPq2eMVQ.jpg",
+      "frame": [
+        0.473,
+        0.003,
+        0.7
+      ]
+    },
+    "stephen-strange": {
+      "tmdbId": 284052,
+      "type": "movie",
+      "image": "/m04g2y14Z109odjvORAO8ImDa1P.jpg",
+      "frame": [
+        0.537,
+        0.0,
+        0.986
+      ]
+    },
+    "tchalla": {
+      "tmdbId": 284054,
+      "type": "movie",
+      "image": "/leMWEmYFEC1tLvPAg9tDWomy6QE.jpg",
+      "frame": [
+        0.45,
+        0.0,
+        1.0
+      ]
+    },
+    "carol-danvers": {
+      "tmdbId": 299534,
+      "type": "movie",
+      "image": "/qytlfL6fzFRnpscCDSGKGBbtWbn.jpg",
+      "frame": [
+        0.466,
+        0.0,
+        1.0
+      ]
+    },
+    "star-lord": {
+      "tmdbId": 447365,
+      "type": "movie",
+      "image": "/nHMiU2rcswh6wFlVyOxHRTzjTJ8.jpg",
+      "frame": [
+        0.55,
+        0.0,
+        0.985
+      ]
+    },
+    "gamora": {
+      "tmdbId": 447365,
+      "type": "movie",
+      "image": "/zIfEeOUeSUh41Jvsd7cbT6dC0jZ.jpg",
+      "frame": [
+        0.5,
+        0.0,
+        0.936
+      ]
+    },
+    "drax": {
+      "tmdbId": 283995,
+      "type": "movie",
+      "image": "/ymAyuJeM3QdpHaQ9llvIGQFTbmx.jpg",
+      "frame": [
+        0.364,
+        0.131,
+        0.705
+      ]
+    },
+    "rocket": {
+      "tmdbId": 283995,
+      "type": "movie",
+      "image": "/9vzPDpQEmWYyiZr3nbw06gBg5h6.jpg",
+      "frame": [
+        0.204,
+        0.021,
+        0.936
+      ]
+    },
+    "groot": {
+      "tmdbId": 283995,
+      "type": "movie",
+      "image": "/co0LAS5Ml4CSzzXD5IN1pgpr1ei.jpg",
+      "frame": [
+        0.51,
+        0.0,
+        0.984
+      ]
+    },
+    "wanda-maximoff": {
+      "tmdbId": 453395,
+      "type": "movie",
+      "image": "/wS3L09GQ251BifCPYZApa4ISi5h.jpg",
+      "frame": [
+        0.492,
+        0.0,
+        0.981
+      ]
+    },
+    "vision": {
+      "tmdbId": 99861,
+      "type": "movie",
+      "image": "/q979NWIn1Yv788lvSpt7VTx9KON.jpg",
+      "frame": [
+        0.345,
+        0.065,
+        0.85
+      ]
+    },
+    "thanos": {
+      "tmdbId": 299536,
+      "type": "movie",
+      "image": "/z75yuSzbDUPyx380GPa0g6IdaOn.jpg",
+      "frame": [
+        0.504,
+        0.0,
+        1.0
+      ]
+    },
+    "ultron": {
+      "tmdbId": 99861,
+      "type": "movie",
+      "image": "/5a3ltZ3is7GOxGJtGkBy06kQ98z.jpg",
+      "frame": [
+        0.326,
+        0.0,
+        0.99
+      ]
+    },
+    "red-skull": {
+      "tmdbId": 1771,
+      "type": "movie",
+      "image": "/klQTsqya8NlcEr9AhIoXf5fjrF3.jpg",
+      "frame": [
+        0.5,
+        0.0,
+        0.995
+      ]
+    },
+    "nick-fury": {
+      "tmdbId": 114472,
+      "type": "tv",
+      "image": "/d8ZRpQuxy5EOTGdFxBYIyjCcN9Z.jpg",
+      "frame": [
+        0.498,
+        0.008,
+        0.939
+      ]
+    },
+    "pepper-potts": {
+      "tmdbId": 68721,
+      "type": "movie",
+      "image": "/7mAlmSv3AJTzQdnyqk5rCcAJEr0.jpg",
+      "frame": [
+        0.267,
+        0.0,
+        0.993
+      ]
+    },
+    "james-rhodes": {
+      "tmdbId": 299534,
+      "type": "movie",
+      "image": "/afgXc5MZhDvTkECxnunhndI0NUZ.jpg",
+      "frame": [
+        0.435,
+        0.0,
+        0.991
+      ]
+    },
+    "hank-pym": {
+      "tmdbId": 640146,
+      "type": "movie",
+      "image": "/oBE0jyS8LGlh6HIDnJuBdrMtbM6.jpg",
+      "frame": [
+        0.5,
+        0.01,
+        0.672
+      ]
+    },
+    "hope-van-dyne": {
+      "tmdbId": 640146,
+      "type": "movie",
+      "image": "/axNrkrwIE6qahA1gUAlG2yLA73m.jpg",
+      "frame": [
+        0.505,
+        0.003,
+        0.69
+      ]
+    },
+    "wong": {
+      "tmdbId": 284052,
+      "type": "movie",
+      "image": "/mCPAmZVfbJPi34e8eYM9SJR5cAl.jpg",
+      "frame": [
+        0.474,
+        0.001,
+        0.677
+      ]
+    },
+    "ancient-one": {
+      "tmdbId": 284052,
+      "type": "movie",
+      "image": "/as6TqfNbNTUV5KfI0OMwEIvgHe4.jpg",
+      "frame": [
+        0.273,
+        0.01,
+        0.863
+      ]
+    },
+    "general-ross": {
+      "tmdbId": 822119,
+      "type": "movie",
+      "image": "/aT4VRul19HhWk3uOrzFfzIEjW33.jpg",
+      "frame": [
+        0.468,
+        0.094,
+        0.786
+      ]
+    },
+    "jane-foster": {
+      "tmdbId": 76338,
+      "type": "movie",
+      "image": "/90seuFwm25GWNbF1ydkaPa4DrdO.jpg",
+      "frame": [
+        0.75,
+        0.0,
+        0.95
+      ]
+    },
+    "valkyrie": {
+      "tmdbId": 284053,
+      "type": "movie",
+      "image": "/epmd8SOuCMNLYC61TQYZ3u10XRg.jpg",
+      "frame": [
+        0.412,
+        0.0,
+        0.966
+      ]
+    },
+    "ikaris": {
+      "tmdbId": 524434,
+      "type": "movie",
+      "image": "/rs0v6bd7BpriSAkw3wUeyiNrL9.jpg",
+      "frame": [
+        0.48,
+        0.0,
+        0.999
+      ]
+    },
+    "sersi": {
+      "tmdbId": 524434,
+      "type": "movie",
+      "image": "/n9oxm0NcOgMmgl6VScFD4xEj7bn.jpg",
+      "frame": [
+        0.36,
+        0.0,
+        0.689
+      ]
+    },
+    "kang": {
+      "tmdbId": 640146,
+      "type": "movie",
+      "image": "/shO9ddjlYXlKMHg5SEYdGMh1OUq.jpg",
+      "frame": [
+        0.506,
+        0.007,
+        0.68
+      ]
+    },
+    "kamala-khan": {
+      "tmdbId": 609681,
+      "type": "movie",
+      "image": "/s2aj8kSvQCR4eoQtQTCqNPyAV7r.jpg",
+      "frame": [
+        0.49,
+        0.005,
+        0.701
+      ]
+    },
+    "monica-rambeau": {
+      "tmdbId": 609681,
+      "type": "movie",
+      "image": "/43I2VdReurhhLo4nR3l9pi83UYJ.jpg",
+      "frame": [
+        0.438,
+        0.003,
+        0.72
+      ]
+    },
+    "deadpool": {
+      "tmdbId": 533535,
+      "type": "movie",
+      "image": "/emz3txG0WRJkskXgfLGR3a2eWKE.jpg",
+      "frame": [
+        0.571,
+        0.058,
+        0.717
+      ]
+    },
+    "wolverine": {
+      "tmdbId": 533535,
+      "type": "movie",
+      "image": "/3xQI72a62Rl8sqnYBe5nA39RgQx.jpg",
+      "frame": [
+        0.457,
+        0.0,
+        0.999
+      ]
+    },
+    "odin": {
+      "tmdbId": 10195,
+      "type": "movie",
+      "image": "/n5zyJxk4q2dh4ep95MnvKC1y0VC.jpg",
+      "frame": [
+        0.5,
+        0.0,
+        0.949
+      ]
+    },
+    "coulson": {
+      "tmdbId": 1403,
+      "type": "tv",
+      "image": "/fnYB34lPTkmWeQRYYbLnhWnd1hA.jpg",
+      "frame": [
+        0.242,
+        0.012,
+        0.818
+      ]
+    },
+    "dormammu": {
+      "tmdbId": 284052,
+      "type": "movie",
+      "image": "/n0pwePdWiprfASx7Lm7VLR0Peap.jpg",
+      "frame": [
+        0.49,
+        0.0,
+        0.449
+      ]
+    },
+    "yondu": {
+      "tmdbId": 283995,
+      "type": "movie",
+      "image": "/tM894AtE7UQTJEoQG6qF6mdfSUT.jpg",
+      "frame": [
+        0.27,
+        0.047,
+        0.401
+      ]
+    },
+    "nebula": {
+      "tmdbId": 299534,
+      "type": "movie",
+      "image": "/vuWPAgysgrGUuCEhHYUVzlDbNu6.jpg",
+      "frame": [
+        0.375,
+        0.0,
+        0.994
+      ]
+    },
+    "mantis": {
+      "tmdbId": 447365,
+      "type": "movie",
+      "image": "/zU2FxAW3iqYndrKsvYm49XvK2wY.jpg",
+      "frame": [
+        0.596,
+        0.0,
+        0.989
+      ]
+    },
+    "frigga": {
+      "tmdbId": 10195,
+      "type": "movie",
+      "image": "/x5MtaMHE8lARkVyr3fGwpSaDRwZ.jpg",
+      "frame": [
+        0.398,
+        0.201,
+        0.545
+      ]
+    },
+    "kaecilius": {
+      "tmdbId": 284052,
+      "type": "movie",
+      "image": "/75jPDyfXImeMuKzMe9BuRsjzTem.jpg",
+      "frame": [
+        0.505,
+        0.0,
+        0.63
+      ]
+    },
+    "surtur": {
+      "tmdbId": 284053,
+      "type": "movie",
+      "image": "/1wva7t27fth9LmShEGwjwxXrCDM.jpg",
+      "frame": [
+        0.697,
+        0.0,
+        1.0
+      ]
+    },
+    "america-chavez": {
+      "tmdbId": 453395,
+      "type": "movie",
+      "image": "/eN9bGsFPOffRIDPNYjzIMHxCtQQ.jpg",
+      "frame": [
+        0.52,
+        0.055,
+        0.82
+      ]
+    },
+    "wenwu": {
+      "tmdbId": 566525,
+      "type": "movie",
+      "image": "/1L7OUx1mmZYqEa8GlJc5SHPSc5F.jpg",
+      "frame": [
+        0.623,
+        0.0,
+        0.65
+      ]
+    },
+    "kate-bishop": {
+      "tmdbId": 88329,
+      "type": "tv",
+      "image": "/wwbpvNNGwM2EXQFZprstUwPeiKn.jpg",
+      "frame": [
+        0.497,
+        0.0,
+        0.998
+      ]
+    },
+    "vulture": {
+      "tmdbId": 315635,
+      "type": "movie",
+      "image": "/ibCj7Z0lV8TL5v2hFIZXmK7quYT.jpg",
+      "frame": [
+        0.433,
+        0.134,
+        0.723
+      ]
+    },
+    "daisy-johnson": {
+      "tmdbId": 1403,
+      "type": "tv",
+      "image": "/tAviCZwwR5PIi8qg4hn9x7Bsofq.jpg",
+      "frame": [
+        0.636,
+        0.005,
+        0.919
+      ]
+    },
+    "jennifer-walters": {
+      "tmdbId": 92783,
+      "type": "tv",
+      "image": "/eljErfkQUcFUgQkI4I1soZcH8MW.jpg",
+      "frame": [
+        0.477,
+        0.026,
+        0.8
+      ]
+    },
+    "heimdall": {
+      "tmdbId": 10195,
+      "type": "movie",
+      "image": "/mRCbIRu2PbrI1WCgE1zfxYqpy1F.jpg",
+      "frame": [
+        0.492,
+        0.0,
+        1.0
+      ]
+    },
+    "kingpin": {
+      "tmdbId": 61889,
+      "type": "tv",
+      "season": 3,
+      "episode": 7,
+      "image": "/k0AAm6dIHTtIqs5fgwIJzsxlZMC.jpg",
+      "frame": [
+        0.5,
+        0.008,
+        0.892
+      ]
     }
   }
 }

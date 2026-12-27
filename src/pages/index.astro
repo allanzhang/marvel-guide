@@ -130,7 +130,7 @@ header a:hover,.more a:hover,h3:hover{color:var(--gold)}
 .rail a:hover img{filter:brightness(1.18);outline:2px solid var(--gold);outline-offset:-2px}
 h3{font-size:clamp(16px,1.2vw,21px);line-height:1.45;margin:12px 0 4px}
 .people{grid-auto-columns:calc((100% - 108px)/7);text-align:center}
-.people img{aspect-ratio:1;border-radius:50%;object-position:center 25%}
+.people img{aspect-ratio:1;border-radius:50%;object-position:center var(--portrait-focus, 25%)}
 .chapters,.more{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .chapters a{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:end;background:#080b10}
 .chapters img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(black,transparent);transition:transform .35s}

@@ -51,6 +51,16 @@ export const mediaUrl = (relative) => {
   return BASE+path+(version ? '?v='+version : '');
 };
 export const posterUrl = id => mediaUrl(`posters/poster-${id}.webp`);
+// 人物墙和关系节点共用短名。组织、身份说明不当作角色名。
+const shortNames = {
+  'nick-fury':'尼克·弗瑞', 'jane-foster':'简·福斯特', 'america-chavez':'美国小姐',
+  'cassie-lang':'凯西·朗', 'general-ross':'罗斯将军', 'yelyena-belova':'叶莲娜',
+  'ben-grimm':'石头人', 'thor':'雷神', 'tchalla':'黑豹', 'rocket':'火箭浣熊'
+};
+export function characterLabel(c) {
+  const name=c.name.split('（')[0];
+  return shortNames[c.id] || (name.length<=4 ? name : c.alias.split('（')[0]);
+}
 export const portraitUrl = id => mediaUrl(`portraits/portrait-${id}.webp`);
 export const backdropUrl = name => mediaUrl(`backdrops/${name}.webp`);
 export const workBackdropUrl = id => backdropUrl('work-'+id);

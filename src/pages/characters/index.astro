@@ -1,22 +1,27 @@
 ---
+import '../../styles/atlas.css';
 import FilterBar from '../../components/FilterBar.astro';
 import Explore from '../../components/Explore.astro';
 import Base from '../../layouts/Base.astro';
-import { characters, groupOrder, portraitUrl, pageUrl } from '../../lib/data.mjs';
+import { characters, characterLabel, groupOrder, portraitUrl, pageUrl } from '../../lib/data.mjs';
 
 const byGroup = (gid) => characters.filter((c) => c.group === gid);
+const subtitle = (c) => {
+  const name = c.name.split('（')[0];
+  return characterLabel(c) === name ? c.name.split('（')[1]?.split('）')[0] || c.alias.split('（')[0] : name;
+};
 const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
 ---
 
 <Base title="人物墙 · 漫威电影世界图鉴" description="漫威电影宇宙人物群像：从复仇者核心到反派堂，英雄与反派的身份、作用与完整故事线，点击查看详情。">
-  <section class="ch-hero container-wide">
-    <p class="ch-kicker">人物群像 · CHARACTERS</p>
-    <h1 class="ch-title">人物墙 <span class="en">Marvel Heroes</span></h1>
-    <p class="ch-desc">从复仇者（the Avengers）核心到反派堂，认识每个在电影世界里留下印记的人物。点击任意角色，查看他的故事线。</p>
-    <div style="margin-top:24px"><Explore active="graph" /></div>
+  <section class="atlas container-wide">
+    <Explore />
+    <h1>人物墙</h1>
+    <p>按阵营浏览角色，点击头像查看人物经历与关系。</p>
   </section>
-  <FilterBar filters={[['group','全部人物',groupOrder]]} />
-
+  <div class="character-filters">
+    <FilterBar filters={[['group','全部人物',groupOrder]]} />
+  </div>
   {
     groupOrder.map(([gid, gname, gen]) => {
       const members = byGroup(gid);
@@ -26,12 +31,13 @@ const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
           <h2 class="group__title">{gname}<span class="group__en">{gen}</span><span class="group__count">{members.length}</span></h2>
           <div class="group__grid">
             {members.map((c) => (
-              <a data-entry class="card" href={pageUrl(`characters/${c.id}`)}>
+              <a data-entry class="card" title={displayName(c)} href={pageUrl(`characters/${c.id}`)}>
                 <div class="card__media">
-                  <img src={portraitUrl(c.id)} alt={displayName(c)} loading="lazy" />
+                  <img src={portraitUrl(c.id)} alt={displayName(c)} width="540" height="720" loading="lazy" decoding="async" />
                 </div>
                 <div class="card__body">
-                  <h3 class="card__name">{displayName(c)}</h3>
+                  <h3 class="card__name">{characterLabel(c)}</h3>
+                  <p class="card__identity">{subtitle(c)}</p>
                   <p class="card__tag spoiling">{c.tagline}</p>
                 </div>
               </a>
@@ -44,28 +50,18 @@ const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
 </Base>
 
 <style>
-  /* ===== 页面标题 ===== */
-  .ch-hero { padding: 88px 48px 24px; }
-  .ch-kicker {
-    font-size: var(--fs-tiny);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-  .ch-title { font-size: var(--fs-hero); line-height: 1.1; }
-  .ch-title .en { font-size: 0.5em; letter-spacing: 2px; color: var(--ink-soft); font-weight: 600; display: block; margin-top: 8px; }
-  .ch-desc { margin-top: 20px; color: var(--ink-soft); max-width: 640px; font-size: var(--fs-sub); }
-
+  .atlas.container-wide { padding-block: clamp(18px,3vw,34px) 18px; }
+  .character-filters :global(.filter-bar) { margin-block: 0; }
+  .character-filters :global(select), .character-filters :global(button) { flex: 0 1 auto; }
+  .character-filters :global(output) { margin-left:auto; }
   /* ===== 分组 ===== */
-  .group { margin-top: 88px; }
+  .group { margin-top: clamp(28px, 3.2vw, 48px); }
   .group__title {
     font-size: var(--fs-section);
     display: flex;
     align-items: baseline;
     gap: 12px;
-    margin-bottom: 36px;
+    margin-bottom: 18px;
   }
   .group__count {
     font-family: var(--font-sans);
@@ -79,7 +75,7 @@ const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
   /* ===== 网格 ===== */
   .group__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
     gap: 20px;
   }
 
@@ -94,20 +90,22 @@ const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
     display: flex;
     flex-direction: column;
   }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); border-color: var(--accent); }
-  .card__media { aspect-ratio: 2/3; overflow: hidden; background: var(--paper); }
-  .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-  .card:hover .card__media img { transform: scale(1.05); }
+  .card:is(:hover,:focus-visible) { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+  .card__media { position:relative; aspect-ratio: 3/4; overflow:hidden; background:var(--panel); }
+  .card__media::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 68%,rgba(9,13,22,.42)); }
+  .card__media img { display:block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+  .card:is(:hover,:focus-visible) .card__media img { transform: scale(1.025); }
   .card__body { padding: 14px 16px 18px; }
-  .card__name { font-family: var(--font-serif); font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: break-word; word-break: break-word; }
-  .card__tag { margin-top: 4px; color: var(--ink-soft); font-size: var(--fs-tiny); line-height: 1.5; }
+  .card__name { font-size: 19px; font-weight: 700; line-height: 1.4; overflow-wrap: break-word; word-break: break-word; }
+  .card__identity { margin: 3px 0 0; color:var(--gold); font-size:13px; overflow-wrap:anywhere; }
+  .card__tag { margin-top: 8px; color: var(--ink-soft); font-size: var(--fs-tiny); line-height: 1.5; }
 
   /* ===== 移动端 ===== */
   @media (max-width: 820px) {
-    .ch-hero { padding: 56px 20px 16px; }
-    .group__grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .group__title { flex-wrap:wrap; gap: 8px; font-size: 21px; }
+    .group__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 124px), 1fr)); gap: 14px; }
     .card__body { padding: 12px 14px 16px; }
-    .card__name { font-size: var(--fs-small); }
+    .card__name { font-size: 16px; }
     .card__tag { font-size: var(--fs-tiny); }
   }
 </style>

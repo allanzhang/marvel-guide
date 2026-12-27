@@ -10,6 +10,16 @@ page.on('response',r=>{if(r.status()>=400)console.error('HTTP',r.status(),r.url(
 const base=process.env.GUIDE_URL || 'http://127.0.0.1:4325/marvel-guide/';
 const go=async path=>{await page.goto(base+path);await page.waitForLoadState('load')};
 const visible=async(sel,state=true)=>assert.equal(await page.isVisible(sel),state,sel+' '+page.url());
+// 图鉴和图谱必须复用同一张造型照和同一个角色短名。
+await go('characters/');
+const wall=await page.locator('.card[data-entry]').evaluateAll(cards=>Object.fromEntries(cards.map(card=>[
+  card.href.split('/').filter(Boolean).at(-1),
+  [card.querySelector('img').getAttribute('src'),card.querySelector('h3').textContent]
+])));
+await go('relationships/');
+const people=JSON.parse(await page.getAttribute('#dataset','data-people'));
+assert.equal(Object.keys(wall).length,people.length);
+for(const p of people)assert.deepEqual(wall[p.id],[p.portrait,p.label],p.id);
 for (const width of [390,1440]){
  await page.setViewportSize({width,height:900});
  await go(''); await page.evaluate(()=>localStorage.clear());await page.reload();

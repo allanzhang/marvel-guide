@@ -1458,5 +1458,237 @@
   "public/portraits/portrait-namor.webp": {
     "key": "a576c7c1bfc2d623",
     "sha256": "e6d9ff28ff9d934d7aa04b1cf1cfde72166b3ca4d2a8619e8a9e0b9f0808516b"
+  },
+  "public/portraits/portrait-tony-stark.webp": {
+    "key": "1fb53f27903aef5b",
+    "sha256": "70c8da36cec17c5de140371d33de65feb0d3e0831f95de6a61df78dacd6fc7aa"
+  },
+  "public/portraits/portrait-matt-murdock.webp": {
+    "key": "c2cf97c1d288c834",
+    "sha256": "730aa0f25b4f135992150faed963046a86105d80fa49fb4887790ca2a6791b5d"
+  },
+  "public/portraits/portrait-jessica-jones.webp": {
+    "key": "9afb05712b88b6b7",
+    "sha256": "eb90c4cd53f3ad23555260ca54a503dee12abaaf00e6c41059a7312847330d72"
+  },
+  "public/portraits/portrait-luke-cage.webp": {
+    "key": "a9a62bb64f5fc346",
+    "sha256": "3bef35587cbc5d6a0da0220a73c4d46d1b8fe8ed6b2a9e66caf72067c4d2b7cb"
+  },
+  "public/portraits/portrait-danny-rand.webp": {
+    "key": "011b23b3f70e1213",
+    "sha256": "44ec82e23e4eaa2adbcbe1b47a06800db5350c18bf500cb090e9d6a3383c5fc0"
+  },
+  "public/portraits/portrait-frank-castle.webp": {
+    "key": "2fcf9895104558d7",
+    "sha256": "9673ce4488c413543999b85b6a1243e3bc81a62cdb7b92039bb56262353bf98f"
+  },
+  "public/portraits/portrait-steven-grant.webp": {
+    "key": "d11b71032fdc9696",
+    "sha256": "ae27a44767055257f8d8409156bd158c8929a10a3647b949cf1e4dee9f048d16"
+  },
+  "public/portraits/portrait-bruce-banner.webp": {
+    "key": "ea682e3a4427c2b0",
+    "sha256": "4d084a0fcdb096136c8ee0290241beb08bb1d9544ac87c08bd974dfb7b3c8a9a"
+  },
+  "public/portraits/portrait-natasha-romanoff.webp": {
+    "key": "cbbeab8ef80c1942",
+    "sha256": "829bd51a84fe0d5fb1a14ed89a1fc46c71ae71164e2e2815d26ac12f9e89d957"
+  },
+  "public/portraits/portrait-clint-barton.webp": {
+    "key": "ae838fa90a611832",
+    "sha256": "d0bb1b072f65b25baa5105d144261d33928f998486c6c86e8ef0e471ebaefb5a"
+  },
+  "public/portraits/portrait-peter-parker.webp": {
+    "key": "44e4b5311094674a",
+    "sha256": "8323bc6ed831e69a16b5822c2df890828139dc6b0a7633a8e4a83394dc5ecc55"
+  },
+  "public/portraits/portrait-stephen-strange.webp": {
+    "key": "97584f2630dabc20",
+    "sha256": "8b14d2cdbc66927b88b054ec532afc9531a8fe7cff70d9b75cb22ff0f4ca7486"
+  },
+  "public/portraits/portrait-tchalla.webp": {
+    "key": "0d91a090aeb27b4b",
+    "sha256": "a0413c82a47b569f878dea8722492aa495278fa70d49c0a7b8a0c6eb94537e7f"
+  },
+  "public/portraits/portrait-carol-danvers.webp": {
+    "key": "a1f046fa8253f58c",
+    "sha256": "a1e554a8f19a99d21d904e140017c82b48c7d67fad758112a290d8b575269691"
+  },
+  "public/portraits/portrait-star-lord.webp": {
+    "key": "bfc9656b17c9a020",
+    "sha256": "5ac9dd96e40e82b0a0c983b69719cada39aebd8b67be839ed5b361eeeb7da009"
+  },
+  "public/portraits/portrait-gamora.webp": {
+    "key": "02f741d1d2826392",
+    "sha256": "f2bfa9c80291335c6396a9b832c11c2de91167a9006e533bae4fe357b6495f13"
+  },
+  "public/portraits/portrait-drax.webp": {
+    "key": "465944067554a6eb",
+    "sha256": "bedad7da3da71d7be2823f5c40f5e94f5fc56c0ea098fd7cf26e8cbbfbd830bc"
+  },
+  "public/portraits/portrait-rocket.webp": {
+    "key": "b11a0c6c528b79f2",
+    "sha256": "2acba6c060ff73e003a9f7377c5ffe22ed0ca6e4a8db910b66137b84d7f970f9"
+  },
+  "public/portraits/portrait-groot.webp": {
+    "key": "94e59dd3a92eac9f",
+    "sha256": "cdd2bd2d66f1dba0e77e6e2edcd0305f3aa7a3423859d03d17d483648f3d98d9"
+  },
+  "public/portraits/portrait-wanda-maximoff.webp": {
+    "key": "e8f1ab0592c8f0b1",
+    "sha256": "02adb1965fc044ac50db38099a5e822e4a0b3f4254a7ec2355228e6464c579bb"
+  },
+  "public/portraits/portrait-vision.webp": {
+    "key": "2cc4e476ed44b213",
+    "sha256": "f1c4ed325f1c90cf68619b973eb4b932282073c2d46ebfdc5c06b78b766b09ab"
+  },
+  "public/portraits/portrait-thanos.webp": {
+    "key": "593118874b34425b",
+    "sha256": "1ea6f3a5c0eca7d9998184d40817afb3b8dfd9c0c744d6fa005fb1d28e9284dc"
+  },
+  "public/portraits/portrait-ultron.webp": {
+    "key": "9f370f058acf343f",
+    "sha256": "ae29705915faff4e55a6b87582544cca5d8858fbce83d74f492d2db5ae692df2"
+  },
+  "public/portraits/portrait-red-skull.webp": {
+    "key": "ea2b93ea8f652d66",
+    "sha256": "427569081c3a01041ffe84ff4bd6685f6df5f2cf09d5d4810ddbaa006ae57914"
+  },
+  "public/portraits/portrait-nick-fury.webp": {
+    "key": "330ea92ada5eaa35",
+    "sha256": "bcc7e93e0730eb41238ec4f2e9a48b5ea2fcf2dbc5cd3b0cc0d0d5bb201fc55e"
+  },
+  "public/portraits/portrait-pepper-potts.webp": {
+    "key": "c85a53c9487648bf",
+    "sha256": "df2fad7e546dde147d750b3866427630f7d0f36383b46e8eee129d87df585c67"
+  },
+  "public/portraits/portrait-james-rhodes.webp": {
+    "key": "1036791289c42d05",
+    "sha256": "17c172ffbfbd3f8baf90479ed823cabaddd5b21b19a53002dfbda393051fa2d9"
+  },
+  "public/portraits/portrait-hank-pym.webp": {
+    "key": "c789a584c95a9fb3",
+    "sha256": "a5107c0416f128becbada16546ab1953ef465ef64cc0c6a214e2a066d8ae94d4"
+  },
+  "public/portraits/portrait-hope-van-dyne.webp": {
+    "key": "fa4319f14c0b97c2",
+    "sha256": "237e106c69089f060c625042a490eeea124293d53b5cb1e698be8e62af1ff6f2"
+  },
+  "public/portraits/portrait-wong.webp": {
+    "key": "8149cd485cdb0050",
+    "sha256": "4b94b153541b94d87510d6a849096008303c34695641b226cc1b6c61c976350e"
+  },
+  "public/portraits/portrait-ancient-one.webp": {
+    "key": "e235a5dd97e721ca",
+    "sha256": "69ed9ccd3661237c763a2af797d39a33e39b339f33e8ab000c5b94100ddafef4"
+  },
+  "public/portraits/portrait-general-ross.webp": {
+    "key": "bdf2ee21fdc45632",
+    "sha256": "cbad2e527e04e0a809f024e648887c2f9a0db70703e626146e2ab294f0db3f3a"
+  },
+  "public/portraits/portrait-jane-foster.webp": {
+    "key": "b13420785c9d8a3a",
+    "sha256": "19de21f283b8d5ac28e58ab6ace079e4702b80935d18e16548036e84a2c3b46f"
+  },
+  "public/portraits/portrait-valkyrie.webp": {
+    "key": "6e086898e04d1d45",
+    "sha256": "ea41abb11b181d8ca54768471011c75bae2d742f5d41f9abd6026ebb1b9d83de"
+  },
+  "public/portraits/portrait-ikaris.webp": {
+    "key": "aba60e8857804541",
+    "sha256": "b7b881c503c1d7f0c9c36c3192c7855da79c04b936a68810f0b8d443247fa522"
+  },
+  "public/portraits/portrait-sersi.webp": {
+    "key": "8b98d57c71b0f686",
+    "sha256": "723278bca1cadbd491876681ab95645c228fdcb93867340eb8eb041bcb7cf331"
+  },
+  "public/portraits/portrait-kang.webp": {
+    "key": "0e27350e09837691",
+    "sha256": "a7708750887f7f0a2b538c780efa25b7352e7375e5dc3d733ddaa8d7dbedf0f3"
+  },
+  "public/portraits/portrait-kamala-khan.webp": {
+    "key": "54ef442e7013496b",
+    "sha256": "ead847873108f48f61d5103bcc2cba2c4252f97181ad23f5903b5bd0076b4ce6"
+  },
+  "public/portraits/portrait-monica-rambeau.webp": {
+    "key": "b4e7ddc231fa3409",
+    "sha256": "ad7403d3933c0b1f7d0c55043c1af87d1c7ad7dc9348d382e6d62a31066a36ba"
+  },
+  "public/portraits/portrait-deadpool.webp": {
+    "key": "bac23412a7701dbd",
+    "sha256": "85ef9fc9cc247e5f2ff4c7442f3cbc31516697f5e4d7dc86e4ecda9ea7e847db"
+  },
+  "public/portraits/portrait-wolverine.webp": {
+    "key": "003fe0ec927bee33",
+    "sha256": "39d241c8660c2a2f65517d806574fd54d017d77f1bbd7557208445db2d53834f"
+  },
+  "public/portraits/portrait-odin.webp": {
+    "key": "6c209322ac4668a8",
+    "sha256": "055bd65eb075f9682183c59b28a444187356f9dfb0b4b61c6f94417d2f7d5a24"
+  },
+  "public/portraits/portrait-coulson.webp": {
+    "key": "5316ca42e5222f45",
+    "sha256": "59f095da113674cd674fab182a633fbc42ec3d66912df00713b0330a93930bde"
+  },
+  "public/portraits/portrait-dormammu.webp": {
+    "key": "872afec108b245e7",
+    "sha256": "45e29d152d21767ff929be7532cfaaf8962667fc0c84fa94e21881b35d655d06"
+  },
+  "public/portraits/portrait-yondu.webp": {
+    "key": "fa33cc6363775799",
+    "sha256": "e01febede6c5610b201e29c625d6951933188b1938fc8444e344dd02ac8fa8a0"
+  },
+  "public/portraits/portrait-nebula.webp": {
+    "key": "3e04367428e9cb17",
+    "sha256": "7d08da3bd335dac8b06d2f48cdd5688847aa5ae969f888a04b37844d8776704d"
+  },
+  "public/portraits/portrait-mantis.webp": {
+    "key": "3809fc9cd15b3747",
+    "sha256": "89cd735e6955de7310f7eb4c60112c68d07c346e8328045394d98d6beaa35705"
+  },
+  "public/portraits/portrait-frigga.webp": {
+    "key": "b4e103285fb45906",
+    "sha256": "666e2264bc649dee9ea3445e8283e828262bbf5d1806fead8d5642fdd2807a3e"
+  },
+  "public/portraits/portrait-kaecilius.webp": {
+    "key": "0ca4186b85369356",
+    "sha256": "88cf61a16b43741b0ebf88ef7d87f0f74dfc27d7b6fd0e7fedaa9fec7d4956ff"
+  },
+  "public/portraits/portrait-surtur.webp": {
+    "key": "62bb15d0741abe78",
+    "sha256": "a37c74d8ba7a7595ce0f2a62c49c1309257f2528a357403744c588bb01205cd1"
+  },
+  "public/portraits/portrait-america-chavez.webp": {
+    "key": "a4ecd800acb331cc",
+    "sha256": "bd66d0cf37d5ec7a2b432ff801a1ed0afd9dc6700a356348396ed1f6243435d6"
+  },
+  "public/portraits/portrait-wenwu.webp": {
+    "key": "506f53c109d8fc76",
+    "sha256": "7aa80efbc8cd6f0cc9dac0582156e12819726a05a8f0fd7eeee21373ed5a67e4"
+  },
+  "public/portraits/portrait-kate-bishop.webp": {
+    "key": "02ee451f6184ecee",
+    "sha256": "cee71b4aa6d2f7532aacb18f1d7961e75a57fbaf4fd6a7ce550b372161beaa9a"
+  },
+  "public/portraits/portrait-vulture.webp": {
+    "key": "97984330ff8437e0",
+    "sha256": "2f5b87ac879ddf5885a6798d4604982925f238807cb2c458bb85fd638fc7c744"
+  },
+  "public/portraits/portrait-daisy-johnson.webp": {
+    "key": "ee9c982548dd1240",
+    "sha256": "bf710ddd56124b0fcddd77dbd3a4f0ce4f0d908c8b882921daed4b3cf1efbbb9"
+  },
+  "public/portraits/portrait-jennifer-walters.webp": {
+    "key": "b51d18ae38c2c93a",
+    "sha256": "539487383f853179a42a77da8ab2ce011b9b285ad69f4d2dea539551be5217bb"
+  },
+  "public/portraits/portrait-heimdall.webp": {
+    "key": "dcc96486a25f22ea",
+    "sha256": "5e59e076cc3fe04fb4868484c2b3add8288c821a83e1520c425a90736ede97f1"
+  },
+  "public/portraits/portrait-kingpin.webp": {
+    "key": "21d8e32f7f46c873",
+    "sha256": "f0ea55ad203c17ce5c89ef01b9dce06caa08ee0595bfd30ebc4d60d2ed379860"
   }
 }

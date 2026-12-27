@@ -2,11 +2,11 @@
 import variants from '../../content/variants.json';
 import Base from '../layouts/Base.astro';
 import Explore from '../components/Explore.astro';
-import {characters,sortedEntries,portraitUrl,pageUrl,posterUrl} from '../lib/data.mjs';
+import {characters,characterLabel,sortedEntries,portraitUrl,pageUrl,posterUrl} from '../lib/data.mjs';
 import '../styles/atlas.css';
 const people=characters.map(c=>{
   const name=c.name.split('（')[0], alias=c.alias.split('（')[0];
-  const label = name.length<=4 ? name : (alias.length<=5 && !['神盾局','永恒族','多元宇宙','天体物理学家','九头蛇'].includes(alias) ? alias : name.split('·')[0]);
+  const label=characterLabel(c);
   const variant=variants[c.id];
   return {variant:variant && {note:variant[1],href:pageUrl('multiverse/?event='+variant[0])},id:c.id,name,alias,label,portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
     works:[...(c.movies||[]),...(c.series||[])],characterArc:{relationships:c.characterArc.relationships}};
@@ -70,7 +70,7 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
 #orbit line{stroke:#687c97;stroke-width:.45}
 #orbit line.on{stroke:var(--gold);stroke-width:.8}
 #nodes .node{display:grid;justify-items:center;position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;width:23%;color:var(--ink);font-size:clamp(11px,3.5cqw,16px);font-weight:650;line-height:1.35}
-#nodes .node img{width:clamp(39px,14cqw,80px);aspect-ratio:1;object-fit:cover;object-position:center 27%;border-radius:50%;border:2px solid #67809c;box-shadow:0 0 0 4px #121924}
+#nodes .node img{width:clamp(39px,14cqw,80px);aspect-ratio:1;object-fit:cover;object-position:center var(--portrait-focus, 25%);border-radius:50%;border:2px solid #67809c;box-shadow:0 0 0 4px #121924}
 #nodes .node span{margin-top:5px;background:#121924e6;border-radius:6px;padding:1px 3px}
 #nodes .node:is(:hover,[aria-pressed=true]){color:var(--gold)}
 #nodes .node:is(:hover,[aria-pressed=true]) img{border-color:var(--gold);box-shadow:0 0 18px #ffc37a66}
