@@ -1,6 +1,7 @@
 ---
 // 全站基础布局：head + 顶部导航 + 页脚
 import '../styles/global.css';
+import Search from '../components/Search.astro';
 const { title = '漫威电影世界图鉴', description = '把看过的 MCU 重新串起来：主线复盘、剧情时序、作品图鉴、人物弧线与概念解释。' } = Astro.props;
 const path = Astro.url.pathname;
 const SITE = import.meta.env.SITE || 'https://example.com';
@@ -38,16 +39,15 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <title>{title}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body id="top">
   <header class="site-nav">
     <div class="inner">
-      <a class="brand" href={`${BASE}`}>漫威<em>图鉴</em></a>
+      <a class="brand" href={`${BASE}`}><strong>漫威</strong>图鉴</a>
       <nav class="links">
-        {nav.map((n) => <a href={n.href} class:list={['', { active: isActive(n.href) }]}>{n.label}</a>)}
+        {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} class:list={['', { active: isActive(n.href) }]} aria-label={n.label}><span>{n.label}</span><small>{({'主线复盘':'主线','作品图鉴':'作品','人物墙':'人物','概念库':'概念','常见疑问':'问答'})[n.label] || n.label}</small></a>)}
       </nav>
+      <Search />
     </div>
   </header>
 
@@ -58,7 +58,7 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
   <footer class="site-footer">
     <div class="inner">
       <span>漫威（Marvel）电影世界图鉴 · 主线复盘、剧情时序与人物概念索引</span>
-      <span>内容整理自公开资料 · 仅供学习参考</span>
+      <span><a href="#top">回到顶部 ↑</a> · 非官方影迷图鉴 · 图片来自 TMDB</span>
     </div>
   </footer>
 </body>

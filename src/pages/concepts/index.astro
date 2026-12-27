@@ -1,4 +1,5 @@
 ---
+import FilterBar from '../../components/FilterBar.astro';
 import Base from '../../layouts/Base.astro';
 import { concepts, conceptOrder, pageUrl, backdropUrl } from '../../lib/data.mjs';
 
@@ -11,17 +12,18 @@ const byCat = (cat) => concepts.filter((c) => c.category === cat);
     <h1 class="cg-title">概念库 <span class="en">Concepts & Lore</span></h1>
     <p class="cg-desc">无限宝石、魔法体系、神秘组织、宇宙领域——看懂剧情前，先弄懂这些设定名词。</p>
   </section>
+  <FilterBar filters={[['category','全部概念',conceptOrder]]} />
 
   {
     conceptOrder.map(([cat, cname, cen]) => {
       const members = byCat(cat);
       if (members.length === 0) return null;
       return (
-        <section class="cgroup container-wide">
+        <section data-section data-category={cat} class="cgroup container-wide">
           <h2 class="cgroup__title">{cname}<span class="cgroup__en">{cen}</span><span class="cgroup__count">{members.length}</span></h2>
           <div class="cgroup__grid">
             {members.map((c) => (
-              <a class="ccard" href={pageUrl(`concepts/${c.id}`)}>
+              <a data-entry class="ccard" href={pageUrl(`concepts/${c.id}`)}>
                 <div class="ccard__media">
                   <img src={backdropUrl(c.id)} alt={c.name} loading="lazy" />
                 </div>
@@ -75,7 +77,7 @@ const byCat = (cat) => concepts.filter((c) => c.category === cat);
   }
   .ccard {
     border-radius: var(--radius);
-    background: #fff;
+    background:var(--panel);
     box-shadow: var(--shadow);
     border: 1px solid var(--line);
     overflow: hidden;

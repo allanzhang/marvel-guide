@@ -406,7 +406,8 @@
       "ragnarok",
       "infinity-war",
       "endgame",
-      "thor-4"
+      "thor-4",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -1550,7 +1551,8 @@
       "thor-2",
       "ragnarok",
       "infinity-war",
-      "endgame"
+      "endgame",
+      "avengers-doomsday"
     ],
     "series": [
       "loki"
@@ -1836,7 +1838,8 @@
       "captain-america-first-avenger",
       "winter-soldier",
       "civil-war",
-      "thunderbolts"
+      "thunderbolts",
+      "avengers-doomsday"
     ],
     "series": [
       "falcon-winter-soldier"
@@ -1920,7 +1923,8 @@
       "civil-war",
       "infinity-war",
       "endgame",
-      "captain-america-4"
+      "captain-america-4",
+      "avengers-doomsday"
     ],
     "series": [
       "falcon-winter-soldier"
@@ -2710,18 +2714,17 @@
   },
   {
     "id": "kang",
-    "name": "康（Kang）（Kang the Conqueror）",
+    "name": "康（Kang）",
     "alias": "征服者康（Kang the Conqueror）",
     "tagline": "时间线的征服者",
     "group": "villains",
     "isCoreSix": false,
     "universe": "sacred",
     "who": "来自遥远未来的时间旅行者，拥有操控时间线、穿越多元宇宙（the Multiverse）的可怕能力。他自称征服者康（Kang the Conqueror），坚信自己命中注定要统御所有时间线——而最可怕的是，他不是一个，而是无数个散布在不同宇宙的变体。",
-    "role": "多元宇宙（the Multiverse）时代的核心反派。他从《蚁人（Ant-Man）3》登场，与《洛基（Loki）》（Loki）剧集中的「遗留之人（He Who Remains）」同源，是多元宇宙（the Multiverse）时间线战争的关键推手。",
+    "role": "《蚁人3》里被流放的征服者，与《洛基》里的遗留之人是不同的变体。两人的故事解释了为什么有人想控制时间线。",
     "storyline": "2025年在量子领域（Quantum Realm）被斯科特·朗（Scott Lang）一家发现，试图逃回现实；其背后的变体军团预示着一场跨时间线的征服战争。",
     "movies": [
-      "ant-man-3",
-      "avengers-doomsday"
+      "ant-man-3"
     ],
     "characterArc": {
       "stages": [
@@ -2933,7 +2936,8 @@
     "role": "多元宇宙（the Multiverse）时代的科学家阵营代表。神奇四侠作为漫威「第一家庭」，其加入标志着更多平行宇宙力量进入主线。",
     "storyline": "2025年在平行宇宙的太空实验中获得能力，与家人组成神奇四侠，成为多元宇宙（the Multiverse）时代的关键新力量。",
     "movies": [
-      "fantastic-four-1"
+      "fantastic-four-1",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -2967,7 +2971,8 @@
     "role": "神奇四侠的中坚力量，代表了多元宇宙（the Multiverse）时代的新英雄家族。",
     "storyline": "2025年与家人一同获得能力，加入神奇四侠对抗宇宙级威胁。",
     "movies": [
-      "fantastic-four-1"
+      "fantastic-four-1",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -3786,6 +3791,30 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": "victor-von-doom",
+    "name": "维克多·冯·杜姆（Victor von Doom）",
+    "alias": "毁灭博士（Doctor Doom）",
+    "tagline": "谁有权决定世界的秩序？",
+    "group": "villains",
+    "isCoreSix": false,
+    "who": "毁灭博士名叫维克多·冯·杜姆。小罗伯特·唐尼曾出演钢铁侠，这次饰演的是杜姆。",
+    "role": "当三个宇宙面临危机，杜姆想按自己的意志重建秩序。复仇者、神奇四侠和 X 战警都被卷入其中。",
+    "storyline": "理解杜姆，可以先想一个问题。如果拯救自己的世界需要替另一个世界决定命运，谁有资格做这个选择？",
+    "movies": [
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "三个世界的交点",
+          "work": "avengers-doomsday",
+          "summary": "杜姆的计划把原本各自行动的英雄推向共同的战场。"
+        }
+      ],
+      "relationships": []
     }
   }
 ]

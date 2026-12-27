@@ -1,4 +1,5 @@
 ---
+import FilterBar from '../../components/FilterBar.astro';
 import Base from '../../layouts/Base.astro';
 import { sortedEras, sortedEntries, posterUrl, isSeries, pageUrl, softenText } from '../../lib/data.mjs';
 
@@ -9,19 +10,20 @@ const priorityMeta = {
   optional: { label: '可选', en: 'OPT' },
 };
 ---
-<Base title="作品图鉴 · 漫威电影世界图鉴" description="浏览全部 56 部 MCU 电影和剧集海报、剧情导读、主线定位、关键要点、片后状态、剧照、影评和观看决策。">
+<Base title="作品图鉴 · 漫威电影世界图鉴" description="浏览 MCU 电影和剧集海报、剧情导读、主线定位、关键要点、片后状态、剧照、影评和观看决策。">
   <section class="wks-hero">
     <div class="wks-hero__inner container-wide">
-      <p class="wks-hero__kicker">ALL WORKS · 56 TITLES</p>
+      <p class="wks-hero__kicker">ALL WORKS · {sortedEntries.length} TITLES</p>
       <h1 class="wks-hero__title">作品图鉴</h1>
-      <p class="wks-hero__desc">全部电影和剧集按篇章分组，点击海报查看完整剧情、剧照、影评、主线定位和片后状态。</p>
+      <p class="wks-hero__desc">全部电影和剧集按篇章分组，点击海报查看剧情简介、剧照、影评、主线定位和片后状态。</p>
     </div>
   </section>
+  <FilterBar filters={[['watch','我的片单',[['later','想看'],['seen','看过'],['none','未标记']]],['type','全部类型',[['movie','电影'],['series','剧集']]],['priority','观看优先级',[['must-watch','必看'],['recommended','推荐'],['optional','可选']]],['era','全部篇章',sortedEras.map(e=>[e.id,e.name])]]} />
 
   {sortedEras.map((era) => {
     const works = entriesOf(era.id);
     return (
-      <section class="wks-era" style={`--era-color:${era.color}`}>
+      <section data-section data-era={era.id} class="wks-era" style={`--era-color:${era.color}`}>
         <div class="wks-era__head container-wide">
           <span class="wks-era__num">{String(sortedEras.indexOf(era) + 1).padStart(2, '0')}</span>
           <div>
@@ -31,7 +33,7 @@ const priorityMeta = {
         </div>
         <div class="wks-grid container-wide">
           {works.map((w) => (
-            <a class="wks-card" href={pageUrl(`works/${w.id}`)}>
+            <a data-entry data-id={w.id} data-type={isSeries(w)?'series':'movie'} data-priority={w.watchPriority} class="wks-card" href={pageUrl(`works/${w.id}`)}>
               <div class="wks-card__media">
                 <img src={posterUrl(w.id)} alt={w.title} loading="lazy" width="120" height="180" />
                 {w.watchPriority && (
@@ -42,7 +44,7 @@ const priorityMeta = {
                 {isSeries(w) && <span class="wks-card__type">剧集</span>}
               </div>
               <div class="wks-card__body">
-                <span class="wks-card__year">{w.yearLabel}</span>
+                <span class="watch-label"></span><span class="wks-card__year">{w.yearLabel}</span>
                 <span class="wks-card__title" set:html={softenText(w.title)}></span>
               </div>
             </a>
@@ -68,7 +70,8 @@ const priorityMeta = {
 
   .wks-era { padding: 56px 0; border-bottom: 1px solid var(--line); }
   .wks-era__head { display: flex; align-items: flex-start; gap: 18px; padding: 0 48px 28px; }
-  .wks-era__num { font-family: var(--font-serif); font-size: 32px; font-weight: 800; color: var(--era-color, var(--accent)); line-height: 1; }
+  .watch-label:not(:empty){float:right;color:var(--gold);font-size:13px}
+  .wks-era__num { white-space:nowrap;flex:none; font-family: var(--font-serif); font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; }
   .wks-era__head h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 6px; }
   .wks-era__head p { color: var(--ink-soft); max-width: 680px; }
 
@@ -76,7 +79,7 @@ const priorityMeta = {
   .wks-card {
     display: flex; flex-direction: column;
     border-radius: var(--radius); overflow: hidden;
-    background: #fff; box-shadow: var(--shadow); border: 1px solid var(--line);
+    background:var(--panel); box-shadow: var(--shadow); border: 1px solid var(--line);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
   .wks-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); border-color: var(--accent); }
@@ -87,7 +90,7 @@ const priorityMeta = {
     position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px;
     font-size: 11px; font-weight: 700; color: #fff;
   }
-  .wks-card__badge--must-watch { background: var(--accent); }
+  .wks-card__badge--must-watch { background: var(--red); }
   .wks-card__badge--recommended { background: #c47a1a; }
   .wks-card__badge--optional { background: rgba(0,0,0,.55); }
   .wks-card__type {

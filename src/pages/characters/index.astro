@@ -1,4 +1,5 @@
 ---
+import FilterBar from '../../components/FilterBar.astro';
 import Base from '../../layouts/Base.astro';
 import { characters, groupOrder, portraitUrl, pageUrl } from '../../lib/data.mjs';
 
@@ -6,23 +7,24 @@ const byGroup = (gid) => characters.filter((c) => c.group === gid);
 const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
 ---
 
-<Base title="人物墙 · 漫威电影世界图鉴" description="漫威电影宇宙人物群像：从复仇者核心到反派堂，37+ 位英雄与反派的身份、作用与完整故事线，点击查看详情。">
+<Base title="人物墙 · 漫威电影世界图鉴" description="漫威电影宇宙人物群像：从复仇者核心到反派堂，英雄与反派的身份、作用与完整故事线，点击查看详情。">
   <section class="ch-hero container-wide">
     <p class="ch-kicker">人物群像 · CHARACTERS</p>
-    <h1 class="ch-title">漫威英雄墙 <span class="en">Marvel Heroes</span></h1>
+    <h1 class="ch-title">人物墙 <span class="en">Marvel Heroes</span></h1>
     <p class="ch-desc">从复仇者（the Avengers）核心到反派堂，认识每个在电影世界里留下印记的人物。点击任意角色，查看他的故事线。</p>
   </section>
+  <FilterBar filters={[['group','全部人物',groupOrder]]} />
 
   {
     groupOrder.map(([gid, gname, gen]) => {
       const members = byGroup(gid);
       if (members.length === 0) return null;
       return (
-        <section class="group container-wide">
+        <section data-section data-group={gid} class="group container-wide">
           <h2 class="group__title">{gname}<span class="group__en">{gen}</span><span class="group__count">{members.length}</span></h2>
           <div class="group__grid">
             {members.map((c) => (
-              <a class="card" href={pageUrl(`characters/${c.id}`)}>
+              <a data-entry class="card" href={pageUrl(`characters/${c.id}`)}>
                 <div class="card__media">
                   <img src={portraitUrl(c.id)} alt={displayName(c)} loading="lazy" />
                 </div>
@@ -83,7 +85,7 @@ const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
   .card {
     border-radius: var(--radius);
     overflow: hidden;
-    background: #fff;
+    background:var(--panel);
     box-shadow: var(--shadow);
     border: 1px solid var(--line);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;

@@ -159,10 +159,17 @@ const narrativeRoleRequiredConcepts = new Set([
 ]);
 
 function validateStoryRole(work, label) {
+  if (work.releaseStatus && !['released','upcoming'].includes(work.releaseStatus)) err(label + ' 上映状态无效');
+  if (work.releaseStatus === 'upcoming') {
+    if (work.aftermath || work.watchPriority || work.keyTakeaways) err(label + ' 未上映作品不可预填观后结论');
+    return;
+  }
+  if (work.releaseStatus === 'released' && /未上映|待上映|待正片/.test(JSON.stringify(work))) err(label + ' 含过期前瞻');
   const required = storyRoleRequiredWorks.has(work.id) || work.storyRole || work.keyTakeaways || work.aftermath;
   if (!required) return;
   if (!isNonEmptyString(work.storyRole)) err(`${label} 缺 storyRole`);
   if (!isNonEmptyArray(work.keyTakeaways)) err(`${label} 缺 keyTakeaways`);
+  if (!work.aftermath && work.releaseStatus === 'released') return;
   if (!work.aftermath || typeof work.aftermath !== 'object') err(`${label} 缺 aftermath`);
   if (work.aftermath) {
     for (const bucket of ['setup', 'payoff']) {

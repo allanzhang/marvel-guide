@@ -116,7 +116,7 @@ const universeEn = {
   <section class="pd-films">
     <div class="container-wide">
       <h2 class="pd-films__title">出演作品</h2>
-      <p class="pd-films__sub">按故事时序排列，点击可跳回时间线对应条目。</p>
+      <p class="pd-films__sub">按故事时序排列，点击海报查看作品详情。</p>
       <div class="pd-films__grid">
         {cWorks.map((m) => (
           <a class="film" href={pageUrl(`works/${m.id}`)}>
@@ -268,7 +268,7 @@ const universeEn = {
   /* ===== 关系变化 ===== */
   .pd-rel__grid { display: grid; gap: 16px; }
   .pd-rel {
-    display: block; padding: 24px; background: #fff;
+    display: block; padding: 24px; background:var(--panel);
     border: 1px solid var(--line); border-radius: var(--radius);
     box-shadow: var(--shadow); transition: border-color 0.15s, transform 0.15s;
   }

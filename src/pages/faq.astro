@@ -9,12 +9,12 @@ const categories = [
   ['宝石与响指', 'Stones'],
   ['人物去向', 'Characters'],
   ['宇宙并入', 'Universes'],
-  ['未上映走向', 'What’s Next'],
+  ['复联 5', 'Doomsday'],
 ];
 const byCategory = new Map(categories.map(([name]) => [name, []]));
 for (const q of faq.questions) byCategory.get(q.category)?.push(q);
 ---
-<Base title="常见疑问｜漫威电影世界图鉴" description="整理 MCU 中最容易混淆的时间穿越、多元宇宙、无限宝石、人物去向和未上映走向问题。">
+<Base title="常见疑问｜漫威电影世界图鉴" description="整理 MCU 中最容易混淆的时间穿越、多元宇宙、无限宝石、人物去向和复联 5 相关问题。">
   <section class="faq-hero">
     <div class="faq-hero__inner container-wide">
       <p class="faq-hero__kicker">{faq.intro.kicker}</p>
@@ -48,7 +48,7 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
             const chars = (q.relatedCharacters || []).map((id) => charById[id]).filter(Boolean);
             const concepts = (q.relatedConcepts || []).map((id) => conceptById[id]).filter(Boolean);
             return (
-              <article class="faq-card">
+              <article class="faq-card" id={q.id}>
                 <div class="faq-card__topline">{q.category}</div>
                 <h3 set:html={softenText(q.question)}></h3>
                 <p class="faq-card__short" set:html={softenText(q.shortAnswer)}></p>
@@ -85,7 +85,7 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
   .faq-hero__lead { max-width: 780px; color: rgba(255,255,255,.84); font-size: clamp(18px, 2vw, 22px); line-height: 1.9; }
 
   .faq-cats { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 12px; padding-top: 36px; }
-  .faq-cat { padding: 14px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+  .faq-cat { padding: 14px 14px; border: 1px solid var(--line); border-radius: var(--radius); background:var(--panel); box-shadow: var(--shadow); }
   .faq-cat span { display: block; font-weight: 700; }
   .faq-cat em { display: block; margin-top: 4px; color: var(--ink-soft); font-size: var(--fs-tiny); font-style: normal; letter-spacing: .1em; text-transform: uppercase; }
   .faq-cat:hover { border-color: rgba(176,42,30,.45); color: var(--accent); }
@@ -96,15 +96,15 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
   .faq-group__head h2 { font-size: clamp(28px, 3vw, 40px); }
   .faq-group__head p { color: var(--ink-soft); letter-spacing: .12em; text-transform: uppercase; font-size: var(--fs-tiny); }
   .faq-list { display: grid; gap: 18px; }
-  .faq-card { padding: clamp(24px, 3vw, 36px); background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 92px; }
+  .faq-card { padding: clamp(24px, 3vw, 36px); background:var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 92px; }
   .faq-card__topline { color: var(--accent); font-size: var(--fs-tiny); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
   .faq-card h3 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.35; margin-bottom: 16px; }
   .faq-card__short { font-size: 19px; line-height: 1.85; color: var(--ink); padding-left: 16px; border-left: 3px solid rgba(176,42,30,.4); margin-bottom: 22px; }
-  .faq-card__answer { display: grid; gap: 12px; max-width: 900px; color: #303238; line-height: 1.95; }
+  .faq-card__answer { display: grid; gap: 12px; max-width: 900px; color:var(--ink); line-height: 1.95; }
   .faq-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .faq-link { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: #faf9f6; color: var(--ink-soft); font-size: var(--fs-small); }
+  .faq-link { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background:var(--panel); color: var(--ink-soft); font-size: var(--fs-small); }
   .faq-link--work { color: var(--accent); border-color: rgba(176,42,30,.25); background: rgba(176,42,30,.05); }
-  .faq-link--concept { background: #f3f5f7; }
+  .faq-link--concept { background:var(--panel); }
   .faq-link:hover { color: var(--accent); border-color: rgba(176,42,30,.45); }
 
   @media (max-width: 1100px) { .faq-cats { grid-template-columns: repeat(3, minmax(0,1fr)); } }
@@ -114,5 +114,10 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
     .faq-cats { grid-template-columns: 1fr 1fr; }
     .faq-card { padding: 24px 20px; }
   }
-  @media (max-width: 520px) { .faq-cats { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .faq-cats{display:flex;flex-wrap:wrap;gap:8px;padding-top:22px}
+    .faq-cat{padding:8px 12px;font-size:14px;border-radius:24px}
+    .faq-cat em{display:none}
+    .faq-content{padding-top:30px}
+  }
 </style>

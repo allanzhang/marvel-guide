@@ -1,0 +1,76 @@
+---
+import { pageUrl } from '../lib/data.mjs';
+---
+<button id="find" aria-label="全站搜索" aria-haspopup="dialog">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <span>搜索</span><kbd>/</kbd>
+</button>
+<dialog id="finder" aria-label="全站搜索" data-src={pageUrl('search.json')}>
+  <form method="dialog"><input type="search" placeholder="搜索电影、人物、概念或问题" aria-label="搜索词" autofocus/><button>关闭</button></form>
+  <p role="status"></p><div class="results"></div>
+</dialog>
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('#finder')!;
+  const input = modal.querySelector('input')!;
+  const list = modal.querySelector('.results')!;
+  const status = modal.querySelector('p')!;
+  type Entry = { label:string; kind:string; href:string; terms:string };
+  let data:Entry[] = [];
+  const norm = (s:string) => s.toLowerCase().replace(/[\s·：:（）-]/g,'');
+  function render(){
+    const term = norm(input.value);
+    const hits = term ? data.filter(x=>norm(x.terms).includes(term)) : data.slice(0,6);
+    status.textContent = term ? (hits.length ? '找到 '+hits.length+' 条结果' : '没有匹配结果，试试更短的关键词') : '近期作品';
+    list.replaceChildren(...hits.map(x=>{
+      const a=document.createElement('a');
+      a.href=x.href;
+      const kind=document.createElement('small');
+      kind.textContent=x.kind;
+      a.append(kind,x.label);
+      return a;
+    }));
+    list.scrollTop=0;
+  }
+  async function openSearch(){
+    modal.showModal();
+    input.select();
+    if(!data.length){
+      status.textContent='正在读取图鉴…';
+      try {
+        const response=await fetch(modal.dataset.src!);
+        if(!response.ok) throw Error();
+        data=await response.json();
+      }catch{status.textContent='索引加载失败，请关闭后重试'; return}
+    }
+    render();
+  }
+  document.querySelector('#find')!.addEventListener('click',openSearch);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/' && !modal.open && !(e.target as HTMLElement).closest('input,textarea,select,[contenteditable]')){
+      e.preventDefault();openSearch();
+    }
+  });
+  input.addEventListener('input',()=>{if(data.length)render()});
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter' && !e.isComposing){e.preventDefault();list.querySelector('a')?.click()}
+    if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('a')?.focus()}
+  });
+  list.addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+</script>
+<style>
+button,input{font:inherit;color:inherit;background:none;border:none}
+button{cursor:pointer;font-size:14px}
+#find{display:flex;align-items:center;gap:9px;border-radius:30px;padding:8px 15px;background:var(--panel)}
+kbd{color:var(--ink-soft);border:1px solid #465062;padding:0 6px;border-radius:4px}
+dialog{width:min(610px,92vw);margin:12vh auto auto;background:var(--panel);color:var(--ink);border:1px solid #485367;border-radius:16px;box-shadow:0 32px 100px #0009}
+dialog::backdrop{background:#050810bc;backdrop-filter:blur(8px)}
+form{display:flex;padding:18px;gap:10px;border-bottom:1px solid var(--line)}
+input{flex:1;min-width:0;padding:4px}
+p{padding:16px 20px 6px;font-size:14px;color:var(--ink-soft)}
+.results{overflow:auto;max-height:52vh;padding:8px 12px 18px}
+.results :global(a){display:flex;align-items:center;gap:16px;padding:12px;border-radius:8px}
+.results :global(a:is(:focus,:hover)){background:#2b3343}
+.results :global(small){color:var(--gold);flex:none}
+@media(max-width:960px){#find{padding:10px}kbd,#find span{display:none}}
+</style>

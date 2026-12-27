@@ -1,0 +1,64 @@
+---
+const { filters } = Astro.props;
+---
+<form class="filter-bar container-wide" hidden>
+  {filters.map(([key,label,items])=><select name={key} aria-label={label}>
+    <option value="">{label}</option>
+    {items.map(([id,name])=><option value={id}>{name.split('（')[0]}</option>)}
+  </select>)}
+  <button type="reset">重置</button>
+  <output aria-live="polite"></output>
+</form>
+<script>
+  import { readWatch, watchLabels } from '../lib/watch';
+  const form=document.querySelector<HTMLFormElement>('.filter-bar')!;
+  form.hidden=false;
+  const fields=Array.from(form.querySelectorAll('select'));
+  function apply(){
+    let count=0;
+    document.querySelectorAll<HTMLElement>('[data-section]').forEach(group=>{
+      let any=false;
+      group.querySelectorAll<HTMLElement>('[data-entry]').forEach(card=>{
+        const visible=fields.every(f=>!f.value || (card.dataset[f.name] ?? group.dataset[f.name])===f.value);
+        card.hidden=!visible;
+        if(visible){any=true;count++}
+      });
+      group.hidden=!any;
+    });
+    form.querySelector('output')!.textContent=count?'共 '+count+' 项':'没有匹配项，请重置筛选';
+  }
+  function load(){
+    document.querySelectorAll<HTMLElement>('[data-id]').forEach(card=>{
+      const state=readWatch(card.dataset.id!);
+      card.dataset.watch=state;
+      card.querySelector('.watch-label')!.textContent=watchLabels[state];
+    });
+    const params=new URLSearchParams(location.search);
+    for(const f of fields){
+      const v=params.get(f.name);
+      f.value=Array.from(f.options).some(o=>o.value===v)?v!:'';
+    }
+    apply();
+  }
+  function update(){
+    const url=new URL(location.href);
+    for(const f of fields){
+      if(f.value) url.searchParams.set(f.name,f.value);
+      else url.searchParams.delete(f.name);
+    }
+    history.replaceState(null,'',url);
+    apply();
+  }
+  form.addEventListener('change',update);
+  form.addEventListener('reset',()=>setTimeout(update,0));
+  window.addEventListener('pageshow',load);
+  window.addEventListener('storage',load);
+  load();
+</script>
+<style>
+.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;margin-bottom:10px}
+select,button{background:var(--panel);border:1px solid #374154;border-radius:8px;padding:11px 15px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px;max-width:100%}
+button{background:transparent}
+output{font-size:14px;color:var(--ink-soft);margin-left:auto}
+@media(max-width:600px){select,button{font-size:14px;padding:8px;flex:1 1 42%}output{margin-left:0}}
+</style>

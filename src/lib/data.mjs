@@ -44,7 +44,7 @@ export const isSeries = (item) => item.type === 'series';
 
 const BASE = import.meta.env.BASE_URL || '/';
 export const posterUrl = (id) => `${BASE}posters/poster-${id}.webp`;
-export const portraitUrl = (id) => `${BASE}portraits/portrait-${id}.webp`;
+export const portraitUrl = (id) => id === "victor-von-doom" ? workBackdropUrl("avengers-doomsday") : `${BASE}portraits/portrait-${id}.webp`;
 export const backdropUrl = (name) => `${BASE}backdrops/${name}.webp`;
 // 大事件条目的横版剧照（仅大事件作品已拉取）
 export const workBackdropUrl = (id) => `${BASE}backdrops/work-${id}.webp`;
@@ -118,6 +118,7 @@ const workTitleMap = new Map();
   for (const w of Object.values(workById)) {
     const zh = zhPart(w.title);
     const short = zh.split(/[：:]/)[0];
+    for (const alias of w.aliases || []) workTitleMap.set(alias, pageUrl(`works/${w.id}`));
     workTitleMap.set(zh, pageUrl(`works/${w.id}`));
     if (short !== zh && shortTitleCounts.get(short) === 1) {
       workTitleMap.set(short, pageUrl(`works/${w.id}`));

@@ -1,0 +1,43 @@
+---
+import { pageUrl } from '../lib/data.mjs';
+const { id, upcoming }=Astro.props;
+---
+<div class="watch" data-work={id} hidden>
+  <button value="later" aria-pressed="false">想看</button>
+  {!upcoming && <button value="seen" aria-pressed="false">看过</button>}
+  <a href={pageUrl('works?watch=later')}>我的片单 ↗</a>
+  <small role="status">仅保存在此浏览器</small>
+</div>
+<script>
+  import {readWatch,writeWatch,type State} from '../lib/watch';
+  const bar=document.querySelector<HTMLElement>('.watch')!;
+  const id=bar.dataset.work!;
+  const buttons=bar.querySelectorAll('button');
+  function refresh(){
+    const current=readWatch(id);
+    buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.value===current)));
+    const link=bar.querySelector('a')!;
+    link.search='?watch='+(current==='seen'?'seen':'later');
+  }
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{
+    const state=btn.value as State;
+    try{
+      writeWatch(id,readWatch(id)===state?'none':state);
+      refresh();
+    } catch {
+      bar.querySelector('small')!.textContent='浏览器存储不可用，未保存';
+    }
+  }));
+  bar.hidden=false;
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',refresh);
+</script>
+<style>
+.watch{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;font-size:14px}
+button{font:inherit;font-weight:650;color:white;cursor:pointer;padding:8px 18px;border-radius:30px;background:#121721bf;border:1px solid #ffffff69}
+button[aria-pressed=true]{color:#151a24;background:var(--gold)}
+button[aria-pressed=true]:before{content:'✓ '}
+a{padding:8px}
+small{color:#d4d9e4}
+</style>

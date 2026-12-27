@@ -323,16 +323,16 @@
     {
       "id": "ff-mutants-entry",
       "category": "宇宙并入",
-      "question": "神奇四侠和变种人会怎么进入 MCU？",
-      "shortAnswer": "目前最清晰的路径是多元宇宙并入，而不是强行让他们一直存在于主宇宙地球。",
+      "question": "神奇四侠和 X 战警为什么能和复仇者相遇？",
+      "shortAnswer": "他们来自不同的世界。多元宇宙让这些世界可以彼此接触。",
       "answer": [
-        "神奇四侠电影被设定在另一个平行宇宙风格世界，这让他们可以作为成熟团队进入更大的多元宇宙战场。",
-        "变种人则通过死侍、金刚狼和多元宇宙通道先引入概念，再在秘密战争前后逐步融入主宇宙。具体方式仍需等待后续作品确认。"
+        "神奇四侠在自己的地球上早已是公众熟悉的英雄。没在纽约大战中看到他们，并不矛盾。",
+        "《死侍与金刚狼》展示了跨宇宙相遇的可能。遇见熟悉的面孔时，先看这个版本来自哪里。"
       ],
       "relatedWorks": [
         "fantastic-four-1",
         "deadpool-3",
-        "avengers-secret-wars"
+        "avengers-doomsday"
       ],
       "relatedCharacters": [
         "reed-richards",
@@ -347,23 +347,22 @@
     },
     {
       "id": "kang-future-villain",
-      "category": "未上映走向",
-      "question": "康还是下一阶段主反派吗？哪些事情现在不能下定论？",
-      "shortAnswer": "康议会和康变体已经是明确威胁，但是否由某一个康承担最终反派位置，还要看毁灭日和秘密战争。",
+      "category": "复联 5",
+      "question": "《复联5》的对手是谁？康的故事还重要吗？",
+      "shortAnswer": "这次的对手是毁灭博士。康的故事有助于理解时间线为什么会分支。",
       "answer": [
-        "洛基和蚁人3已经把康变体、时间线失控和康议会建立成主线威胁。但现实中的创作调整和未上映剧情意味着，不能把预告片信息当成最终剧情。",
-        "可以确定的是：多元宇宙碰撞、变体、神奇四侠、变种人和老角色遗产都在向秘密战争汇集；不能确定的是具体谁生谁死、谁是最终反派、哪条时间线会被保留。"
+        "《洛基》解释了遗留之人为什么要限制分支，《蚁人3》展示了康的不同变体。",
+        "杜姆有自己的目标。想快速接上《毁灭之日》，先认清三个世界和各自的英雄就够了。"
       ],
       "relatedWorks": [
         "loki",
         "ant-man-3",
-        "avengers-doomsday",
-        "avengers-secret-wars"
+        "avengers-doomsday"
       ],
       "relatedCharacters": [
+        "victor-von-doom",
         "kang",
-        "loki",
-        "reed-richards"
+        "loki"
       ],
       "relatedConcepts": [
         "tva",

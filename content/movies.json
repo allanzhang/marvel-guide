@@ -2151,7 +2151,7 @@
     ],
     "aftermath": {
       "setup": [
-        "康议会和更多变体为毁灭日、秘密战争铺路。",
+        "康议会揭示了不同宇宙中的康如何彼此联系。",
         "量子领域与时间分支继续关联。"
       ],
       "payoff": [
@@ -2459,10 +2459,10 @@
     "yearLabel": "2026",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
-    "skipImpact": "目前信息有限，作为未上映作品先按可选标记；确认剧情后应更新优先级与跳过影响。",
+    "skipImpact": "会错过彼得在所有人忘记他之后，如何重新平衡普通生活与英雄责任。",
     "isMajorEvent": false,
     "order": 2,
-    "summary": "英雄无归之后，全世界都忘记了彼得·帕克（Peter Parker）是蜘蛛侠（Spider-Man）。他重新以普通高中生的身份开始生活，却在全新的城市与新的威胁相遇。当一段尘封的记忆与新的敌人出现，彼得必须在「平凡的生活」与「英雄的责任」之间再次做出选择。这是蜘蛛侠（Spider-Man）故事的全新篇章。",
+    "summary": "《英雄无归》之后，身边的人忘记了彼得·帕克。他独自在纽约重新开始，也要面对新的威胁。",
     "characters": [
       "peter-parker"
     ],
@@ -2501,23 +2501,28 @@
   },
   {
     "id": "avengers-doomsday",
-    "title": "复仇者：毁灭日（Avengers: Doomsday）",
-    "subtitle": "康之王朝",
+    "title": "复仇者联盟5：毁灭之日（Avengers: Doomsday）",
+    "subtitle": "三个宇宙，一场危机",
     "year": 2026,
-    "yearLabel": "2026 · 待上映",
+    "yearLabel": "2026 · 已上映",
     "eraId": "era-multiverse",
     "watchPriority": "must-watch",
-    "skipImpact": "这是多元宇宙阶段的关键决战节点；跳过会让后续秘密战争的阵营与赌注失去直接来源。",
+    "skipImpact": "会错过复仇者、神奇四侠和 X 战警共同面对毁灭博士的故事。",
     "isMajorEvent": true,
     "order": 3,
-    "summary": "预告中：征服者康（Kang the Conqueror）的变体军团席卷多元宇宙（the Multiverse），新一代复仇者被迫重新集结。面对时间线的终局，英雄们将在毁灭日的阴影下做出最后的抉择。（本片未上映，内容待上映后补全）",
+    "summary": "当三个宇宙同时陷入危机，复仇者、神奇四侠和 X 战警必须联手，面对试图改写秩序的毁灭博士。",
     "characters": [
-      "kang"
+      "victor-von-doom",
+      "sam-wilson",
+      "thor",
+      "bucky-barnes",
+      "reed-richards",
+      "sue-storm",
+      "loki"
     ],
     "crossUniverseNote": "",
     "quotes": [],
     "tmdbId": 1003596,
-    "overview": "来自三个截然不同宇宙的传奇英雄们，将被推向一场生死对决，并最终直面一股前所未见、足以撼动万物存亡的终极威胁。",
     "reviews": [],
     "stills": [
       "/stills/still-avengers-doomsday-1.webp",
@@ -2525,86 +2530,45 @@
       "/stills/still-avengers-doomsday-3.webp",
       "/stills/still-avengers-doomsday-4.webp"
     ],
-    "storyRole": "作为多元宇宙阶段的关键决战节点，把康变体、时间线分支和新一代英雄集结推到前台；正片细节以上映后为准。",
+    "storyRole": "《终局之战》留下了两道难题。谁来接过盾牌？当一个世界的选择影响另一个世界，谁又能代表所有人作决定？山姆接过了第一份责任。第二个问题，把他和来自不同宇宙的英雄带到了一起。",
     "keyTakeaways": [
-      "已有线索显示康变体会成为多元宇宙级威胁。",
-      "新一代复仇者和跨界角色需要重新集结。",
-      "这部片会直接影响秘密战争的阵营与赌注。"
+      "山姆继承了美国队长的身份，其他团队也各有来历。",
+      "神奇四侠在自己的世界里早已是一家人。",
+      "毁灭博士与托尼·斯塔克由同一位演员扮演，角色身份要分开看。"
     ],
-    "aftermath": {
-      "setup": [
-        "毁灭日之后的世界将直接进入秘密战争。",
-        "老复仇者、神奇四侠、变种人和多元宇宙角色可能交汇。"
-      ],
-      "payoff": [
-        "回收洛基、蚁人3和死侍跨界布置的多元宇宙线索。"
-      ],
-      "characterStates": [
-        {
-          "id": "kang",
-          "state": "截至上映前，康变体仍是核心威胁框架之一，但具体形态待正片确认。"
-        },
-        {
-          "id": "reed-richards",
-          "state": "神奇先生及其宇宙可能进入更大战场。"
-        },
-        {
-          "id": "deadpool",
-          "state": "跨界变量可能被卷入多元宇宙大战。"
-        }
-      ]
-    }
+    "releaseStatus": "released",
+    "releaseDateCN": "2026-12-16",
+    "aliases": [
+      "复联5",
+      "复联 5",
+      "毁灭之日",
+      "复仇者联盟5"
+    ]
   },
   {
     "id": "avengers-secret-wars",
-    "title": "复仇者：秘密战争（Avengers: Secret Wars）",
-    "subtitle": "多元宇宙终局",
+    "title": "复仇者联盟6：秘密战争（Avengers: Secret Wars）",
+    "subtitle": "下一部复仇者联盟电影",
     "year": 2027,
     "yearLabel": "2027 · 待上映",
     "eraId": "era-multiverse",
-    "watchPriority": "must-watch",
-    "skipImpact": "这是当前阶段的终局节点；跳过会错过多元宇宙冲突的收束方式和下一阶段的基础。",
     "isMajorEvent": true,
     "order": 4,
-    "summary": "预告中：多元宇宙（the Multiverse）的碰撞将无数平行世界卷入一场终极战争。所有宇宙的英雄与反派将在「秘密战争」中决出最后的命运。（本片未上映，内容待上映后补全）",
+    "summary": "《毁灭之日》之后的系列续作。各个宇宙的命运和英雄阵容仍有待正片揭晓。",
     "characters": [],
     "crossUniverseNote": "",
     "quotes": [],
     "tmdbId": 1003598,
-    "overview": "漫威电影宇宙第六阶段即将上映的电影，也是多元宇宙传奇的结局。",
     "reviews": [],
     "stills": [
       "/stills/still-avengers-secret-wars-1.webp",
       "/stills/still-avengers-secret-wars-2.webp"
     ],
-    "storyRole": "作为当前多元宇宙阶段的终局节点，用来收束时间线失控、宇宙碰撞和新一代英雄集结；正片细节以上映后为准。",
-    "keyTakeaways": [
-      "多元宇宙碰撞是目前最明确的舞台。",
-      "不同宇宙的英雄和反派可能被迫合作或对立。",
-      "影片将决定 MCU 下一阶段的基础格局。"
-    ],
-    "aftermath": {
-      "setup": [
-        "秘密战争后可能重塑主宇宙、变体和变种人/神奇四侠的位置。",
-        "具体牺牲、回归和重置均需等待正片。"
-      ],
-      "payoff": [
-        "预计回收洛基、死侍、神奇四侠和康议会等阶段线索。"
-      ],
-      "characterStates": [
-        {
-          "id": "kang",
-          "state": "是否仍是最终反派或被其他威胁取代，仍待确认。"
-        },
-        {
-          "id": "loki",
-          "state": "作为时间线守护者，可能与秘密战争有关联，但介入方式未定。"
-        },
-        {
-          "id": "wolverine",
-          "state": "X 战警遗产可能通过他进入终局战场。"
-        }
-      ]
-    }
+    "releaseStatus": "upcoming",
+    "aliases": [
+      "复联6",
+      "秘密战争",
+      "复仇者联盟6"
+    ]
   }
 ]
