@@ -3,7 +3,7 @@ import Explore from '../components/Explore.astro';
 import Base from '../layouts/Base.astro';
 import { workById, charById, sortedEras, posterUrl, portraitUrl, workBackdropUrl, pageUrl } from '../lib/data.mjs';
 const features = [
-  ['avengers-doomsday','复仇者联盟 5','毁灭之日','从《终局之战》接上新故事。认清三个世界的英雄，读懂毁灭博士的野心。','观前补课','works/avengers-doomsday#guide','电影详情'],
+  ['avengers-doomsday','复仇者联盟 5','毁灭之日','从《终局之战》接上新故事。认清三个世界的英雄，读懂毁灭博士的野心。','智能补课','plan/?target=avengers-doomsday','电影详情'],
   ['endgame','复仇者联盟 4','终局之战','从第一次集结到最后一次并肩作战，重温无限宝石改变的那些命运。','回顾无限传奇','recap#era-era-infinity','电影详情'],
   ['loki','洛基','时间的尽头','他曾经一心想要王位，最后为什么会选择独自守在时间尽头？','认识洛基','characters/loki','剧集详情']
 ];
@@ -18,11 +18,13 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
     <div aria-live="polite">
     {features.map(([id,series,name,description,action,url,detail],i)=>(
       <article hidden={i!==0}>
-        <img src={workBackdropUrl(id)} fetchpriority={i===0?'high':'low'} alt="" />
+        <img class="only-safe art" loading="lazy" src={posterUrl(id)} alt=""/>
+        <img data-guard={id} src={workBackdropUrl(id)} fetchpriority={i===0?'high':'low'} alt="" />
         <div class="copy container-wide">
           <p class="franchise">{series}</p>
           <h1>{name}</h1>
-          <p class="synopsis">{description}</p>
+          <p class="synopsis only-safe">防剧透已开启，按你的观影进度探索漫威。</p>
+          <p class="synopsis spoiling">{description}</p>
           <div class="actions">
             <a href={pageUrl(url)}><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>{action}</a>
             <a href={pageUrl('works/'+id)}>{detail}</a>
@@ -46,11 +48,11 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
       <div class="rail">
         {picks.map(([id,note])=><a href={pageUrl('works/'+id)}>
           <img src={posterUrl(id)} alt="" width="300" height="450" />
-          <h3>{workById[id].title.split('（')[0]}</h3><p>{note}</p>
+          <h3>{workById[id].title.split('（')[0]}</h3><p data-guard={id}>{note}</p>
         </a>)}
       </div>
     </section>
-    <section>
+    <section class="spoiling">
       <header><h2>关键人物</h2><a href={pageUrl('characters')}>人物墙 ↗</a></header>
       <div class="rail people">
         {people.map(id=><a href={pageUrl('characters/'+id)}>
@@ -63,7 +65,7 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
       <header><h2>按篇章回顾主线</h2><a href={pageUrl('timeline')}>完整时间线 ↗</a></header>
       <div class="chapters">
         {sortedEras.map(era=><a href={pageUrl('recap#era-'+era.id)}>
-          <img src={pageUrl(era.backdropUrl)} alt="" loading="lazy"/>
+          <img class="spoiling" src={pageUrl(era.backdropUrl)} alt="" loading="lazy"/>
           <span>{era.years}</span><h3>{era.name.split('（')[0]}</h3>
         </a>)}
       </div>
@@ -99,6 +101,7 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
 article{position:relative;isolation:isolate;overflow:hidden}
 article img,article:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-1}
 article img{left:auto;width:75%;object-position:center 64%;animation:arrive .55s ease-out}
+article .art{object-position:center 28%;opacity:.66;filter:saturate(.8)}
 @keyframes arrive{from{opacity:.45;transform:scale(1.025)}}
 article:after{content:"";background:linear-gradient(90deg,var(--paper) 25%,rgba(11,14,21,.86) 32%,transparent 61%),linear-gradient(0deg,var(--paper),transparent 23%)}
 .copy{min-height:clamp(490px,43vw,740px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:56px 80px}

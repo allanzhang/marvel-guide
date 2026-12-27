@@ -1,5 +1,6 @@
 ---
 import Explore from '../components/Explore.astro';
+import Guard from '../components/Guard.astro';
 import Base from '../layouts/Base.astro';
 import { sortedEras, sortedEntries, characters, charById, posterUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../lib/data.mjs';
 
@@ -39,16 +40,16 @@ const priorityMeta = {
         >
           <!-- 篇章头图（全宽） -->
           <div class="era-hero full-bleed">
-            {era.backdropUrl && <img class="era-hero__bg" src={pageUrl(era.backdropUrl)} alt="" aria-hidden="true" />}
+            {era.backdropUrl && <img class="era-hero__bg spoiling" src={pageUrl(era.backdropUrl)} alt="" aria-hidden="true" />}
             <div class="era-hero__shade"></div>
             <span class="era-hero__year-bg" aria-hidden="true">{era.startYear < 0 ? '远古' : Math.abs(era.startYear)}</span>
             <div class="era-hero__inner">
               <p class="era-hero__tag">{era.name}</p>
-              <h2 class="era-hero__title">{era.heroTitle}</h2>
+              <h2 class="era-hero__title spoiling">{era.heroTitle}</h2>
               <p class="era-hero__years">{era.years}</p>
-              <p class="era-hero__intro">{era.intro}</p>
+              <p class="era-hero__intro spoiling">{era.intro}</p>
               {era.coreGoal && (
-                <div class="era-goal">
+                <div class="era-goal spoiling">
                   <span class="era-goal__index">CORE</span>
                   <div class="era-goal__body">
                     <b>本篇核心任务</b>
@@ -65,7 +66,7 @@ const priorityMeta = {
               m.isMajorEvent ? (
                 <!-- 大事件全宽特别条目 -->
                 <article class="entry entry--major" id={m.id}>
-                  <div class="entry--major__media">
+                  <div data-guard={m.id} class="entry--major__media">
                     <img class="entry--major__img" src={workBackdropUrl(m.id)} alt={m.title} />
                     <div class="entry--major__veil"></div>
                   </div>
@@ -74,6 +75,7 @@ const priorityMeta = {
                     {m.watchPriority && <span class={`priority-badge priority-badge--${m.watchPriority}`}>{priorityMeta[m.watchPriority]?.label || m.watchPriority}</span>}
                     {isSeries(m) && <span class="entry__series-badge">剧集 · {m.seasons}</span>}
                     <h3 class="entry__title"><a href={pageUrl(`works/${m.id}`)} set:html={softenText(m.title)}></a></h3>
+                    <Guard works={[m.id]}>
                     <p class="entry__subtitle">{m.subtitle}</p>
                     {m.watchPriority && (
                       <div class={`decision decision--${m.watchPriority}`}>
@@ -109,6 +111,7 @@ const priorityMeta = {
                     <div class="entry__chars">
                       {m.characters.map((cid) => <a class="char-chip" href={pageUrl(`characters/${cid}`)}>{charById[cid]?.alias || charById[cid]?.name}</a>)}
                     </div>
+                    </Guard>
                   </div>
                 </article>
               ) : (
@@ -121,6 +124,7 @@ const priorityMeta = {
                     <span class="entry__year">{m.yearLabel}</span>
                     {isSeries(m) && <span class="entry__series-badge">剧集 · {m.seasons}</span>}
                     <h3 class="entry__title"><a href={pageUrl(`works/${m.id}`)} set:html={softenText(m.title)}></a></h3>
+                    <Guard works={[m.id]}>
                     <p class="entry__subtitle">{m.subtitle}</p>
                     {m.watchPriority && (
                       <div class={`decision decision--${m.watchPriority}`}>
@@ -156,6 +160,7 @@ const priorityMeta = {
                     <div class="entry__chars">
                       {m.characters.map((cid) => <a class="char-chip" href={pageUrl(`characters/${cid}`)}>{charById[cid]?.alias || charById[cid]?.name}</a>)}
                     </div>
+                    </Guard>
                   </div>
                 </article>
               )

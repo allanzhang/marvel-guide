@@ -11,4 +11,5 @@ export function readWatch(id:string):State {
 export function writeWatch(id:string,value:State){
   if(value==='none')localStorage.removeItem(key(id));
   else localStorage.setItem(key(id),value);
+  window.dispatchEvent(new Event('watchchange'));
 }

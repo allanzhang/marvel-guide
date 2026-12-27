@@ -7,6 +7,7 @@ const {active}=Astro.props;
     <svg viewBox="0 0 26 24"><path d="M2 17h4c7 0 6-11 13-11h5M2 6h4c7 0 6 11 13 11h5"/><circle cx="13" cy="11.5" r="3"/></svg>多元宇宙时间线</a>
   <a href={pageUrl('relationships/')} aria-current={active==='graph'?'page':undefined}>
     <svg viewBox="0 0 26 24"><path d="M13 4 4 19h18Z"/><circle cx="13" cy="4" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="22" cy="19" r="3"/></svg>人物关系图谱</a>
+  <a href={pageUrl('plan/')}><svg viewBox="0 0 26 24"><path d="M1 5h6m4 0h13M1 12h6m4 0h13M1 19h6m4 0h13"/></svg>智能补课</a>
 </nav>
 <style>
 .explore{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -14,5 +15,5 @@ const {active}=Astro.props;
 .explore a:hover,.explore a[aria-current]{color:var(--gold);border-color:#bc9360;background:#302821}
 svg{width:21px;fill:var(--paper);stroke:currentColor;stroke-width:1.7}
 @media(max-width:520px){.explore{gap:6px}.explore a{padding:9px 10px;gap:6px;font-size:13px}svg{width:16px}}
-@media(max-width:370px){svg{display:none}}
+@media(max-width:430px){svg{display:none}.explore a{padding:9px 7px;font-size:clamp(12px,3.4vw,14px)}}
 </style>

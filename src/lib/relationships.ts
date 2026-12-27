@@ -1,3 +1,4 @@
+import { protectedMode,unlocked } from './shield';
 import { network, shortestPath, categories } from './network.mjs';
 
 type Person = {variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
@@ -7,7 +8,14 @@ const data = el('dataset').dataset;
 const people:Person[] = JSON.parse(data.people!);
 const works:Record<string,{poster:string;label:string;href:string}> = JSON.parse(data.works!);
 const byId = new Map(people.map(p=>[p.id,p]));
-const graph:Map<string,Map<string,Edge>> = network(people);
+const complete:Map<string,Map<string,Edge>> = network(people);
+let graph=complete;
+let preview=false;
+function limitGraph(){
+  const limited=protectedMode()&&!preview;
+  graph=limited?new Map([...complete].map(([id,edges])=>[id,new Map([...edges].filter(([,edge])=>unlocked([...edge.works])))])):complete;
+  el('show-graph').textContent=preview?'恢复防剧透':'临时查看完整图谱';
+}
 const center = el('center') as HTMLSelectElement;
 const target = el('target') as HTMLSelectElement;
 const person = (id:string) => byId.get(id)!;
@@ -63,8 +71,8 @@ function select(id:string){
   document.querySelectorAll('#edges line').forEach(n=>n.classList.toggle('on',n.getAttribute('data-id')===selected));
   const record=edge?.records.find(r=>r.from===root)||edge?.records[0];
   el('direction').textContent=record?person(record.from).name+' → '+person(record.from===root?id:root).name:person(root).name;
-  el('relation').textContent=record?.type||'暂无已收录关系';
-  el('note').textContent=record?.text||'目前没有与其他已收录人物的直接关系。可以先从以下作品了解这个角色。';
+  el('relation').textContent=record?.type||(graph!==complete?'暂无可见关系':'暂无已收录关系');
+  el('note').textContent=record?.text||(graph!==complete?'看过关联作品后会自动解锁，也可以临时查看完整图谱。':'目前没有与其他已收录人物的直接关系。可以先从以下作品了解这个角色。');
   focusButton.hidden=other.hidden=!edge;
   if(edge){
     focusButton.textContent='以'+label(id)+'为中心';
@@ -73,7 +81,7 @@ function select(id:string){
   const version=el('version');
   version.replaceChildren();
   for (const key of [root,selected]) {
-    if(!key || !person(key).variant)continue;
+    if(graph!==complete || !key || !person(key).variant)continue;
     const variant=person(key).variant!;
     const text=document.createElement('p'),link=document.createElement('a');
     link.href=variant.href;
@@ -83,7 +91,7 @@ function select(id:string){
     version.append(link,text);
   }
   version.hidden=!version.childElementCount;
-  const ids=edge?Array.from(edge.works):person(root).works;
+  const ids=edge?Array.from(edge.works):(graph===complete?person(root).works:[]);
   el('sources').hidden=!ids.length;
   el('films').replaceChildren(...ids.map(key=>{
     const a=document.createElement('a'),img=new Image();
@@ -148,5 +156,8 @@ center.onchange=()=>{display(center.value,'',target.value);updateUrl()};
 target.onchange=()=>{display(center.value,'',target.value);updateUrl()};
 focusButton.onclick=()=>{display(selected,center.value);updateUrl()};
 el('reset').onclick=()=>{display('tony-stark');updateUrl()};
+el('show-graph').onclick=()=>{preview=!preview;limitGraph();restore()};
+window.addEventListener('shieldchange',()=>{preview=false;limitGraph();restore()});
 window.addEventListener('popstate',restore);
+limitGraph();
 restore();

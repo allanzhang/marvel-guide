@@ -24,6 +24,8 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
     <label>查找联系<select id="target"><option value="">选择另一位人物</option>{people.map(p=><option value={p.id}>{p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
     <button id="reset">重置</button>
   </div>
+  <div class="only-safe"><p style="margin-top:16px">仅展示关联作品全部看过的关系，路径也会同步缩短或隐藏。</p>
+    <button id="show-graph" style="margin-top:8px">临时查看完整图谱</button></div>
   <section id="pathway" hidden aria-live="polite"></section>
   <div class="split">
     <div class="surface">

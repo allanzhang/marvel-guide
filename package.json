@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/gen-sitemap.mjs && node scripts/check-site.mjs",
     "preview": "astro preview",
-    "validate": "node scripts/validate-content.mjs && node scripts/check-atlas.mjs"
+    "validate": "node scripts/validate-content.mjs && node scripts/check-atlas.mjs && node scripts/check-prep.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"

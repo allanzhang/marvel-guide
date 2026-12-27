@@ -18,6 +18,7 @@ const priorityMeta = {
       <p class="wks-hero__desc">全部电影和剧集按篇章分组，点击海报查看剧情简介、剧照、影评、主线定位和片后状态。</p>
     </div>
   </section>
+  <div class="container-wide"><a class="explore-link" href={pageUrl("plan/")}>生成智能补课路线 ↗</a></div>
   <FilterBar filters={[['watch','我的片单',[['later','想看'],['seen','看过'],['none','未标记']]],['type','全部类型',[['movie','电影'],['series','剧集']]],['priority','观看优先级',[['must-watch','必看'],['recommended','推荐'],['optional','可选']]],['era','全部篇章',sortedEras.map(e=>[e.id,e.name])]]} />
 
   {sortedEras.map((era) => {
@@ -28,7 +29,7 @@ const priorityMeta = {
           <span class="wks-era__num">{String(sortedEras.indexOf(era) + 1).padStart(2, '0')}</span>
           <div>
             <h2>{era.name}</h2>
-            <p>{era.coreGoal}</p>
+            <p class="spoiling">{era.coreGoal}</p>
           </div>
         </div>
         <div class="wks-grid container-wide">

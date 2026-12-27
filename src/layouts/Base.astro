@@ -23,6 +23,10 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <script is:inline>
+    try { if(localStorage.getItem('marvel-guide:shield')==='on') document.documentElement.setAttribute('data-safe','') } catch {}
+  </script>
+  <script>import '../lib/shield';</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
@@ -47,10 +51,17 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
       <nav class="links">
         {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} class:list={['', { active: isActive(n.href) }]} aria-label={n.label}><span>{n.label}</span><small>{({'主线复盘':'主线','作品图鉴':'作品','人物墙':'人物','概念库':'概念','常见疑问':'问答'})[n.label] || n.label}</small></a>)}
       </nav>
-      <Search />
+      <div class="nav-tools">
+        <button type="button" id="shield" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 6 5 9 9 11 4-2 9-5 9-11V6Z"/><path d="m7 12 3 3 7-7"/></svg>
+          防剧透<span class="only-safe">开</span>
+        </button>
+        <Search />
+      </div>
     </div>
   </header>
 
+  <div role="status" id="shield-note" hidden></div>
   <main>
     <slot />
   </main>

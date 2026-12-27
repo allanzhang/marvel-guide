@@ -1,4 +1,5 @@
 ---
+import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
 import { characters, eraById, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
 
@@ -41,7 +42,7 @@ const universeEn = {
       <div class="pd-hero__text">
         {isCrossUniverse && <span class="pd-hero__universe">{universeLabel}{universeEn && <em class="pd-hero__universe-en"> · {universeEn}</em>}</span>}
         <h1 class="pd-hero__name">{c.name}{c.alias && <span class="pd-hero__name-alias">{c.alias}</span>}</h1>
-        <p class="pd-hero__tag">{c.tagline}</p>
+        <p class="pd-hero__tag spoiling">{c.tagline}</p>
         <a class="explore-link" href={pageUrl('relationships/?person='+c.id)}>查看人物关系图谱 ↗</a>
       </div>
       <div class="pd-hero__portrait">
@@ -51,6 +52,7 @@ const universeEn = {
   </section>
 
   <!-- 三段式 -->
+  <Guard works={[...cWorks.map(w=>w.id), ...arcStages.map(s=>s.work.id), ...arcRelationships.flatMap(r=>r.works.map(w=>w.id))]} prompt="人物经历和关系包含未看作品">
   <div class="container-text pd-body">
     <section class="pd-section">
       <h2 class="pd-section__title">他是谁</h2>
@@ -134,6 +136,7 @@ const universeEn = {
       </div>
     </div>
   </section>
+  </Guard>
 </Base>
 
 <style>

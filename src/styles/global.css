@@ -716,3 +716,29 @@ summary {cursor:pointer;font-weight:650}
 }
 .explore-link{display:inline-flex;align-items:center;border:1px solid #c8a26477;color:var(--gold);background:#161920d9;padding:9px 14px;margin:12px 10px 14px 0;font-size:15px;border-radius:24px}
 .explore-link:hover{border-color:var(--gold)}
+
+/* 阅读保护在首屏绘制之前生效。展开只改变当前页面的一个区块。 */
+.guard,.guard-body{display:contents}
+.veil,.only-safe{display:none}
+html[data-safe] .only-safe{display:inline}
+html[data-safe] .spoiling,
+html[data-safe] [data-guard]:not([data-clear]):not(.guard):not([data-peek]),
+html[data-safe] .guard:not([data-clear]):not([data-peek])>.guard-body{display:none!important}
+html[data-safe] .guard:not([data-clear])>.veil{
+ display:block;max-width:100%;margin:16px auto;background:#1c2936;border:1px solid #475c70;border-radius:10px;
+ padding:12px 18px;font:600 14px/1.6 var(--font-sans);color:#b8e2ff;cursor:pointer
+}
+html[data-safe] .guard:not([data-clear])>.veil:hover{border-color:#86d0fa}
+#shield{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;white-space:nowrap;color:#c3cedf;background:transparent;border:1px solid #425063;padding:8px 12px;border-radius:24px}
+#shield svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[data-safe] #shield{background:#143937;color:#8cf2d3;border-color:#387e73}
+html:not([data-safe]) #shield path:last-child{display:none}
+.nav-tools{display:flex;align-items:center;gap:10px}
+#shield-note{position:fixed;top:80px;right:16px;padding:14px 18px;border:1px solid #456578;max-width:min(92vw,365px);font-size:14px;background:#192532;color:white;border-radius:12px;z-index:70;box-shadow:0 10px 35px #0008;pointer-events:none}
+html[data-safe] .wd-hero{min-height:0;background:linear-gradient(120deg,#1c273b,#131622)}
+html[data-safe] .wd-hero__inner{padding-block:44px}
+html[data-safe] .era-hero__inner{padding-block:44px}
+html[data-safe] .era-hero{min-height:0}
+html[data-safe] .ccard__media{display:none}
+@media(min-width:821px) and (max-width:1100px){.site-nav .inner{padding-inline:18px}.site-nav .links{gap:12px}.site-nav .links a{font-size:14px}#find span,#find kbd{display:none}#shield{padding:8px}.nav-tools{gap:6px}}
+@media(max-width:820px){#shield-note{top:104px}#shield{font-size:13px;padding:7px 10px}}

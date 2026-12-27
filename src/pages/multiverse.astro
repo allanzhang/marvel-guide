@@ -1,4 +1,5 @@
 ---
+import Guard from "../components/Guard.astro";
 import Base from '../layouts/Base.astro';
 import Explore from '../components/Explore.astro';
 import {workById,charById,pageUrl,portraitUrl} from '../lib/data.mjs';
@@ -11,18 +12,18 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
   <Explore active="time"/>
   <h1>多元宇宙时间线</h1>
   <p>沿着颜色追踪故事，点击交点看不同世界如何相遇。按剧情阅读顺序排列，含前作剧透。</p>
-  <div class="tools" aria-label="筛选故事线">
+  <div class="tools spoiling" aria-label="筛选故事线">
     <button data-lane="all" aria-pressed="true">全部</button>
     {lanes.map(([id,label,color])=><button data-lane={id} style={'--tone:'+color}><i></i>{label}</button>)}
   </div>
   <div class="split">
     <div class="surface" id="tracks">
-      <div class="legend"><span id="total"></span><span>连线表示故事交集，非宇宙合并</span></div>
+      <div class="legend"><span id="total"></span><span class="spoiling">连线表示故事交集，非宇宙合并</span><span class="only-safe">未看事件已隐藏</span></div>
       {events.map(([id,title,work,tracks],i)=>{
         const x=pos(tracks[0]);
         return <div class="row">
           <button class="event" data-event={id} data-lanes={tracks.join(' ')} aria-controls={'story-'+id}>
-            <svg viewBox="0 0 158 80" preserveAspectRatio="none" aria-hidden="true">
+            <svg data-guard={work} viewBox="0 0 158 80" preserveAspectRatio="none" aria-hidden="true">
               {lanes.map(([lane,,color])=>{
                 const u=pos(lane), hit=tracks.includes(lane);
                 return <g stroke={color} fill="none" opacity={hit?1:0.26} stroke-width={hit?3:1.6}>
@@ -33,7 +34,7 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
               })}
               <circle cx={x} cy="40" r="10" stroke={lanes.find(l=>l[0]===tracks[0])[2]} fill="none" stroke-width="2"/>
             </svg>
-            <span class="label"><small>{String(i+1).padStart(2,'0')}　{workById[work].title.split('（')[0]}</small><strong>{title}</strong></span>
+            <span class="label"><small>{String(i+1).padStart(2,'0')}　{workById[work].title.split('（')[0]}</small><strong data-guard={work}>{title}</strong><strong class="locked-title">事件已隐藏</strong></span>
             <span class="arrow">›</span>
           </button>
         </div>
@@ -42,6 +43,7 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
     <div class="info" id="story" aria-live="polite">
     {events.map(([id,title,work,tracks,people,description])=>
       <article id={'story-'+id} hidden>
+        <Guard works={[work]} prompt="事件与剧照已隐藏">
         <img class="still" loading="lazy" src={pageUrl(workById[work].stills[0])} alt=""/>
         <div class="pad">
           <span class="gold">{tracks.map(t=>lanes.find(l=>l[0]===t)[1]).join(' × ')}</span>
@@ -50,6 +52,8 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
           <p>在关系图谱中查看</p>
           <div class="chips">{people.map(person=><a href={pageUrl('relationships/?person='+person)}><img loading="lazy" alt="" src={portraitUrl(person)}/>{charById[person].name.split('（')[0]}</a>)}</div>
         </div>
+        </Guard>
+        <a class="locked-link" href={pageUrl('works/'+work)}>查看《{workById[work].title.split('（')[0]}》并标记进度 ↗</a>
       </article>
     )}
     <div class="steps"><button id="prev">← 上一事件</button><button id="next">下一事件 →</button></div>
@@ -97,7 +101,7 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
   }
   function restore(){
     const q=new URLSearchParams(location.search);
-    lane=lanes.find(b=>b.dataset.lane===q.get('lane'))?.dataset.lane||'all';
+    lane=document.documentElement.hasAttribute('data-safe')?'all':lanes.find(b=>b.dataset.lane===q.get('lane'))?.dataset.lane||'all';
     display(q.get('event')||(lane==='all'?'heist':null));
   }
   lanes.forEach(b=>b.onclick=()=>{lane=b.dataset.lane!;display(null,true)});
@@ -106,12 +110,17 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
   next.onclick=()=>display(visible[visible.indexOf(current)+1].dataset.event!,true);
   phone.addEventListener('change',position);
   window.addEventListener('popstate',restore);
+  window.addEventListener('shieldchange',restore);
   if(new URLSearchParams(location.search).has('event')){
     requestAnimationFrame(()=>current.scrollIntoView({block:phone.matches?'start':'center',behavior:'instant'}));
   }
   restore();
 </script>
 <style>
+.label .locked-title,.locked-link{display:none}
+:global(html[data-safe]) .event:not(:has(svg[data-clear])){grid-template-columns:1fr 22px;padding-left:24px}
+:global(html[data-safe]) .event:not(:has(svg[data-clear])) .locked-title{display:block;color:var(--ink-soft)}
+:global(html[data-safe] #story article > .guard:not([data-clear]):not([data-peek]) + .locked-link){display:block;text-align:center;color:var(--gold);font-size:14px;padding:8px 16px 24px}
 .tools i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tone);margin-right:8px}
 .tools button[aria-pressed=true]{border-color:var(--tone,var(--gold));color:var(--tone,var(--gold))}
 .legend,.steps{display:flex;justify-content:space-between;gap:10px;padding:15px 20px;font-size:13px;color:var(--ink-soft);background:#1b2330}
@@ -120,7 +129,7 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
 .event svg{width:100%;height:100%;max-width:218px;justify-self:center}
 .event[aria-pressed=true]{background:linear-gradient(100deg,#202d3f,#323031);box-shadow:inset -4px 0 var(--gold)}
 .event:hover{background-color:#202b39}
-.label small,.label strong{display:block;line-height:1.4}
+.label small,.label strong:not(.locked-title){display:block;line-height:1.4}
 .label small{font-size:13px;color:var(--ink-soft)}
 .label strong{margin-top:4px;font-size:clamp(15px,1.35vw,20px)}
 .arrow{font-size:26px}

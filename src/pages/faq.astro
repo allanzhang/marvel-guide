@@ -1,4 +1,5 @@
 ---
+import Guard from '../components/Guard.astro';
 import Base from '../layouts/Base.astro';
 import { faq, workById, charById, conceptById, pageUrl, softenText } from '../lib/data.mjs';
 
@@ -50,6 +51,7 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
             return (
               <article class="faq-card" id={q.id}>
                 <div class="faq-card__topline">{q.category}</div>
+                <Guard works={q.relatedWorks} prompt={q.category+" · 问题及答案已隐藏"}>
                 <h3 set:html={softenText(q.question)}></h3>
                 <p class="faq-card__short" set:html={softenText(q.shortAnswer)}></p>
                 <div class="faq-card__answer">
@@ -62,6 +64,7 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
                     {concepts.map((c) => <a class="faq-link faq-link--concept" href={pageUrl(`concepts/${c.id}`)} set:html={softenText(c.name)}></a>)}
                   </div>
                 )}
+                </Guard>
               </article>
             );
           })}

@@ -1,4 +1,5 @@
 ---
+import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
 import { concepts, conceptById, charById, workById, linkConcepts, backdropUrl, posterUrl, portraitUrl, isSeries, pageUrl } from '../../lib/data.mjs';
 
@@ -19,15 +20,16 @@ const cBackdrop = backdropUrl(c.id);
 
 <Base title={`${c.name} · 漫威概念库`} description={`${c.summary}——${c.name}的来源、背景与在漫威电影宇宙中的出现。`}>
   <section class="cd-hero full-bleed">
-    <img class="cd-hero__bg" src={cBackdrop} alt="" aria-hidden="true" />
+    <img class="cd-hero__bg spoiling" src={cBackdrop} alt="" aria-hidden="true" />
     <div class="cd-hero__shade"></div>
     <div class="cd-hero__inner">
       <p class="cd-hero__kicker">概念词条 · LORE</p>
       <h1 class="cd-hero__name">{c.name}</h1>
-      <p class="cd-hero__summary">{c.summary}</p>
+      <p class="cd-hero__summary spoiling">{c.summary}</p>
     </div>
   </section>
 
+  <Guard works={c.appearances} prompt="概念背景和相关剧情已隐藏">
   <div class="container-text cd-body">
     <section class="cd-section">
       <h2 class="cd-section__title">它是什么</h2>
@@ -120,6 +122,7 @@ const cBackdrop = backdropUrl(c.id);
       </div>
     </section>
   )}
+  </Guard>
 </Base>
 
 <style>

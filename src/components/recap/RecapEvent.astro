@@ -1,5 +1,6 @@
 ---
-import { charById, conceptById, enrichText, pageUrl, recapStatusMeta, softenText } from '../../lib/data.mjs';
+import Guard from '../Guard.astro';
+import { workById, charById, conceptById, enrichText, pageUrl, recapStatusMeta, softenText } from '../../lib/data.mjs';
 import RecapRelatedLinks from './RecapRelatedLinks.astro';
 
 const { event } = Astro.props;
@@ -14,6 +15,7 @@ const conceptThreads = event.conceptThreads.map((thread) => ({
 }));
 ---
 <article class="recap-event" id={event.id}>
+  <Guard works={[...event.relatedWorks.core,...(event.relatedWorks.supplementary||[])]} prompt={'涉及《'+event.relatedWorks.core.map(id=>workById[id].title.split('（')[0]).join('》《')+'》等作品'}>
   <div class="recap-event__head">
     <div class="recap-event__meta">
       <span class={`recap-status recap-status--${event.status}`}>{status.label}<em>{status.en}</em></span>
@@ -90,5 +92,6 @@ const conceptThreads = event.conceptThreads.map((thread) => ({
     </section>
   )}
 
+  </Guard>
   <a class="recap-backtop" href="#recap-top">返回目录 ↑</a>
 </article>

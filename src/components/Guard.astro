@@ -1,0 +1,7 @@
+---
+const {works=[],prompt='含未看剧情'}=Astro.props;
+---
+<div data-guard={works.join(' ')} class="guard">
+  <button type="button" class="veil" data-prompt={prompt} aria-expanded="false">{prompt} · 临时查看</button>
+  <div class="guard-body"><slot /></div>
+</div>

@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import {movies,series,pageUrl,posterUrl} from '../lib/data.mjs';
+const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],type:w.type==='series'?'剧集':'电影',poster:posterUrl(w.id),href:pageUrl('works/'+w.id),future:w.releaseStatus==='upcoming'}));
+---
+<Base title="智能补课路线 · 漫威图鉴" description="选择想看的电影或剧集，按已看记录生成有顺序的补课片单。">
+<div class="planner container-wide" data-list={JSON.stringify(list)}>
+  <h1>智能补课路线</h1>
+  <p>选一部想看的作品，自动跳过你已经看过的部分。进度与本机片单同步。</p>
+  <div class="layout">
+    <aside>
+      <label for="goal">我准备看</label>
+      <select id="goal">{['电影','剧集'].map(type=><optgroup label={type}>{list.filter(w=>w.type===type).map(w=><option value={w.id}>{w.title}{w.future?'（前瞻）':''}</option>)}</optgroup>)}</select>
+      <div class="cover"><img id="poster" alt="" width="120" height="180"/><div><small id="status"></small><h2 id="chosen"></h2><a id="go">查看目标作品 ↗</a></div></div>
+      <div id="modes">
+        {['精简','推荐','完整'].map((s,i)=><button data-mode={['short','standard','full'][i]}>{s}</button>)}
+      </div>
+      <p id="logic"></p>
+      <p id="count" aria-live="polite"></p>
+      <progress id="progress" aria-label="路线进度"></progress>
+      <a class="library" href={pageUrl('works/?watch=seen')}>管理看过的作品 ↗</a>
+    </aside>
+    <section>
+      <h2>接下来怎么看</h2>
+      <p id="empty"></p>
+      <ol id="queue"></ol>
+      <details id="done"><summary></summary><ol></ol></details>
+      <p id="problem" role="alert"></p>
+      <p class="footnote">按站内编辑整理的前作关系排序。剧集按整部计算，未上映作品的路线仅供参考。</p>
+    </section>
+  </div>
+  <noscript>请启用 JavaScript 生成个人片单。</noscript>
+</div>
+</Base>
+<script>
+  import rules from '../../content/prep.json';
+  import {plan} from '../lib/prep.mjs';
+  import {readWatch,writeWatch} from '../lib/watch';
+  type Work={id:string;title:string;poster:string;type:string;href:string;future:boolean};
+  const get=(id:string)=>document.getElementById(id)!;
+  const all:Work[]=JSON.parse(document.querySelector<HTMLElement>('.planner')!.dataset.list!);
+  const works=new Map(all.map(w=>[w.id,w]));
+  const goal=get('goal') as HTMLSelectElement;
+  const modes=document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  const done=get('done') as HTMLDetailsElement;
+  const progress=get('progress') as HTMLProgressElement;
+  const instructions=new Map([
+    ['short','只看最直接的核心前作，适合快速接上主线。'],
+    ['standard','加入与人物、设定相关的前作，兼顾背景和篇幅。'],
+    ['full','沿推荐清单继续追溯前作。遇到看过的作品，就停止追溯该分支。']
+  ]);
+  let mode='standard';
+  const focus:Record<string,string>={
+    endgame:'回顾初代复仇者与时间旅行的规则',
+    loki:'了解时间分支与 TVA 的运作方式',
+    'fantastic-four-1':'认识另一个地球上的神奇四侠',
+    'falcon-winter-soldier':'了解山姆和巴基如何看待美国队长的责任',
+    'doctor-strange-2':'理解不同现实之间的边界',
+    'deadpool-3':'认识变种人和跨宇宙旅行',
+    'captain-america-4':'了解山姆面对的政治环境',
+    thunderbolts:'熟悉叶莲娜与巴基所在的队伍',
+    'infinity-war':'回顾灭霸与无限宝石的争夺',
+    'avengers-1':'认识初代复仇者如何合作',
+    'civil-war':'理解超级英雄之间的理念分歧',
+    'age-of-ultron':'认识奥创与复仇者的渊源',
+    'doctor-strange-1':'了解法师和维度的基本规则',
+    wandavision:'认识旺达与幻视的关系',
+    'spider-man-no-way-home':'了解彼得与平行世界的联系',
+    'guardians-1':'了解银河护卫队成员的来历'
+  };
+  const previous=new Map<string,'none'|'later'>();
+  function draw(){
+    const target=works.get(goal.value)!;
+    const seen=new Set(all.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
+    const steps=plan(rules,target.id,mode,seen);
+    const pending=steps.filter(s=>!s.seen);
+    const finished=steps.length-pending.length;
+    (get('poster') as HTMLImageElement).src=target.poster;
+    get('chosen').textContent=target.title;
+    get('status').textContent=target.future?'未上映 · 前瞻':seen.has(target.id)?'已看过 · 重温':target.type;
+    (get('go') as HTMLAnchorElement).href=target.href;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+    get('logic').textContent=instructions.get(mode)!;
+    get('count').textContent=steps.length?'已看 '+finished+' / '+steps.length+'　还需补 '+pending.length+' 部':'本档无需补课';
+    progress.hidden=!steps.length;
+    progress.max=steps.length||1;
+    progress.value=finished;
+    get('empty').textContent=!steps.length?'可以直接看目标作品。':!pending.length?'这条路线已完成，可以开始看目标作品了。':'';
+    get('queue').replaceChildren();
+    done.hidden=!finished;
+    done.querySelector('summary')!.textContent='已跳过 '+finished+' 部看过的作品';
+    done.querySelector('ol')!.replaceChildren();
+    let index=0;
+    for(const step of steps){
+      const w=works.get(step.id)!;
+      const item=document.createElement('li');
+      const link=document.createElement('a');
+      link.href=w.href;
+      const img=new Image();
+      img.src=w.poster;img.alt='';img.loading='lazy';
+      const body=document.createElement('div');
+      const tag=document.createElement('small');
+      tag.textContent=(step.seen?'已看':String(++index).padStart(2,'0'))+' · '+w.type;
+      const title=document.createElement('strong');
+      title.textContent=w.title;
+      const why=document.createElement('p');
+      why.textContent=(step.core?'核心前作':'背景补充')+' · '+(step.parent===target.id?(focus[w.id]||'衔接目标作品'):'衔接《'+works.get(step.parent)!.title+'》');
+      body.append(tag,title,why);link.append(img,body);
+      const mark=document.createElement('button');
+      mark.textContent=step.seen?'撤销看过':'标为看过';
+      mark.setAttribute('aria-label',w.title+' '+mark.textContent);
+      mark.onclick=()=>{
+        try{
+          const before=readWatch(w.id);
+          if(before!=='seen')previous.set(w.id,before);
+          writeWatch(w.id,step.seen?(previous.get(w.id)||'none'):'seen');
+          get('problem').textContent='';
+          if(step.seen)done.open=true;
+          draw();
+          (get('queue').querySelector('button')||done.querySelector('summary'))?.focus({preventScroll:true});
+        }catch{get('problem').textContent='浏览器未允许保存，进度没有更新。'}
+      };
+      item.append(link,mark);
+      (step.seen?done.querySelector('ol')!:get('queue')).append(item);
+    }
+  }
+  function save(){
+    const url=new URL(location.href);
+    url.searchParams.set('target',goal.value);url.searchParams.set('mode',mode);
+    history.replaceState(null,'',url);
+    try{localStorage.setItem('marvel-guide:plan',url.search)}catch{}
+    draw();
+  }
+  let query=location.search;
+  if(!query)try{query=localStorage.getItem('marvel-guide:plan')||''}catch{}
+  const params=new URLSearchParams(query);
+  goal.value=works.has(params.get('target')!)?params.get('target')!:'avengers-doomsday';
+  if(instructions.has(params.get('mode')!))mode=params.get('mode')!;
+  goal.onchange=save;
+  modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode!;save()});
+  window.addEventListener('storage',event=>{
+    if(!event.key||event.key.startsWith('marvel-guide:watch:'))draw();
+  });
+  window.addEventListener('pageshow',draw);
+  save();
+</script>
+<style is:global>
+.planner{padding-block:44px}
+.planner h1{font-size:clamp(30px,4vw,52px);line-height:1.3;margin-bottom:12px}
+.planner p{font-size:15px;color:var(--ink-soft)}
+.planner .layout{display:grid;grid-template-columns:minmax(300px, .85fr) minmax(0,1.6fr);gap:clamp(22px,4vw,72px);align-items:start;margin-top:32px}
+.planner aside{padding:24px;border-radius:18px;background:linear-gradient(140deg,#212a39,#141923);border:1px solid var(--line)}
+.planner button,.planner select{color:var(--ink);font:inherit;font-size:14px;border:1px solid #465266;background:#121923;border-radius:10px;cursor:pointer;padding:10px 14px}
+.planner select{display:block;width:100%;margin-top:8px;min-height:44px}
+.planner .cover,.planner li,.planner li a{display:flex;align-items:center;gap:18px;min-width:0}
+.planner .cover{margin-block:24px}
+.planner img{width:76px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.planner .cover img{width:32%;max-width:122px}
+.planner h2{text-wrap:balance;font-size:clamp(20px,2vw,26px);line-height:1.35;margin:4px 0 10px}
+.planner small,.planner aside a,.planner a:hover,.planner summary{font-size:14px;color:var(--gold)}
+.planner #modes{display:flex;margin:16px 0 10px;gap:6px}
+.planner #modes button{flex:1}
+.planner button:hover{border-color:var(--gold)}
+.planner button[aria-pressed=true]{background:var(--gold);color:#16191e;font-weight:700}
+.planner #count{color:white;margin-top:24px}
+.planner progress{width:100%;accent-color:var(--gold);height:10px;display:block;margin:10px 0 18px}
+.planner li{justify-content:space-between;border-top:1px solid var(--line);padding:16px 0}
+.planner li button{flex:none}
+.planner li strong{display:block;font-size:18px;line-height:1.5}
+.planner summary{padding:16px 0}
+.planner .footnote{margin-top:30px;font-size:13px}
+.planner #problem{color:var(--accent)}
+@media(max-width:820px){
+ .planner .layout{grid-template-columns:1fr;margin-top:16px}
+ .planner{padding-block:22px}
+ .planner aside{padding:16px}
+ .planner .cover{margin:14px 0}
+ .planner .cover img{width:72px}
+ .planner li,.planner li a{gap:10px}
+ .planner li img{width:54px}
+ .planner li strong{font-size:16px}
+ .planner li p,.planner li button{font-size:13px}
+ .planner li button{padding:9px}
+}
+</style>

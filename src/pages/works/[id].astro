@@ -1,6 +1,7 @@
 ---
 import Watch from '../../components/Watch.astro';
 import { events } from '../../../content/branches.json';
+import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
 import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
 
@@ -52,16 +53,17 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
   <article class="work-detail">
     <!-- 全宽头图 -->
     <section class="wd-hero full-bleed">
-      <img class="wd-hero__bg" src={heroSrc} alt="" aria-hidden="true" />
+      <img data-guard={w.id} class="wd-hero__bg" src={heroSrc} alt="" aria-hidden="true" />
       <div class="wd-hero__shade"></div>
       <div class="wd-hero__inner">
         <p class="wd-hero__year">{w.yearLabel}</p>
         <h1 class="wd-hero__title">{w.title.split('（')[0]}</h1>
         {w.title.includes('（') && <p class="original">{w.title.slice(w.title.indexOf('（')+1,-1)}</p>}
-        <p class="wd-hero__subtitle">{w.subtitle}</p>
+        <p data-guard={w.id} class="wd-hero__subtitle">{w.subtitle}</p>
+        <a class="explore-link" href={pageUrl('plan/?target='+w.id)}>生成补课路线 ↗</a>
         <Watch id={w.id} upcoming={w.releaseStatus === "upcoming"} />
         {w.watchPriority && (
-          <div class={`decision decision--${w.watchPriority} wd-decision`}>
+          <div data-guard={w.id} class={`decision decision--${w.watchPriority} wd-decision`}>
             <span class="decision__tag">
               <span>{priorityMeta[w.watchPriority]?.label || w.watchPriority}</span>
               <em>{priorityMeta[w.watchPriority]?.en || ''}</em>
@@ -75,17 +77,20 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
     </section>
 
     <!-- 正文 -->
+    <Guard works={[w.id]} prompt="剧情、剧照及出场人物已隐藏">
     <div class="wd-body">
       {w.id === 'avengers-doomsday' && <section class="brief" id="guide">
         <b>中国内地 · {w.releaseDateCN} 上映</b>
         <h2>从《终局之战》接上复联 5</h2>
         <p>不涉及本片结局。展开下方问题会看到前作剧情。</p>
+        <Guard works={['falcon-winter-soldier','loki','doctor-strange-2','fantastic-four-1','deadpool-3']} prompt="涉及前作剧情">
         {[
           ['谁接过了美国队长的盾牌？','史蒂夫把盾牌交给了山姆。山姆一度将它交给博物馆，直到亲眼看到约翰·沃克如何使用它，才决定亲自承担这份责任。','falcon-winter-soldier'],
           ['洛基守住了时间线，为什么还有危机？','洛基让分支继续存活，每个世界仍有自己的选择。两个宇宙之间的边界遭到破坏时，依然可能发生碰撞。','doctor-strange-2'],
           ['为什么以前没见过神奇四侠？','里德、苏、约翰尼和本生活在另一个地球。在那里，他们早就是公众熟悉的一家人。','fantastic-four-1'],
           ['见到熟悉的 X 战警，要补完旧电影吗？','可以先看一个例子。死侍遇见的金刚狼来自另一个世界，有自己的遗憾和选择。认出面孔后，别忘了留意他来自哪里。','deadpool-3']
         ].map(([q,a,id])=><details><summary>{q}</summary><p>{a}</p><a href={pageUrl('works/'+id)}>回顾《{workById[id].title.split('（')[0]}》 →</a></details>)}
+        </Guard>
       </section>}
       <section class="wd-section">
         <h2>剧情导读</h2>
@@ -226,6 +231,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       </section>
     )}
 
+    </Guard>
     <!-- 底部导航 -->
     <nav class="wd-nav container-wide">
       {prev ? <a href={pageUrl(`works/${prev.id}`)}>← {prev.title.split('（')[0]}</a> : <span></span>}
@@ -244,7 +250,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
   linear-gradient(0deg,#0b0b0d 0%,rgba(11,11,13,.5) 40%,transparent 78%)}
 .wd-hero__inner{position:relative;z-index:1;width:min(1160px,100%);margin:0 auto;padding:96px 48px 88px}
 .wd-hero__year{font-family:var(--font-serif);font-size:24px;letter-spacing:1px;opacity:.9;margin-bottom:12px}
-.wd-hero__title{font-size:clamp(46px,6vw,86px);line-height:1.22;max-width:900px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.wd-hero__title{font-size:clamp(46px,6vw,86px);line-height:1.22;max-width:1050px;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .original{font-size:clamp(18px,2vw,28px);color:#dce1ec;margin-top:10px}
 .wd-hero__subtitle{margin-top:16px;color:rgba(255,255,255,.85);font-size:22px}
 .wd-decision{margin-top:32px;max-width:760px}

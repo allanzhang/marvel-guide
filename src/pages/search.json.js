@@ -6,6 +6,7 @@ export function GET() {
   });
   return Response.json([
     ...sortedEntries.slice().reverse().map(w => row(w.type === 'series' ? '剧集' : '电影', w.title, 'works/'+w.id, w.aliases)),
+    row('探索','智能补课路线','plan/', ['补课','观影顺序','推荐']),
     row('探索','多元宇宙时间线','multiverse/', ['宇宙分支','时间轴']),
     row('探索','人物关系图谱','relationships/', ['人物图谱','关系网']),
     ...characters.map(c => row('人物', c.name, 'characters/'+c.id, [c.alias, c.id])),
