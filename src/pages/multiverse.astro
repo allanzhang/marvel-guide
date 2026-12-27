@@ -2,7 +2,7 @@
 import Guard from "../components/Guard.astro";
 import Base from '../layouts/Base.astro';
 import Explore from '../components/Explore.astro';
-import {workById,charById,pageUrl,portraitUrl} from '../lib/data.mjs';
+import {workById,charById,pageUrl,portraitUrl,mediaUrl} from '../lib/data.mjs';
 import {events,lanes} from '../../content/branches.json';
 import '../styles/atlas.css';
 const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
@@ -44,7 +44,7 @@ const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
     {events.map(([id,title,work,tracks,people,description])=>
       <article id={'story-'+id} hidden>
         <Guard works={[work]} prompt="事件与剧照已隐藏">
-        <img class="still" loading="lazy" src={pageUrl(workById[work].stills[0])} alt=""/>
+        <img class="still" loading="lazy" src={mediaUrl(workById[work].stills[0])} alt=""/>
         <div class="pad">
           <span class="gold">{tracks.map(t=>lanes.find(l=>l[0]===t)[1]).join(' × ')}</span>
           <h2>{title}</h2><p>{description}</p>

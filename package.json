@@ -7,9 +7,13 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/gen-sitemap.mjs && node scripts/check-site.mjs && node scripts/check-priority.mjs",
     "preview": "astro preview",
-    "validate": "node scripts/validate-content.mjs && node scripts/check-atlas.mjs && node scripts/check-prep.mjs"
+    "validate": "node scripts/validate-content.mjs && node scripts/check-atlas.mjs && node scripts/check-prep.mjs && node scripts/media.mjs check",
+    "media:check": "node scripts/media.mjs check",
+    "media:sync": "node scripts/media.mjs sync",
+    "media:discover": "node scripts/discover-media.mjs"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "sharp": "0.34.5"
   }
 }

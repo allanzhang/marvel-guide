@@ -44,11 +44,16 @@ export const sortedEntries = [...movies, ...series].sort(storyOrder);
 export const isSeries = (item) => item.type === 'series';
 
 const BASE = import.meta.env.BASE_URL || '/';
-export const posterUrl = (id) => `${BASE}posters/poster-${id}.webp`;
-export const portraitUrl = (id) => id === "victor-von-doom" ? workBackdropUrl("avengers-doomsday") : `${BASE}portraits/portrait-${id}.${charById[id]?.monogram ? 'svg' : 'webp'}`;
-export const backdropUrl = (name) => `${BASE}backdrops/${name}.webp`;
-// 大事件条目的横版剧照（仅大事件作品已拉取）
-export const workBackdropUrl = (id) => `${BASE}backdrops/work-${id}.webp`;
+const mediaLock = read('media-lock.json');
+export const mediaUrl = (relative) => {
+  const path = relative.replace(/^\//, '');
+  const version = mediaLock['public/'+path]?.sha256.slice(0,12);
+  return BASE+path+(version ? '?v='+version : '');
+};
+export const posterUrl = id => mediaUrl(`posters/poster-${id}.webp`);
+export const portraitUrl = id => mediaUrl(`portraits/portrait-${id}.webp`);
+export const backdropUrl = name => mediaUrl(`backdrops/${name}.webp`);
+export const workBackdropUrl = id => backdropUrl('work-'+id);
 // 页面链接 helper（加 base 前缀）
 export const pageUrl = (path) => `${BASE}${path.replace(/^\//, '')}`;
 

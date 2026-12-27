@@ -3,7 +3,7 @@ import Watch from '../../components/Watch.astro';
 import { events } from '../../../content/branches.json';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
-import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
+import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, workBackdropUrl, mediaUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
 
 export async function getStaticPaths() {
   const { sortedEntries } = await import('../../lib/data.mjs');
@@ -15,7 +15,7 @@ const branches = events.filter(e=>e[2]===w.id);
 const era = eraById[w.eraId] || {};
 const eraColor = era.color || 'var(--accent)';
 const eraSoft = era.colorSoft || '#f5e6e3';
-const heroSrc = w.stills?.[0] ? pageUrl(w.stills[0]) : posterUrl(w.id);
+const heroSrc = workBackdropUrl(w.id);
 const priorityMeta = {
   'must-watch': { label: '必看', en: 'MUST WATCH' },
   recommended: { label: '推荐观看', en: 'RECOMMENDED' },
@@ -181,9 +181,9 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
     {w.stills?.length > 0 && (
       <section class="wd-stills full-bleed">
         <div class="container-wide">
-          <h2 class="wd-stills__title">剧照</h2>
+          <h2 class="wd-stills__title">{w.releaseStatus === "upcoming" ? "前瞻宣传图" : "剧照与宣传图"}</h2>
           <div class:list={['wd-stills__grid', `wd-stills__grid--${w.stills.length}`]}>
-            {w.stills.map((src) => <img src={pageUrl(src)} alt={`${w.title} 剧照`} loading="lazy" />)}
+            {w.stills.map((src) => <img src={mediaUrl(src)} width="1280" height="720" decoding="async" alt={`${w.title} 剧照与宣传图`} loading="lazy" />)}
           </div>
         </div>
       </section>

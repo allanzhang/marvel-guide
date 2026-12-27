@@ -742,3 +742,8 @@ html[data-safe] .era-hero{min-height:0}
 html[data-safe] .ccard__media{display:none}
 @media(min-width:821px) and (max-width:1100px){.site-nav .inner{padding-inline:18px}.site-nav .links{gap:12px}.site-nav .links a{font-size:14px}#find span,#find kbd{display:none}#shield{padding:8px}.nav-tools{gap:6px}}
 @media(max-width:820px){#shield-note{top:104px}#shield{font-size:13px;padding:7px 10px}}
+
+.tmdb-credit { display:block; font-size:12px; line-height:1.5; margin-top:4px; }
+img:is([src*="/portrait-cyclops."],[src*="/portrait-beast."],[src*="/portrait-magneto."],[src*="/portrait-victor-von-doom."],[src*="/portrait-charles-xavier."]) {
+  filter: brightness(1.45);
+}

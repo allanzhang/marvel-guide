@@ -7,6 +7,7 @@ import { execSync } from 'node:child_process';
 const env = Object.fromEntries(
   readFileSync('.env.local', 'utf8').split('\n').filter(Boolean).map((l) => l.split('='))
 );
+const locked = JSON.parse(readFileSync("content/media.json","utf8")).works;
 const KEY = env.TMDB_API_KEY;
 const API = 'https://api.tmdb.org/3';
 const IMG = 'https://image.tmdb.org/t/p/w500';
@@ -79,6 +80,7 @@ async function main() {
     const movies = JSON.parse(readFileSync('content/movies.json', 'utf8'));
     let ok = 0, fail = 0;
     for (const m of movies) {
+      if (locked[m.id]) continue;
       const en = extractEn(m.title);
       if (!en) { console.log('x', m.id, '无英文名'); fail++; continue; }
       const url = `${API}/search/movie?api_key=${KEY}&query=${encodeURIComponent(en)}`;
@@ -98,6 +100,7 @@ async function main() {
     const series = JSON.parse(readFileSync('content/series.json', 'utf8'));
     let ok = 0, fail = 0;
     for (const s of series) {
+      if (locked[s.id]) continue;
       const en = SEARCH_OVERRIDES[s.id] || extractEn(s.title);
       if (!en) { console.log('x', s.id, '无英文名'); fail++; continue; }
       const url = `${API}/search/tv?api_key=${KEY}&query=${encodeURIComponent(en)}`;

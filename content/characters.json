@@ -3905,8 +3905,7 @@
           "with": "sue-storm"
         }
       ]
-    },
-    "monogram": true
+    }
   },
   {
     "id": "ben-grimm",
@@ -3940,8 +3939,7 @@
           "with": "reed-richards"
         }
       ]
-    },
-    "monogram": true
+    }
   },
   {
     "id": "charles-xavier",
@@ -3975,7 +3973,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4013,7 +4010,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4051,7 +4047,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4089,7 +4084,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4127,7 +4121,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4174,7 +4167,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4213,7 +4205,6 @@
         }
       ]
     },
-    "monogram": true,
     "searchTerms": [
       "X战警成员",
       "X-Men character"
@@ -4259,8 +4250,7 @@
           "with": "tchalla"
         }
       ]
-    },
-    "monogram": true
+    }
   },
   {
     "id": "namora",
@@ -4294,8 +4284,7 @@
           "with": "namor"
         }
       ]
-    },
-    "monogram": true
+    }
   },
   {
     "id": "john-walker",
@@ -4335,7 +4324,6 @@
         }
       ]
     },
-    "monogram": true,
     "series": [
       "falcon-winter-soldier"
     ],
@@ -4379,8 +4367,7 @@
           "with": "yelyena-belova"
         }
       ]
-    },
-    "monogram": true
+    }
   },
   {
     "id": "ghost",
@@ -4420,8 +4407,7 @@
           "with": "scott-lang"
         }
       ]
-    },
-    "monogram": true
+    }
   },
   {
     "id": "bob-reynolds",
@@ -4456,7 +4442,6 @@
         }
       ]
     },
-    "monogram": true,
     "safeIntro": "金库里的神秘男子"
   },
   {
@@ -4498,7 +4483,6 @@
         }
       ]
     },
-    "monogram": true,
     "series": [
       "falcon-winter-soldier"
     ],
@@ -4545,7 +4529,6 @@
           "with": "scott-lang"
         }
       ]
-    },
-    "monogram": true
+    }
   }
 ]

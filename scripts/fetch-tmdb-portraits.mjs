@@ -6,6 +6,7 @@ import { execSync } from 'node:child_process';
 const env = Object.fromEntries(
   readFileSync('.env.local', 'utf8').split('\n').filter(Boolean).map((l) => l.split('='))
 );
+const curated = JSON.parse(readFileSync("content/media.json","utf8")).portraits;
 const KEY = env.TMDB_API_KEY;
 const API = 'https://api.tmdb.org/3';
 const IMG = 'https://image.tmdb.org/t/p/w780';
@@ -69,7 +70,7 @@ async function main() {
 
   for (const c of chars) {
     const out = `${OUT}/portrait-${c.id}.webp`;
-    if (existsSync(out)) { skip++; continue; }
+    if (curated[c.id] || existsSync(out)) { skip++; continue; }
     const actor = PERSON_OVERRIDES[c.id];
     if (!actor) { console.log('-', c.id, '无演员映射，跳过'); skip++; continue; }
     const url = `${API}/search/person?api_key=${KEY}&query=${encodeURIComponent(actor)}`;

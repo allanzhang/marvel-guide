@@ -12,3 +12,5 @@ public/sitemap.xml
 guide/
 docs/
 AGENTS.md
+
+.tmdb-cache/

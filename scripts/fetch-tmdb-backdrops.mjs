@@ -92,6 +92,7 @@ function main() {
   mkdirSync(OUT, { recursive: true });
   let ok = 0, fail = 0;
   for (const [name, [type, id]] of Object.entries(TMDB_IDS)) {
+    if (name.startsWith("work-")) continue; // 作品图由 media.mjs 管理
     const bd = getBackdrop(type, id);
     if (!bd) { console.log('x', name, '无 backdrop'); fail++; continue; }
     const out = `${OUT}/${name}.webp`;
