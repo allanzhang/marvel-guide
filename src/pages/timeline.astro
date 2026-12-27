@@ -2,6 +2,7 @@
 import {priorityMeta} from '../lib/priorities.mjs';
 import PriorityGuide from '../components/PriorityGuide.astro';
 import Explore from '../components/Explore.astro';
+import CrossWork from '../components/CrossWork.astro';
 import Guard from '../components/Guard.astro';
 import Base from '../layouts/Base.astro';
 import { mediaUrl, sortedEras, sortedEntries, characters, charById, posterUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../lib/data.mjs';
@@ -91,7 +92,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
                         )}
                       </div>
                     )}
-                    <p class="entry__summary" set:html={enrichText(m.summary)}></p>
+                    <CrossWork works={m.summaryWorks ?? []}><p class="entry__summary" set:html={enrichText(m.summary)}></p></CrossWork>
                     {(m.backgroundNote || m.crossUniverseNote) && <Guard prompt="跨作品注解">
                     {m.backgroundNote && (
                       <div class="entry__know">
@@ -143,7 +144,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
                         )}
                       </div>
                     )}
-                    <p class="entry__summary" set:html={enrichText(m.summary)}></p>
+                    <CrossWork works={m.summaryWorks ?? []}><p class="entry__summary" set:html={enrichText(m.summary)}></p></CrossWork>
                     {(m.backgroundNote || m.crossUniverseNote) && <Guard prompt="跨作品注解">
                     {m.backgroundNote && (
                       <div class="entry__know">

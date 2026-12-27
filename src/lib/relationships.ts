@@ -2,11 +2,11 @@ import { protectedMode,unlocked } from './shield';
 import { network, shortestPath, categories } from './network.mjs';
 
 import {splitVersions,originals} from './versions.mjs';
-type Person = {base?:string;variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
+type Person = {world?:string;base?:string;variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
 type Edge = {records:{from:string;type:string;text:string}[];works:Set<string>};
 const el = (id:string) => document.getElementById(id)!;
 const data = el('dataset').dataset;
-const people:Person[] = splitVersions(JSON.parse(data.people!));
+const people:Person[] = splitVersions(JSON.parse(data.people!), JSON.parse(data.versions!));
 const works:Record<string,{poster:string;label:string;href:string}> = JSON.parse(data.works!);
 const byId = new Map(people.map(p=>[p.id,p]));
 const complete:Map<string,Map<string,Edge>> = network(people);
@@ -94,7 +94,7 @@ function select(id:string){
   if(originals[base] && graph===complete){
     for(const p of people.filter(p=>p.id===base||p.base===base)){
       const button=document.createElement('button');
-      button.textContent=p.id===base?originals[base]:p.name;
+      button.textContent=p.id===base?originals[base]:p.world!;
       button.disabled=p.id===root;
       button.onclick=()=>{display(p.id,'',target.value);updateUrl()};
       editions.append(button);

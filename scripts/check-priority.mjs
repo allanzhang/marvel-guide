@@ -37,3 +37,25 @@ assert(team.length>=31);
 for (const id of team) assert(people[id].movies.includes('avengers-doomsday'),id);
 for (const id of ['charles-xavier','magneto','bob-reynolds','johnny-storm','ben-grimm','shuri','namor','steve-rogers']) assert(team.includes(id),id);
 console.log('搜索排序、跨作品剧透依赖、剧情时间与人物关联校验通过。');
+
+// 保护本片的外层开关不能代替独立的跨片确认。
+for (const w of Object.values(works)) {
+  const html = readFileSync('dist/works/'+w.id+'/index.html','utf8');
+  const after = html.split('id="after"')[1]?.split('</details>')[0] || '';
+  for (const item of w.aftermath?.payoff || []) {
+    if (item.works.length) assert(after.includes('data-guard="'+item.works.join(' ')+'"'),w.id);
+  }
+  if (w.summaryWorks) assert(html.includes('data-guard="'+w.summaryWorks.join(' ')+'"'),w.id);
+}
+assert.deepEqual(works['ant-man-3'].aftermath.payoff[0].works,['loki']);
+const stages = index(people.loki.characterArc.stages.map(s=>({...s,id:s.work})));
+assert.equal(stages['infinity-war'].node,'loki');
+assert.equal(stages.endgame.node,'loki-2012');
+assert.doesNotMatch(people.loki.storyline,/2017[^。]*牺牲/);
+assert.match(people.groot.role,/初代格鲁特的儿子/);
+assert.doesNotMatch(JSON.stringify(people.groot),/重生为/);
+for (const source of [works['spider-man-no-way-home'].keyTakeaways,read('content/recap.json'),read('content/faq.json')]) {
+  assert.match(JSON.stringify(source),/知道彼得·帕克就是蜘蛛侠/);
+  assert.doesNotMatch(JSON.stringify(source),/认识彼得(·帕克)?的人|知道彼得·帕克是谁的人/);
+}
+console.log('跨片回顾、洛基分支、两代格鲁特与遗忘咒语规则通过。');

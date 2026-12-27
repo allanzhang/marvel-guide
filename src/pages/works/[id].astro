@@ -3,6 +3,7 @@ import {priorityMeta} from '../../lib/priorities.mjs';
 import PriorityGuide from '../../components/PriorityGuide.astro';
 import Watch from '../../components/Watch.astro';
 import { events } from '../../../content/branches.json';
+import CrossWork from '../../components/CrossWork.astro';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
 import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, workBackdropUrl, mediaUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
@@ -83,7 +84,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
         <h2>从《终局之战》接上复联 5</h2>
         <a class="explore-link" href="#after">观后回顾与资料来源 ↓</a>
         <p>以下问答涉及前作剧情。看完本片可直接查看结局回顾。</p>
-        <Guard works={['falcon-winter-soldier','loki','doctor-strange-2','fantastic-four-1','deadpool-3']} prompt="涉及前作剧情">
+        <Guard works={['endgame','falcon-winter-soldier','loki','doctor-strange-2','fantastic-four-1','deadpool-3']} prompt="涉及前作剧情">
         {[
           ['谁接过了美国队长的盾牌？','史蒂夫把盾牌交给了山姆。山姆一度将它交给博物馆，直到亲眼看到约翰·沃克如何使用它，才决定亲自承担这份责任。','falcon-winter-soldier'],
           ['洛基守住了时间线，为什么还有危机？','洛基让分支继续存活，每个世界仍有自己的选择。两个宇宙之间的边界遭到破坏时，依然可能发生碰撞。','doctor-strange-2'],
@@ -95,6 +96,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       <section class="wd-section">
         <h2>{w.releaseStatus==='upcoming'?'前瞻 · 公开信息':'剧情导读 · 编辑整理'}</h2>
         {branches.filter(e=>e[0]!=='battleworld').map(e=><a class="explore-link" href={pageUrl('multiverse/?event='+e[0])}>时间线 · {e[1]} ↗</a>)}
+        <CrossWork works={w.summaryWorks ?? []}>
         <p set:html={enrichText(w.summary)}></p>
         {w.overview && (
           <div class="wd-overview">
@@ -102,6 +104,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
             <p set:html={enrichText(w.overview)}></p>
           </div>
         )}
+        </CrossWork>
       </section>
 
       {Object.values(conceptById).some(c=>c.imageWork && c.appearances.includes(w.id)) && <section class="wd-section"><h2>相关设定</h2>{Object.values(conceptById).filter(c=>c.imageWork && c.appearances.includes(w.id)).map(c=><a class="explore-link" href={pageUrl('concepts/'+c.id)}>{c.name.split('（')[0]} ↗ </a>)}</section>}
@@ -130,15 +133,15 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
                 {w.aftermath.setup?.length > 0 && (
                   <div>
                     <b>后续线索 · 编辑解读</b>
-                    <Guard works={w.aftermath.setupWorks || [w.id]} prompt="伏笔涉及未看作品">
+                    <CrossWork works={w.aftermath.setupWorks ?? []}>
                     <ul>{w.aftermath.setup.map((item) => <li set:html={enrichText(item)}></li>)}</ul>
-                    </Guard>
+                    </CrossWork>
                   </div>
                 )}
                 {w.aftermath.payoff?.length > 0 && (
                   <div>
                     <b>关键结果</b>
-                    <ul>{w.aftermath.payoff.map((item) => <li set:html={enrichText(item)}></li>)}</ul>
+                    <ul>{w.aftermath.payoff.map(({text,works}) => <li><CrossWork works={works}><span set:html={enrichText(text)}></span></CrossWork></li>)}</ul>
                   </div>
                 )}
               </div>}

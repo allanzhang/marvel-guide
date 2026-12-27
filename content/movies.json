@@ -58,7 +58,10 @@
         "巴基被九头蛇救走并改造成冬日战士。"
       ],
       "payoff": [
-        "回收厄斯金博士关于“强者力量要用在何处”的命题。"
+        {
+          "text": "回收厄斯金博士关于“强者力量要用在何处”的命题。",
+          "works": []
+        }
       ],
       "characterStates": [
         {
@@ -209,7 +212,10 @@
         "托尼的公开身份引发政府监管压力。"
       ],
       "payoff": [
-        "弗瑞的复仇者倡议在片尾从幕后走向台前。"
+        {
+          "text": "弗瑞的复仇者倡议在片尾从幕后走向台前。",
+          "works": []
+        }
       ],
       "characterStates": [
         {
@@ -437,7 +443,12 @@
         "简与阿斯加德的连接引出以太和现实宝石。"
       ],
       "payoff": [
-        "奥丁关于“合格者”的考验，为索尔日后真正觉醒雷神之力埋下起点。"
+        {
+          "text": "奥丁关于“合格者”的考验，为索尔日后真正觉醒雷神之力埋下起点。",
+          "works": [
+            "ragnarok"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -529,7 +540,13 @@
         "洛基权杖中的心灵宝石被神盾局带走。"
       ],
       "payoff": [
-        "回收惊奇队长和钢铁侠等作品中的复仇者倡议。"
+        {
+          "text": "回收惊奇队长和钢铁侠等作品中的复仇者倡议。",
+          "works": [
+            "captain-marvel-1",
+            "iron-man-1"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -754,7 +771,12 @@
         "索科维亚协议和内战的政治基础开始形成。"
       ],
       "payoff": [
-        "回收美国队长1中巴基失踪和九头蛇遗产。"
+        {
+          "text": "回收美国队长1中巴基失踪和九头蛇遗产。",
+          "works": [
+            "captain-america-first-avenger"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -847,7 +869,12 @@
         "卡魔拉知道灵魂宝石所在地，为沃米尔牺牲埋伏笔。"
       ],
       "payoff": [
-        "回收雷神2中无限宝石被分散保管的线索。"
+        {
+          "text": "回收雷神2中无限宝石被分散保管的线索。",
+          "works": [
+            "thor-2"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -1013,7 +1040,13 @@
         "旺达失去幻视的创伤通向旺达幻视和奇异博士2。"
       ],
       "payoff": [
-        "回收纽约大战后托尼的安全焦虑。"
+        {
+          "text": "回收纽约大战后托尼的安全焦虑。",
+          "works": [
+            "avengers-1",
+            "iron-man-3"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -1181,7 +1214,13 @@
         "黑豹、蜘蛛侠等新英雄被引入更大的主线。"
       ],
       "payoff": [
-        "回收冬日战士中的体制不信任和奥创的公共代价。"
+        {
+          "text": "回收冬日战士中的体制不信任和奥创的公共代价。",
+          "works": [
+            "winter-soldier",
+            "age-of-ultron"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -1342,6 +1381,9 @@
     "unverifiedQuotes": [
       "Wakanda forever!",
       "I never yielded, and as you can plainly see, I am not dead."
+    ],
+    "summaryWorks": [
+      "civil-war"
     ]
   },
   {
@@ -1470,7 +1512,12 @@
         "斯特兰奇日后在英雄无归中轻率施法，打开多元宇宙裂缝。"
       ],
       "payoff": [
-        "为无限战争中斯特兰奇看到唯一胜机埋下规则基础。"
+        {
+          "text": "为无限战争中斯特兰奇看到唯一胜机埋下规则基础。",
+          "works": [
+            "infinity-war"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -1556,10 +1603,15 @@
     "aftermath": {
       "setup": [
         "洛基带走宇宙魔方，直接导致无限战争开场。",
-        "阿斯加德难民船成为灭霸第一处屠杀现场。"
+        "《无限战争》开场，灭霸袭击难民船并杀死洛基。"
       ],
       "payoff": [
-        "回收索尔一直依赖锤子和身份合法性的成长线。"
+        {
+          "text": "回收索尔一直依赖锤子和身份合法性的成长线。",
+          "works": [
+            "thor-1"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -1649,7 +1701,12 @@
         "皮姆粒子成为时间劫案技术基础。"
       ],
       "payoff": [
-        "回收蚁人1中量子领域不是单纯奇观空间的伏笔。"
+        {
+          "text": "回收蚁人1中量子领域不是单纯奇观空间的伏笔。",
+          "works": [
+            "ant-man-1"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -1665,6 +1722,9 @@
     "unverifiedQuotes": [
       "I connect with some ants, I shrink. I fly. It's a whole thing.",
       "Time is so much more complicated than I realized."
+    ],
+    "summaryWorks": [
+      "infinity-war"
     ]
   },
   {
@@ -1747,7 +1807,10 @@
         "旺达失去幻视，为黑暗神书线埋下创伤。"
       ],
       "payoff": [
-        "回收前十年六颗无限宝石和灭霸暗线。"
+        {
+          "text": "回收前十年六颗无限宝石和灭霸暗线。",
+          "works": []
+        }
       ],
       "characterStates": [
         {
@@ -1870,7 +1933,10 @@
         "山姆接过盾牌，开启新美国队长线。"
       ],
       "payoff": [
-        "回收钢铁侠、美队、黑寡妇、雷神等初代角色弧线。"
+        {
+          "text": "回收钢铁侠、美队、黑寡妇、雷神等初代角色弧线。",
+          "works": []
+        }
       ],
       "characterStates": [
         {
@@ -1911,6 +1977,9 @@
         "source": "英文剧本",
         "url": "https://disneystudiosawards.s3.amazonaws.com/avengers-endgame/Avengers_Endgame.pdf#page=139"
       }
+    ],
+    "summaryWorks": [
+      "infinity-war"
     ]
   },
   {
@@ -1976,6 +2045,9 @@
     "unverifiedQuotes": [
       "With great power comes great responsibility.",
       "The whole world's gonna know my name."
+    ],
+    "summaryWorks": [
+      "endgame"
     ]
   },
   {
@@ -2120,7 +2192,7 @@
     "skipImpact": "如果不看这部，蜘蛛侠的身份代价、三代同框和后续孤立处境都无法建立。",
     "isMajorEvent": true,
     "order": 3,
-    "summary": "神秘客（Mysterio）临终前公开了蜘蛛侠（Spider-Man）的真实身份，彼得·帕克（Peter Parker）的生活彻底崩塌。走投无路的他请求奇异博士（Doctor Strange）施展遗忘咒语，却因反复修改咒语撕开了多元宇宙（the Multiverse）的裂缝——来自其他宇宙的「蜘蛛侠（Spider-Man）宿敌」接连涌入。更惊人的是，这些反派都来自另外两个平行宇宙，而那两个宇宙的蜘蛛侠（Spider-Man）——托比·马奎尔版与安德鲁·加菲尔德版——也一同出现。三版蜘蛛侠（Spider-Man）并肩作战，彼得最终让全世界忘记自己，独自背负英雄之名。这是多元宇宙（the Multiverse）真正打开大门的时刻。",
+    "summary": "彼得的身份曝光后，亲友也受到牵连。他请奇异博士施展遗忘咒语，却在施法时反复更改要求。咒语失控，来自其他宇宙的访客闯入彼得的世界。三位蜘蛛侠联手救治被送来的对手。为阻止更多人涌入，彼得最终让世界忘记彼得·帕克。",
     "characters": [
       "peter-parker",
       "stephen-strange",
@@ -2158,7 +2230,7 @@
     ],
     "storyRole": "真正让多元宇宙从设定变成情感代价：彼得为修复身份危机，最终让全世界忘记自己。",
     "keyTakeaways": [
-      "遗忘咒语失控，把其他宇宙认识彼得的人拉入主宇宙。",
+      "咒语开始吸引其他宇宙中知道彼得·帕克就是蜘蛛侠的人。奇异博士及时封住咒语，但已有部分来客抵达。",
       "三任蜘蛛侠共同面对旧反派。",
       "彼得选择让全世界忘记彼得·帕克，而不只是蜘蛛侠身份。"
     ],
@@ -2168,7 +2240,12 @@
         "斯特兰奇的咒语风险继续影响多元宇宙线。"
       ],
       "payoff": [
-        "回收英雄远征结尾身份曝光危机。"
+        {
+          "text": "回收英雄远征结尾身份曝光危机。",
+          "works": [
+            "far-from-home"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -2193,6 +2270,9 @@
     "unverifiedQuotes": [
       "With great power comes great responsibility.",
       "No one deserves this."
+    ],
+    "summaryWorks": [
+      "far-from-home"
     ]
   },
   {
@@ -2255,7 +2335,12 @@
         "斯特兰奇经历多元宇宙后更清楚傲慢的代价。"
       ],
       "payoff": [
-        "回收旺达幻视中西景镇创伤和黑暗神书影响。"
+        {
+          "text": "回收旺达幻视中西景镇创伤和黑暗神书影响。",
+          "works": [
+            "wandavision"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -2477,7 +2562,12 @@
         "量子领域与时间分支继续关联。"
       ],
       "payoff": [
-        "回收洛基中遗留之人死亡后康变体失控的线索。"
+        {
+          "text": "《洛基》第一季中，希尔维杀死了遗留之人。他曾警告洛基，其他变体可能带来更大的威胁。",
+          "works": [
+            "loki"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -2826,7 +2916,10 @@
         "山姆也在组建队伍，谁能使用复仇者的名号仍有争议。"
       ],
       "payoff": [
-        "金库里彼此提防的陌生人，最终一起走进鲍勃的记忆。"
+        {
+          "text": "金库里彼此提防的陌生人，最终一起走进鲍勃的记忆。",
+          "works": []
+        }
       ],
       "characterStates": [
         {
@@ -3042,7 +3135,10 @@
     "aftermath": {
       "setup": [],
       "payoff": [
-        "宇宙碰撞接连发生，英雄没能阻止杜姆重塑现实。"
+        {
+          "text": "宇宙碰撞接连发生，英雄没能阻止杜姆重塑现实。",
+          "works": []
+        }
       ],
       "characterStates": [
         {

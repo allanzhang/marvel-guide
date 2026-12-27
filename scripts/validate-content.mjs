@@ -165,10 +165,17 @@ function validateStoryRole(work, label) {
 
   if (!work.aftermath || typeof work.aftermath !== 'object') err(`${label} 缺 aftermath`);
   if (work.aftermath) {
+    function checkDependencies(ids, field) {
+      if (!Array.isArray(ids) || new Set(ids).size !== ids.length ||
+          ids.some(id => id === work.id || !workIds.has(id))) err(label + ' 无效剧透依赖 ' + field);
+    }
+    checkDependencies(work.summaryWorks ?? [], 'summaryWorks');
+    checkDependencies(work.aftermath.setupWorks ?? [], 'setupWorks');
     for (const bucket of ['setup', 'payoff']) {
       if (!Array.isArray(work.aftermath[bucket])) err(`${label}.aftermath.${bucket} 必须是数组`);
       for (const item of work.aftermath[bucket] || []) {
-        if (!isNonEmptyString(item)) err(`${label}.aftermath.${bucket} 存在空条目`);
+        if (bucket === 'payoff') checkDependencies(item?.works, bucket);
+        if (!isNonEmptyString(bucket === 'payoff' ? item?.text : item)) err(`${label}.aftermath.${bucket} 存在空条目`);
       }
     }
     if (!isNonEmptyArray(work.aftermath.characterStates)) err(`${label}.aftermath.characterStates 必须是非空数组`);

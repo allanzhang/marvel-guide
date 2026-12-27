@@ -63,7 +63,10 @@
         }
       ]
     },
-    "unverifiedQuotes": []
+    "unverifiedQuotes": [],
+    "summaryWorks": [
+      "avengers-1"
+    ]
   },
   {
     "id": "loki",
@@ -126,7 +129,12 @@
         "分支存续，各条时间线上的人可以自行选择未来。"
       ],
       "payoff": [
-        "回收终局时间劫案中 2012 洛基逃脱的分支。"
+        {
+          "text": "回收终局时间劫案中 2012 洛基逃脱的分支。",
+          "works": [
+            "endgame"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -147,6 +155,9 @@
     "unverifiedQuotes": [
       "I am Loki of Asgard, and I am burdened with glorious purpose.",
       "For all time. Always."
+    ],
+    "summaryWorks": [
+      "endgame"
     ]
   },
   {
@@ -211,7 +222,12 @@
         "比利和汤米的存在成为跨宇宙执念。"
       ],
       "payoff": [
-        "回收终局中旺达失去幻视和家庭的创伤。"
+        {
+          "text": "《无限战争》中，旺达亲眼看着灭霸夺走心灵宝石。她对幻视的思念在西景镇有了形体。",
+          "works": [
+            "infinity-war"
+          ]
+        }
       ],
       "characterStates": [
         {
@@ -304,6 +320,9 @@
     },
     "unverifiedQuotes": [
       "I am Captain America."
+    ],
+    "summaryWorks": [
+      "endgame"
     ]
   },
   {
@@ -360,7 +379,7 @@
     "releaseLabel": "2021",
     "storyRole": "浪人的旧账把克林特与年轻弓箭手凯特卷进同一场追查。",
     "keyTakeaways": [
-      "叶莲娜听到娜塔莎牺牲的经过，放下复仇。"
+      "叶莲娜听完克林特对沃米尔往事的讲述，放下复仇。"
     ],
     "aftermath": {
       "setup": [],
@@ -374,6 +393,9 @@
     },
     "unverifiedQuotes": [
       "It's Christmas. I should be home with my family."
+    ],
+    "summaryWorks": [
+      "endgame"
     ]
   },
   {

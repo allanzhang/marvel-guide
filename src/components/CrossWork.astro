@@ -1,0 +1,9 @@
+---
+import Guard from './Guard.astro';
+import { workById } from '../lib/data.mjs';
+
+// 本片由外层 Guard 保护。空数组表示该段已核对，只涉及本片。
+const { works } = Astro.props;
+const titles = works.map(id => '《' + workById[id].title.split('（')[0] + '》').join('、');
+---
+{works.length ? <Guard works={works} prompt={'涉及' + titles + '剧情'}><slot /></Guard> : <slot />}

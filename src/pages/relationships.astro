@@ -5,11 +5,13 @@ import Base from '../layouts/Base.astro';
 import Explore from '../components/Explore.astro';
 import {characters,characterLabel,sortedEntries,portraitUrl,pageUrl,posterUrl} from '../lib/data.mjs';
 import '../styles/atlas.css';
+const notes=Object.fromEntries(Object.entries(variants).map(([id,[event,note]])=>
+  [id,{note,href:pageUrl('multiverse/?event='+event)}]
+));
 const people=characters.map(c=>{
   const name=c.name.split('（')[0], alias=c.alias.split('（')[0];
   const label=characterLabel(c);
-  const variant=variants[c.id];
-  return {variant:variant && {note:variant[1],href:pageUrl('multiverse/?event='+variant[0])},id:c.id,name,alias,label,portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
+  return {variant:notes[c.id],id:c.id,name,alias,label,portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
     works:[...(c.movies||[]),...(c.series||[])],characterArc:{relationships:c.characterArc.relationships}};
 });
 const choices=people.flatMap(p=>[{id:p.id,name:p.name,label:p.label,version:originals[p.id]},...versions.filter(v=>v[1]===p.id).map(([id,,label,version])=>({id,label,name:label,version}))]);
@@ -20,7 +22,7 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
   <Explore active="graph"/>
   <h1>人物关系图谱</h1>
   <p>点头像查看关系，展开多位人物的关系，选择第二人查找最短路径。</p>
-  <div id="dataset" hidden data-people={JSON.stringify(people)} data-works={JSON.stringify(works)}></div>
+  <div id="dataset" hidden data-people={JSON.stringify(people)} data-versions={JSON.stringify(Object.fromEntries(versions.map(([id])=>[id,notes[id]])))} data-works={JSON.stringify(works)}></div>
   <div class="tools">
     <label>中心人物<select id="center">{choices.map(p=><option value={p.id}>{p.version?p.label+' · '+p.version:p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
     <label>查找联系<select id="target"><option value="">选择另一位人物</option>{choices.map(p=><option value={p.id}>{p.version?p.label+' · '+p.version:p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>

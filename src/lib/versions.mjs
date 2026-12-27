@@ -10,11 +10,11 @@ export const versions = [
   ['reed-838','reed-richards','光照会里德','地球 838','doctor-strange-2']
 ];
 export const originals={loki:'主时间线',kang:'征服者',gamora:'原时间线',wolverine:'与韦德同行的异界罗根','peter-parker':'主世界','reed-richards':'地球 828'};
-export function splitVersions(people){
+export function splitVersions(people, notes = {}){
   const all=structuredClone(people);
   const byId=new Map(all.map(p=>[p.id,p]));
   for(const [id,base,label,world,works] of versions){
-    const p={...byId.get(base),id,label,name:world,base,works:works.split(' '),characterArc:{relationships:[]}};
+    const p={...byId.get(base),id,label,name:label,world,base,variant:notes[id],works:works.split(' '),characterArc:{relationships:[]}};
     all.push(p);
     byId.set(id,p);
   }

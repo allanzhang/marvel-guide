@@ -17,7 +17,7 @@ for(const [id,title,work,tracks,cast,body] of events){
   assert(cast.length && cast.every(c=>graph.has(c)),id);
 }
 for(const id of trackIds)assert(events.some(e=>e[3].includes(id)),id);
-for(const [id,[event,note]] of Object.entries(read('variants')))assert(graph.has(id)&&eventIds.has(event)&&note,id);
+const notes=read('variants');
 let total=0;
 for(const [a,links] of graph){
   for(const [b,edge] of links){
@@ -32,8 +32,16 @@ assert.deepEqual(shortestPath(example,'a','d'),['a','c','d']);
 assert.deepEqual(shortestPath(example,'d','a'),[]);
 console.log('交互图鉴校验通过，'+events.length+' 个事件，'+total/2+' 对关系。');
 
-import {splitVersions} from '../src/lib/versions.mjs';
-const resolved=network(splitVersions(people));
+import {splitVersions,versions,originals} from '../src/lib/versions.mjs';
+const nodes=splitVersions(people,notes);
+const resolved=network(nodes);
+assert.deepEqual(new Set(Object.keys(notes)),new Set([...Object.keys(originals),...versions.map(v=>v[0])]));
+for(const [id,[event,note]] of Object.entries(notes))assert(resolved.has(id)&&eventIds.has(event)&&note,id);
+for(const node of nodes.filter(p=>p.base)){
+  assert.deepEqual(node.variant,notes[node.id]);
+  assert.notEqual(node.variant[1],notes[node.base][1]);
+  assert(node.works.includes(events.find(e=>e[0]===node.variant[0])[2]),node.id);
+}
 for(const [id,edges] of resolved){
   for(const edge of edges.values()){
     assert(edge.works.size,id);
