@@ -11,7 +11,7 @@ const notes=Object.fromEntries(Object.entries(variants).map(([id,[event,note]])=
 const people=characters.map(c=>{
   const name=c.name.split('（')[0], alias=c.alias.split('（')[0];
   const label=characterLabel(c);
-  return {variant:notes[c.id],id:c.id,name,alias,label,portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
+  return {variant:notes[c.id],id:c.id,name,alias,label,terms:[c.name,c.alias,...(c.searchTerms||[])],portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
     works:[...(c.movies||[]),...(c.series||[])],characterArc:{relationships:c.characterArc.relationships}};
 });
 const choices=people.flatMap(p=>[{id:p.id,name:p.name,label:p.label,version:originals[p.id]},...versions.filter(v=>v[1]===p.id).map(([id,,label,version])=>({id,label,name:label,version}))]);
@@ -21,15 +21,20 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
 <div class="atlas container-wide">
   <Explore active="graph"/>
   <h1>人物关系图谱</h1>
-  <p>点头像查看关系，展开多位人物的关系，选择第二人查找最短路径。</p>
+
   <div id="dataset" hidden data-people={JSON.stringify(people)} data-versions={JSON.stringify(Object.fromEntries(versions.map(([id])=>[id,notes[id]])))} data-works={JSON.stringify(works)}></div>
   <div class="tools">
     <label>中心人物<select id="center">{choices.map(p=><option value={p.id}>{p.version?p.label+' · '+p.version:p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
     <label>查找联系<select id="target"><option value="">选择另一位人物</option>{choices.map(p=><option value={p.id}>{p.version?p.label+' · '+p.version:p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
+    <button id="lookup" aria-haspopup="dialog">按名字或别名找人</button>
     <button id="reset">重置</button>
   </div>
   <div class="only-safe"><p style="margin-top:16px">仅展示关联作品全部看过的关系，路径也会同步缩短或隐藏。</p>
     <button id="show-graph" style="margin-top:8px">临时查看完整图谱</button></div>
+  <dialog id="picker" aria-label="查找图谱人物">
+    <form method="dialog"><input type="search" aria-label="查找人物" placeholder="姓名、英文名或别名" autofocus/><button>关闭</button></form>
+    <div id="matches"></div>
+  </dialog>
   <section id="pathway" hidden aria-live="polite"></section>
   <div class="split">
     <div class="surface">
@@ -68,7 +73,7 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
 </script>
 <style is:global>
 .atlas .tools label{font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
-.atlas .tools select{width:clamp(210px,22vw,320px);height:46px;color:var(--ink)}
+.atlas .tools select{width:clamp(210px,18vw,290px);height:46px;color:var(--ink)}
 .atlas .head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;gap:10px;border-bottom:1px solid var(--edge);font-size:15px}
 .atlas .head a{color:var(--gold);white-space:nowrap}
 .atlas .hint{font-size:13px;text-align:center;padding:8px 0 16px}
@@ -94,9 +99,21 @@ const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id
 #sources h3{font-size:16px;margin-bottom:10px}
 #films a{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:15px}
 #films img{width:34px;aspect-ratio:2/3;border-radius:4px;object-fit:cover}
-#pathway{margin-top:16px;padding:14px 18px;background:var(--glass);border-left:3px solid var(--gold);border-radius:8px}
+#picker{background:var(--panel);color:var(--ink);width:min(510px,94vw);max-height:75dvh;margin:auto;border:1px solid var(--line);border-radius:15px;padding:14px}
+#picker::backdrop{background:#000a}
+#picker form,#matches div{display:flex;gap:6px;align-items:center}
+#picker input,#matches span{flex:1;min-width:0}
+#matches div{border-bottom:1px solid var(--line);padding-block:9px}
+#matches button{font-size:13px;padding:8px}
+#pathway summary{color:var(--gold);font-size:14px;cursor:pointer}
+#pathway{margin-top:12px;padding:10px 12px;background:var(--glass);border-left:3px solid var(--gold);border-radius:8px}
 #pathway button{margin:6px 6px 0 0;font-size:14px;padding:6px 10px}
 #refocus{background:#f2cb8c;color:#191919;font-weight:650}
+@media(min-width:901px){
+ .atlas:has(#orbit){padding-top:16px}
+ .atlas:has(#orbit) h1{margin-top:10px}
+ .atlas:has(#orbit)>.tools{margin-top:12px}
+}
 @media(max-width:780px){
  .atlas .tools label{width:100%;justify-content:space-between}
  .atlas .tools select{width:calc(100% - 78px);min-width:0}

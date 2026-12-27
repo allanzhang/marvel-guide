@@ -165,3 +165,21 @@ GUIDE_URL=http://127.0.0.1:4325/marvel-guide/ node scripts/check-browser.cjs
 - 时长表 content/minutes.json 的单位为分钟。电影用 TMDB runtime，剧集汇总正季各集 runtime，不含特别篇。尚未上映的目标无需时长。预算按完整作品计算，指定重温优先，其余按直接核心、直接背景、间接前作分配，保留依赖顺序。
 - 观看偏好保存在本机。本次计时在标签页会话内跨刷新保留，更换目标、档位或条件时重置。重新计时不修改观看状态。
 - 运行 node scripts/check-personal.cjs 检查个性化、阅读恢复、反馈与素材加载。运行环境与前述浏览器测试相同。
+
+### 发布前检查
+
+GitHub Pages 的项目站点路径为 `/marvel-guide/`。运行以下命令可复现线上路径和链接校验。
+
+```sh
+npm run validate
+SITE_URL=https://allanzhang.github.io/marvel-guide BASE_PATH=/marvel-guide/ npm run build
+```
+
+构建会生成 `dist/robots.txt` 和 `dist/sitemap.xml`，校验页面 canonical、站点地图、资源与深链。
+项目子目录的 robots.txt 无法控制整个域名。发布后可在对应的 Search Console 资源提交
+[站点地图](https://allanzhang.github.io/marvel-guide/sitemap.xml)。
+如维护域名根站点，可将生成文件中的项目路径规则和 Sitemap 行合并到根站点的 robots.txt，保留其他项目的规则。
+
+启动子路径预览后，在安装了 Chrome 和 playwright-core 的环境执行
+`GUIDE_URL=http://127.0.0.1:4325/marvel-guide/ node scripts/check-launch.cjs`。
+该测试使用隔离的浏览器数据，覆盖补课、推荐、防剧透、搜索、移动端首屏与初始传输量。

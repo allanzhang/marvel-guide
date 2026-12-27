@@ -10,6 +10,7 @@ import { pageUrl } from '../lib/data.mjs';
   <p role="status"></p><div class="results"></div>
 </dialog>
 <script>
+  import {unlocked} from '../lib/shield';
   import {search,norm} from '../lib/search.mjs';
   const modal = document.querySelector<HTMLDialogElement>('#finder')!;
   const input = modal.querySelector('input')!;
@@ -18,7 +19,7 @@ import { pageUrl } from '../lib/data.mjs';
   });
   const list = modal.querySelector('.results')!;
   const status = modal.querySelector('p')!;
-  type Entry = { label:string; kind:string; href:string; terms:string; names:string[] };
+  type Entry = { requires?:string[]; safeLabel?:string; label:string; kind:string; href:string; terms:string; names:string[] };
   let data:Entry[] = [];
 
   function render(){
@@ -38,7 +39,7 @@ import { pageUrl } from '../lib/data.mjs';
       list.append(head,...rows.map(x=>{
       const a=document.createElement('a');
       a.href=x.href;
-      a.textContent=x.label;
+      a.textContent=x.safeLabel && x.requires && !unlocked(x.requires)?x.safeLabel:x.label;
       return a;
     }));
     }

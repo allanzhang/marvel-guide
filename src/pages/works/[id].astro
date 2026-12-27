@@ -3,6 +3,7 @@ import {priorityMeta} from '../../lib/priorities.mjs';
 import PriorityGuide from '../../components/PriorityGuide.astro';
 import Watch from '../../components/Watch.astro';
 import { events } from '../../../content/branches.json';
+import DoomBrief from '../../components/DoomBrief.astro';
 import CrossWork from '../../components/CrossWork.astro';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
@@ -76,8 +77,15 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       </div>
     </section>
 
+    {w.id==='avengers-doomsday' && <section class="wd-body" id="before">
+      <b class="explore-link">观前指南 · 无剧透</b>
+      <h2>第一次接触多元宇宙？</h2>
+      <p>三个世界同时面临危机。复仇者、神奇四侠与 X 战警都想守住自己的家园。先弄清他们来自哪里，就能跟上开场。</p>
+      <DoomBrief />
+      <a class="explore-link" href={pageUrl('plan/?target='+w.id+'&mode=short')}>按时间安排补课 ↗</a>
+    </section>}
     <!-- 正文 -->
-    <Guard works={[w.id]} prompt="剧情、剧照及出场人物已隐藏">
+    <Guard works={[w.id]} prompt="剧情与主线要点已隐藏">
     <div class="wd-body">
       {w.id === 'avengers-doomsday' && <section class="brief" id="guide">
         <b>中国内地 · {w.releaseDateCN} 上映</b>
@@ -125,9 +133,34 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
             </div>
           )}
 
-          {w.aftermath && (
+        </section>
+      )}
+
+      {(w.backgroundNote || w.relationsNote || w.timelineNote || w.crossUniverseNote) && <Guard prompt="跨作品背景与注解">
+      {(w.backgroundNote || w.relationsNote || w.timelineNote) && (
+        <section class="wd-section">
+          <h2>观众须知</h2>
+          {w.backgroundNote && <div><b>背景</b><p set:html={enrichText(cleanNote(w.backgroundNote))}></p></div>}
+          {w.relationsNote && <div><b>人物关系</b><p set:html={enrichText(cleanNote(w.relationsNote))}></p></div>}
+          {w.timelineNote && <div><b>时间线衔接</b><p set:html={enrichText(cleanNote(w.timelineNote))}></p></div>}
+        </section>
+      )}
+
+      {w.crossUniverseNote && (
+        <section class="wd-section">
+          <h2>跨宇宙注解 · 编辑解读</h2>
+          <p>{w.crossUniverseNote}</p>
+        </section>
+      )}
+      </Guard>}
+    </div>
+
+    </Guard>
+    {w.aftermath && <Guard works={[w.id]} prompt="观后回顾含结局剧透">
+      <div class="wd-body after-panel">
             <details id="after" class="wd-aftermath"><summary>观后回顾 · 含剧透</summary>
               {w.id==='avengers-doomsday' && <a class="explore-link" href={pageUrl("multiverse/?event=battleworld")}>查看结局时间线 ↗</a>}<p>剧情整理 · {w.title.split('（')[0]}{isSeries(w)?'（按全剧整理）':''}</p>
+              {w.id==='avengers-doomsday' && <p><a class="explore-link" href={pageUrl('recap/#recap-doomsday-secret-wars')}>从本片结局到《秘密战争》 · 复盘与推测 ↗</a></p>}
               {w.sources && <p>参考资料 {Object.entries(w.sources).map(([name,url])=><a class="explore-link" href={url}>{name} ↗ </a>)}</p>}
               {(w.aftermath.setup.length>0 || w.aftermath.payoff.length>0) && <div class="wd-aftermath__grid">
                 {w.aftermath.setup?.length > 0 && (
@@ -159,44 +192,23 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
                 </div>
               )}
             </details>
-          )}
-        </section>
-      )}
-
-      {(w.backgroundNote || w.relationsNote || w.timelineNote || w.crossUniverseNote) && <Guard prompt="跨作品背景与注解">
-      {(w.backgroundNote || w.relationsNote || w.timelineNote) && (
-        <section class="wd-section">
-          <h2>观众须知</h2>
-          {w.backgroundNote && <div><b>背景</b><p set:html={enrichText(cleanNote(w.backgroundNote))}></p></div>}
-          {w.relationsNote && <div><b>人物关系</b><p set:html={enrichText(cleanNote(w.relationsNote))}></p></div>}
-          {w.timelineNote && <div><b>时间线衔接</b><p set:html={enrichText(cleanNote(w.timelineNote))}></p></div>}
-        </section>
-      )}
-
-      {w.crossUniverseNote && (
-        <section class="wd-section">
-          <h2>跨宇宙注解 · 编辑解读</h2>
-          <p>{w.crossUniverseNote}</p>
-        </section>
-      )}
-      </Guard>}
-    </div>
-
+      </div>
+    </Guard>}
     <!-- 剧照 -->
     {w.stills?.length > 0 && (
-      <section class="wd-stills full-bleed">
+      <Guard works={[w.id]} prompt="剧照与宣传图已隐藏"><section class="wd-stills full-bleed">
         <div class="container-wide">
           <h2 class="wd-stills__title">{w.releaseStatus === "upcoming" ? "前瞻宣传图" : "剧照与宣传图"}</h2>
           <div class:list={['wd-stills__grid', `wd-stills__grid--${w.stills.length}`]}>
             {w.stills.map((src) => <img src={mediaUrl(src)} width="1280" height="720" decoding="async" alt={`${w.title} 剧照与宣传图`} loading="lazy" />)}
           </div>
         </div>
-      </section>
+      </section></Guard>
     )}
 
     <!-- 出场人物 -->
     {wCharacters.length > 0 && (
-      <section class="wd-cast">
+      <Guard works={[w.id]} prompt="出场人物已隐藏"><section class="wd-cast">
         <div class="container-wide">
           <h2 class="wd-cast__title">{w.id === "avengers-doomsday" ? "公开阵容" : "出场人物"} · {wCharacters.length}</h2>
           {w.id === "avengers-doomsday" && <a class="explore-link" href="https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters">查看 Disney+ 角色名单 ↗</a>}
@@ -209,17 +221,17 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
             ))}
             </div>
         </div>
-      </section>
+      </section></Guard>
     )}
 
     <!-- 经典台词 -->
     {w.verifiedQuotes?.length > 0 && (
-      <section class="wd-quotes" style={`--era-color:${eraColor};--era-soft:${eraSoft}`}>
+      <Guard works={[w.id]} prompt="台词已隐藏"><section class="wd-quotes" style={`--era-color:${eraColor};--era-soft:${eraSoft}`}>
         <div class="wd-quotes__inner">
           <span class="wd-quotes__label">台词出处</span>
           {w.verifiedQuotes.map((q) => <blockquote class="wd-quotes__quote">{q.text}<footer><a href={q.url}>{q.source} · {q.position} ↗</a></footer></blockquote>)}
         </div>
-      </section>
+      </section></Guard>
     )}
 
     <!-- 影评 -->
@@ -244,7 +256,6 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       </Guard>
     )}
 
-    </Guard>
     <!-- 底部导航 -->
     <nav class="wd-nav container-wide">
       {prev ? <a href={pageUrl(`works/${prev.id}`)}>← {prev.title.split('（')[0]}</a> : <span></span>}
@@ -394,4 +405,13 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
   .wd-state__text{display:block;color:var(--ink-soft);line-height:1.7;font-size:var(--fs-small)}
   @media (max-width:820px){.wd-story-role{padding:26px 20px}.wd-aftermath__grid{grid-template-columns:1fr}}
 
+  :global(html[data-safe]) .wd-hero:has(img:not([data-clear])){min-height:0}
+  :global(html[data-safe]) .wd-hero:has(img:not([data-clear])) .wd-hero__inner{padding-block:32px 18px}
+  .wd-body#before{gap:10px;padding-block:22px 6px}
+  #before .explore-link{margin:0;align-self:flex-start}
+  #before p{color:var(--ink-soft)}
+  .wd-body.after-panel{padding-block:0 28px}
+  .after-panel #after{margin-top:0;scroll-margin-top:90px}
+  .after-panel #after[open]{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px}
+  .after-panel summary{font-weight:650}
 </style>

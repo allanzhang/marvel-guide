@@ -1473,55 +1473,58 @@
         },
         {
           "id": "recap-doomsday-secret-wars",
-          "title": "毁灭之日，三个宇宙的交点",
+          "title": "毁灭之日，从三个宇宙到斗界",
           "status": "core",
-          "oneLine": "当三个宇宙同时陷入危机，复仇者、神奇四侠和 X 战警必须联手，面对试图改写秩序的毁灭博士。",
-          "timelineNote": "复联 5 · 观前背景",
+          "oneLine": "英雄们没能阻止杜姆重塑现实。在他统治的斗界，大多数人甚至不记得自己失去了什么。",
+          "timelineNote": "复联 5 · 观后复盘",
           "body": [
-            "史蒂夫把盾牌交给山姆后，山姆在《猎鹰与冬兵》中决定如何担当美国队长。另一边，叶莲娜、巴基等人在《雷霆特攻队》中救下鲍勃，却被瓦伦蒂娜当众冠以「新复仇者」的名号。",
-            "再看神奇四侠。他们有自己的地球、家人和历史。对里德和苏来说，那个世界才是家。把这个视角带回《毁灭之日》，就能理解为什么面对同一场危机，英雄们未必会做出同一个选择。",
-            "变种人一线可以从 X 教授与万磁王看起。两人都希望保护同胞，却对如何与普通人共存有不同答案。旧作有助于理解这种分歧，不能据此认定每个版本的经历完全相同。"
+            "面对宇宙碰撞，三方英雄试图保住各自的家园。杜姆最终将现实改造成一个由他支配的世界。",
+            "里德把杜姆奉为救世主。史蒂夫却记得原来的世界，被迫以「游牧者」的身份战斗。两人的处境让我们看见，杜姆改变的还有人们理解历史的方式。",
+            "尾声出现了一位来自其他现实的托尼。这个身份和杜姆要分开理解。"
           ],
           "turningPoints": [
-            "山姆接过盾牌，新一代英雄开始组队。",
-            "来自不同世界的英雄共同面对毁灭博士。"
+            "杜姆建立斗界。",
+            "史蒂夫保留记忆，另一个现实的托尼出现。"
           ],
           "characterChanges": [
             {
-              "id": "sam-wilson",
-              "summary": "从猎鹰到美国队长，山姆要为自己的判断负责。"
-            },
-            {
               "id": "victor-von-doom",
-              "summary": "杜姆试图重新定义秩序。"
+              "summary": "掌控新现实。"
             },
             {
-              "id": "bob-reynolds",
-              "summary": "哨兵与虚无是鲍勃的两面，伙伴们帮助他从痛苦中回来。"
+              "id": "reed-richards",
+              "summary": "在新秩序中效忠杜姆。"
             },
             {
-              "id": "charles-xavier",
-              "summary": "X 战警的导师，与万磁王长期争论变种人的出路。"
+              "id": "steve-rogers",
+              "summary": "保留旧世界的记忆。"
             }
           ],
           "conceptThreads": [
             {
               "id": "multiverse",
-              "summary": "不同宇宙各有历史，彼此相遇并不抹去各自的过去。"
+              "summary": "多个现实被改写成一个世界，原有历史被遮蔽。"
             }
           ],
           "relatedWorks": {
             "core": [
               "avengers-doomsday"
             ],
-            "supplementary": [
-              "falcon-winter-soldier",
-              "thunderbolts",
-              "fantastic-four-1",
-              "deadpool-3"
-            ]
+            "supplementary": []
           },
-          "extendedNotes": []
+          "extendedNotes": [
+            {
+              "title": "通往《秘密战争》 · 编辑推测",
+              "body": [
+                "谁能恢复旧世界的记忆？这可能决定下一次反抗从哪里开始。续作的解决方式仍待确认。"
+              ]
+            }
+          ],
+          "sources": {
+            "Radio Times": "https://www.radiotimes.com/movies/scifi/avengers-doomsday-ending-explained-spoilers",
+            "Nerdist": "https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/",
+            "迪士尼官方资料": "https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/"
+          }
         },
         {
           "id": "recap-secret-wars",

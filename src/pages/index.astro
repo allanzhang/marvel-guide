@@ -15,7 +15,7 @@ const picks = [
 const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','sue-storm','bucky-barnes'];
 const catalog=Object.values(workById).filter(w=>w.releaseStatus!=='upcoming').map(w=>({
   id:w.id,title:w.title.split('（')[0],poster:posterUrl(w.id),href:pageUrl('works/'+w.id),
-  cast:w.characters,core:w.watchPriority==='must-watch',deps:(rules[w.id]||[]).join(' ').split(' ').filter(Boolean)
+  cast:w.characters,core:w.watchPriority==='must-watch',deps:(rules[w.id]?.[0]||'').split(' ').filter(Boolean)
 }));
 const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:characterLabel(c),portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id)}]));
 ---
@@ -25,14 +25,14 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
     {features.map(([id,series,name,description,action,url,detail],i)=>(
       <article hidden={i!==0}>
         <img class="only-safe art" loading="lazy" src={posterUrl(id)} alt=""/>
-        <img data-guard={id} src={workBackdropUrl(id)} fetchpriority={i===0?'high':'low'} alt="" />
+        <img data-guard={id} loading={i===0?"eager":"lazy"} src={workBackdropUrl(id)} fetchpriority={i===0?'high':'low'} alt="" />
         <div class="copy container-wide">
           <p class="franchise">{series}</p>
           <h1>{name}</h1>
           <p class="synopsis only-safe">防剧透已开启，按你的观影进度探索漫威。</p>
           <p class="synopsis spoiling">{description}</p>
           <div class="actions">
-            <a href={pageUrl(url)}><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>{action}</a>
+            <a href={pageUrl(url)} data-plan={i===0?pageUrl(url):undefined}><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>{action}</span></a>
             <a href={pageUrl('works/'+id)}>{detail}</a>
           </div>
         </div>
@@ -43,17 +43,26 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
       {features.map(([id,series],i)=><button aria-label={series} aria-pressed={i===0?'true':'false'}>{['毁灭之日','终局之战','洛基'][i]}</button>)}
     </div>
   </section>
-  <div class="shelves container-wide" data-works={JSON.stringify(catalog)} data-faces={JSON.stringify(faces)} data-picks={JSON.stringify(picks.map(p=>p[0]))}>
+  <div class="shelves container-wide" data-works={JSON.stringify(catalog)} data-faces={JSON.stringify(faces)}>
     <div class="home-atlas"><Explore /></div>
+    <section id="post-film" hidden>
+      <header><h2>看完《毁灭之日》</h2></header>
+      <div class="follow">
+        <a href={pageUrl('works/avengers-doomsday/#after')}>结局解读 ↗</a>
+        <a href={pageUrl('multiverse/?event=battleworld')}>追溯时间线 ↗</a>
+        <a href={pageUrl('recap/#recap-doomsday-secret-wars')}>通往《秘密战争》 ↗</a>
+      </div>
+    </section>
     <section>
       <header><h2 id="pick-title">复联 5 补课片单</h2><div class="tools">
         <button aria-label="上一组作品" data-step="-1">‹</button>
         <button aria-label="下一组作品" data-step="1">›</button>
         <a href={pageUrl('works')}>全部作品 ↗</a>
       </div></header>
+      <a id="topic" hidden href={pageUrl('plan/?target=avengers-doomsday')}>单独规划复联 5 补课路线 ↗</a>
       <div class="rail">
         {picks.map(([id,note])=><a href={pageUrl('works/'+id)}>
-          <img src={posterUrl(id)} alt="" width="300" height="450" />
+          <img data-later={posterUrl(id)} alt="" width="300" height="450" />
           <h3>{workById[id].title.split('（')[0]}</h3><p data-guard={id}>{note}</p>
         </a>)}
       </div>
@@ -66,7 +75,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
       <header><h2 id="cast-title">关键人物</h2><a href={pageUrl('characters')}>人物墙 ↗</a></header>
       <div class="rail people">
         {people.map(id=><a href={pageUrl('characters/'+id)}>
-          <img src={portraitUrl(id)} loading="lazy" alt=""/>
+          <img data-later={portraitUrl(id)} loading="lazy" alt=""/>
           <h3>{(charById[id].alias||charById[id].name).split('（')[0]}</h3>
         </a>)}
       </div>
@@ -75,7 +84,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
       <header><h2>按篇章回顾主线</h2><a href={pageUrl('timeline')}>完整时间线 ↗</a></header>
       <div class="chapters">
         {sortedEras.map(era=><a href={pageUrl('recap#era-'+era.id)}>
-          <img class="spoiling" src={mediaUrl(era.backdropUrl)} alt="" loading="lazy"/>
+          <img class="spoiling" data-later={mediaUrl(era.backdropUrl)} alt="" loading="lazy"/>
           <span>{era.years}</span><h3>{era.name.split('（')[0]}</h3>
         </a>)}
       </div>
@@ -104,56 +113,83 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
   type Film={id:string;title:string;href:string;poster:string;deps:string[];cast:string[];core:boolean};
   const works:Film[]=JSON.parse(shelves.works!);
   const faces=JSON.parse(shelves.faces!);
-  const picks:string[]=JSON.parse(shelves.picks!);
+
   const cast=document.querySelector<HTMLElement>('.people')!;
   const originalFilms=[...rail.children],originalPeople=[...cast.children];
   const heading=document.getElementById('pick-title')!;
   const peopleHeading=document.getElementById('cast-title')!;
+  // 横向片单也会被浏览器的原生懒加载提前下载，按实际可见区域加载。
+  const media=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      const img=entry.target as HTMLImageElement;
+      img.src=img.dataset.later!;
+      media.unobserve(img);
+    }
+  },{rootMargin:'160px 100px'});
   function personalize(){
+    media.disconnect();
     const seen=new Set(works.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
     const later=new Set(works.filter(w=>readWatch(w.id)==='later').map(w=>w.id));
     const active=seen.size+later.size>0;
     const remaining=works.filter(w=>!seen.has(w.id));
+    const post=seen.has('avengers-doomsday');
+    const action=document.querySelector<HTMLAnchorElement>('.marquee [data-plan]')!;
+    action.href=post?document.querySelector<HTMLAnchorElement>('#post-film a')!.href:action.dataset.plan!;
+    action.querySelector('span')!.textContent=post?'观后回顾':'智能补课';
+    document.getElementById('post-film')!.hidden=!post;
+    document.getElementById('topic')!.hidden=!active||post;
+    const eligible=remaining.filter(w=>later.has(w.id)||w.deps.every(d=>seen.has(d)));
     const score=(w:Film)=>Number(later.has(w.id))*100+
-      Number(!seen.has('avengers-doomsday')&&picks.includes(w.id))*30+
-      w.deps.filter(d=>seen.has(d)).length*4+Number(w.core)*2;
-    const films=(remaining.length?remaining:works.filter(w=>w.core)).sort((a,b)=>score(b)-score(a)).slice(0,8);
-    heading.textContent=!active?'复联 5 补课片单':remaining.length?'接下来可以看':'重温主线';
+      Number(w.deps.length>0)*20+Number(w.core)*2;
+    const films=(remaining.length?eligible:works.filter(w=>w.core)).sort((a,b)=>score(b)-score(a)).slice(0,8);
+    heading.textContent=!active?'复联 5 补课片单':!remaining.length?'重温主线':post&&!films.some(w=>w.deps.length||later.has(w.id))?'从头补看其他系列':'继续追看';
     peopleHeading.textContent=active?'片单相关人物':'关键人物';
     if(!active){
       rail.replaceChildren(...originalFilms);cast.replaceChildren(...originalPeople);
     }else{
       rail.replaceChildren(...films.map(w=>{
         const a=originalFilms[0].cloneNode(true) as HTMLAnchorElement;
-        a.href=w.href;a.querySelector('img')!.src=w.poster;
+        a.href=w.href;a.querySelector('img')!.removeAttribute('src');a.querySelector('img')!.dataset.later=w.poster;
         a.querySelector('h3')!.textContent=w.title;
         const note=a.querySelector('p')!;
         note.removeAttribute('data-guard');note.removeAttribute('data-clear');
-        note.textContent=later.has(w.id)?'我的想看':!remaining.length?'已看 · 重温':w.deps.some(d=>seen.has(d))?'衔接已看作品':picks.includes(w.id)?'复联 5 补课':'主线推荐';
+        note.textContent=later.has(w.id)?'我的想看':!remaining.length?'已看 · 重温':w.deps.length?'接续《'+works.find(f=>f.id===w.deps[0])!.title+'》':'系列起点';
         return a;
       }));
       const ids=[...new Set(films.flatMap(w=>w.cast.slice(0,2)).concat(films.flatMap(w=>w.cast)))].slice(0,7);
       cast.replaceChildren(...ids.map(id=>{
         const person=faces[id],a=originalPeople[0].cloneNode(true) as HTMLAnchorElement;
-        a.href=person.href;a.querySelector('img')!.src=person.portrait;
+        a.href=person.href;a.querySelector('img')!.removeAttribute('src');a.querySelector('img')!.dataset.later=person.portrait;
         a.querySelector('h3')!.textContent=person.title;
         return a;
       }));
     }
+    document.querySelectorAll<HTMLImageElement>('img[data-later]').forEach(img=>{
+      if(img.getAttribute('src')!==img.dataset.later)media.observe(img);
+    });
     rail.scrollLeft=0;updateArrows();
   }
   window.addEventListener('pageshow',personalize);
   window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('marvel-guide:watch:'))personalize()});
   personalize();
-  const slides=document.querySelectorAll<HTMLElement>('.marquee article');
+  const slides=Array.from(document.querySelectorAll<HTMLElement>('.marquee article'));
   const controls=document.querySelectorAll('.switches button');
   function change(i:number){
     if(i<0)i=slides.length-1;
     i%=slides.length;
     slides.forEach((s,j)=>s.hidden=i!==j);
+    slides[i].querySelectorAll('img').forEach(img=>{if(img.offsetWidth)img.loading='eager'});
     controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   }
   controls.forEach((button,i)=>{
+    // 有切换意图时才提前准备相邻专题的可见图片。
+    const prepare=()=>{
+      const image=slides[i].querySelector<HTMLImageElement>('img[data-guard]')!;
+      const safe=document.documentElement.hasAttribute('data-safe')&&!image.hasAttribute('data-clear');
+      (safe?slides[i].querySelector<HTMLImageElement>('img.art')!:image).loading='eager';
+    };
+    button.addEventListener('pointerenter',prepare);
+    button.addEventListener('focus',prepare);
     button.onclick=()=>change(i);
     button.onkeydown=e=>{
       if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
@@ -240,4 +276,11 @@ h3{font-size:clamp(16px,1.2vw,21px);line-height:1.45;margin:12px 0 4px}
  .more{grid-template-columns:1fr}.more a{padding:18px 0}
  .shelves section{margin-top:28px}header{margin-bottom:10px}
 }
+</style>
+
+<style>
+.follow{display:flex;gap:12px;flex-wrap:wrap}
+.follow a,#topic{color:var(--gold);font-size:14px}
+.follow a{border:1px solid var(--line);background:var(--panel);padding:12px 16px;border-radius:10px}
+#topic:not([hidden]){display:inline-block;margin-bottom:14px}
 </style>

@@ -79,13 +79,19 @@ if(entries.length){
   window.addEventListener('shieldchange',titles);
   select.onchange=()=>{if(select.value)location.hash=select.value};
   nav.append(select);
-  try{
-    const last=localStorage.getItem(bookmark)||sessionStorage.getItem(bookmark);
-    if(last&&entries.some(el=>el.id===last)){
-      const a=document.createElement('a');a.href='#'+last;a.textContent='上次读到';
+  function showBookmark(){
+    try{
+      const last=localStorage.getItem(bookmark)||sessionStorage.getItem(bookmark);
+      if(!last||!entries.some(el=>el.id===last))return;
+      const a=nav.querySelector('a')||document.createElement('a');
+      a.href='#'+last;
+      a.textContent='上次读到';
       nav.append(a);
-    }
-  }catch{}
+    }catch{}
+  }
+  showBookmark();
+  // 移除深链锚点可能只触发同页导航，页面脚本不会重新运行。
+  window.addEventListener('hashchange',()=>{if(!location.hash)showBookmark()});
   document.body.append(nav);
   let lastId='';
   remember();

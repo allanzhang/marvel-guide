@@ -92,6 +92,7 @@ const conceptThreads = event.conceptThreads.map((thread) => ({
     </section>
   )}
 
+  {event.sources && <p>资料来源　{Object.entries(event.sources).map(([name,url])=><a class="explore-link" href={url}>{name} ↗　</a>)}</p>}
   </Guard>
   <a class="recap-backtop" href="#recap-top">返回目录 ↑</a>
 </article>

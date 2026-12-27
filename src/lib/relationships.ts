@@ -1,8 +1,9 @@
+import {aliases,norm} from './search.mjs';
 import { protectedMode,unlocked } from './shield';
 import { network, shortestPath, categories } from './network.mjs';
 
 import {splitVersions,originals} from './versions.mjs';
-type Person = {world?:string;base?:string;variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
+type Person = {terms:string[];world?:string;base?:string;variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
 type Edge = {records:{from:string;type:string;text:string}[];works:Set<string>};
 const el = (id:string) => document.getElementById(id)!;
 const data = el('dataset').dataset;
@@ -208,7 +209,14 @@ function display(root:string, picked='', to='', filter='全部'){
   if(target.value){
     const caption=document.createElement('p');
     caption.textContent=route.length?'最短路径 · '+(route.length-1)+' 段关系，点击任一段查看依据':'当前收录的关系中找不到连接这两人的路径。';
-    tray.append(caption);
+    const compact = route.length>3;
+    const segments = document.createElement('details');
+    if(compact){
+      const summary=document.createElement('summary');
+      summary.textContent='最短路径 · '+(route.length-1)+' 段关系 · 查看依据';
+      segments.append(summary);
+      tray.append(segments);
+    }else tray.append(caption);
     if(!route.length){
       const chips=document.createElement('div');
       chips.className='chips';
@@ -238,7 +246,7 @@ function display(root:string, picked='', to='', filter='全部'){
       explanation.hidden=true;
       explanation.textContent=edge.records[0].text+' · '+[...edge.works].map(w=>works[w].label).join('、');
       btn.onclick=()=>{explanation.hidden=!explanation.hidden;btn.setAttribute('aria-expanded',String(!explanation.hidden))};
-      tray.append(btn);tray.append(explanation);
+      (compact?segments:tray).append(btn,explanation);
     });
   }
   select(neighbors.includes(picked)?picked:((neighbors.includes(route[1])&&route[1])||neighbors[0]||''));
@@ -249,8 +257,38 @@ function restore(){
   display(byId.has(from)?from:'tony-stark',params.get('with')||'',byId.has(to)?to:'',params.get('kind')||'全部');
 }
 kinds.forEach(b=>b.onclick=()=>{display(center.value,selected,'',b.dataset.kind);updateUrl()});
-center.onchange=()=>{display(center.value,'',target.value);updateUrl()};
-target.onchange=()=>{display(center.value,'',target.value);updateUrl()};
+function choose(){
+  display(center.value,'',target.value);updateUrl();
+  if(matchMedia('(max-width:900px)').matches && el('nodes').querySelector('a')!.getBoundingClientRect().bottom>innerHeight)
+    el('orbit').scrollIntoView({block:'center',behavior:'instant'});
+}
+center.onchange=target.onchange=choose;
+const picker=el('picker') as HTMLDialogElement;
+const query=picker.querySelector('input')!;
+function results(){
+  const term=norm(query.value);
+  const matches=people.filter(p=>!(p.base&&graph!==complete)&&
+    [p.id.replaceAll('-',' '),p.name,p.alias,p.label,p.world,...p.terms,...(aliases[p.base||p.id]||[])].some(s=>s&&norm(s).includes(term)));
+  const list=el('matches');
+  list.replaceChildren();
+  for(const p of matches){
+    const row=document.createElement('div'),name=document.createElement('span');
+    name.textContent=p.label+(p.world?' · '+p.world:'');
+    row.append(name);
+    for(const select of [center,target]){
+      const button=document.createElement('button');
+      button.textContent=select===center?'设为中心':'查找联系';
+      button.disabled=p.id===center.value;
+      button.onclick=()=>{select.value=p.id;picker.close();choose()};
+      row.append(button);
+    }
+    list.append(row);
+  }
+  if(!matches.length)list.textContent='没有匹配的人物，试试其他名字。';
+}
+query.oninput=results;
+el('lookup').onclick=()=>{query.value='';results();picker.showModal()};
+window.addEventListener('shieldchange',()=>picker.close());
 focusButton.onclick=()=>{display(selected,center.value);updateUrl()};
 el('reset').onclick=()=>{expanded.clear();display('tony-stark');updateUrl()};
 el('show-graph').onclick=()=>{preview=!preview;limitGraph();restore()};

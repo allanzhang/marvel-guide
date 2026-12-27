@@ -1,4 +1,5 @@
 ---
+import DoomBrief from '../components/DoomBrief.astro';
 import Base from '../layouts/Base.astro';
 import {movies,series,pageUrl,posterUrl} from '../lib/data.mjs';
 const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],type:w.type==='series'?'剧集':'电影',poster:posterUrl(w.id),href:pageUrl('works/'+w.id),future:w.releaseStatus==='upcoming'}));
@@ -12,8 +13,10 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       <label for="goal">我准备看</label>
       <select id="goal">{['电影','剧集'].map(type=><optgroup label={type}>{list.filter(w=>w.type===type).map(w=><option value={w.id}>{w.title}{w.future?'（前瞻）':''}</option>)}</optgroup>)}</select>
       <div class="cover"><img id="poster" alt="" width="120" height="180"/><div><small id="status"></small><h2 id="chosen"></h2><a id="go">查看目标作品 ↗</a></div></div>
+      <div id="quick"><DoomBrief /></div>
+      <small>各档完整观影时长 · 未扣除已看</small>
       <div id="modes">
-        {['精简','推荐','完整'].map((s,i)=><button data-mode={['short','standard','full'][i]}>{s}</button>)}
+        {['精简','推荐','完整'].map((s,i)=><button data-mode={['short','standard','full'][i]}>{s}<span></span></button>)}
       </div>
       <details id="preferences">
         <summary>可用时间、只看电影与重温</summary>
@@ -39,7 +42,9 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       <h2>接下来怎么看</h2>
       <p id="duration" role="status"></p>
       <details id="deferred"><summary></summary><div></div></details>
-      <p id="empty"></p>
+      <p id="empty" role="status"></p>
+      <button id="next-session" hidden>安排下一次</button>
+      <button id="relax" hidden>清除时间和类型限制</button>
       <ol id="queue"></ol>
       <details id="done"><summary></summary><ol></ol></details>
       <p id="problem" role="alert"></p>
@@ -63,7 +68,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
   const done=get('done') as HTMLDetailsElement;
   const progress=get('progress') as HTMLProgressElement;
   const instructions=new Map([
-    ['short','只看最直接的核心前作，适合快速接上主线。'],
+    ['short','只选核心前作，剧集按整部计时。'],
     ['standard','加入与人物、设定相关的前作，兼顾背景和篇幅。'],
     ['full','沿推荐清单继续追溯前作。总数固定，进度含已看与可略过的前作。']
   ]);
@@ -124,9 +129,16 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
   document.querySelectorAll<HTMLButtonElement>('[data-limit]').forEach(btn=>btn.onclick=()=>{budget.value=btn.dataset.limit!;preferences()});
   get('restart').onclick=()=>{spent.clear();completed.clear();draw()};
   get('clear-prefs').onclick=()=>{budget.value='';films.checked=false;memory.value='clear';review.clear();preferences()};
+  get('next-session').onclick=()=>{spent.clear();completed.clear();get('preferences').setAttribute('open','');draw();budget.focus()};
+  get('relax').onclick=()=>{budget.value='';films.checked=false;preferences()};
   function draw(){
     const target=works.get(goal.value)!;
     const seen=new Set(all.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
+    get('quick').hidden=target.id!=='avengers-doomsday';
+    for(const button of modes){
+      const total=plan(rules,target.id,button.dataset.mode,new Set()).reduce((n,s)=>n+minutes[s.id],0);
+      button.querySelector('span')!.textContent=total?durationLabel(total).replaceAll(' ',''):'无需补课';
+    }
     const steps=plan(rules,target.id,mode,seen);
     const pending=steps.filter(s=>!s.seen);
     const baseline=plan(rules,target.id,mode,new Set());
@@ -181,7 +193,14 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     }
     get('duration').textContent='本次 '+queue.length+' 部 · 约 '+durationLabel(duration)+(films.checked?' · 仅电影':'')+(limit===Infinity?'':' · 看完还余 '+durationLabel(remaining-duration));
     if(limit!==Infinity && used>0)get('duration').textContent+=' · 已用 '+durationLabel(used);
-    if(queue.length)get('empty').textContent='';
+    const complete=!queue.length&&used>0;
+    get('next-session').hidden=!complete||!reasons.size;
+    get('relax').hidden=!!queue.length||!reasons.size;
+    if(complete){
+      get('duration').textContent='本次已完成 '+(spent.size+completed.size)+' 部 · 已用 '+durationLabel(used);
+      get('empty').textContent=pending.length?'全路线还剩 '+pending.length+' 部，可安排下次观看。':'本档前作已补完，可以看目标作品了。';
+    }
+    else if(queue.length)get('empty').textContent='';
     else if(reasons.size)get('empty').textContent='当前条件下没有能安排的完整作品。可增加时间、取消筛选或展开未安排的作品读导读。';
     get('queue').replaceChildren();
     done.hidden=!finished;
@@ -271,7 +290,10 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
 .planner h2{text-wrap:balance;font-size:clamp(20px,2vw,26px);line-height:1.35;margin:4px 0 10px}
 .planner small,.planner aside a,.planner a:hover,.planner summary{font-size:14px;color:var(--gold)}
 .planner #modes{display:flex;margin:16px 0 10px;gap:6px}
-.planner #modes button{flex:1}
+.planner #modes button{flex:1;min-width:0;padding:10px 2px}
+.planner #modes span{display:block;font-size:12px;font-weight:400;margin-top:4px}
+.planner #next-session,.planner #relax{margin:10px 4px 0 0}
+.planner #next-session{color:var(--gold)}
 .planner button:hover{border-color:var(--gold)}
 .planner button[aria-pressed=true]{background:var(--gold);color:#16191e;font-weight:700}
 .planner #count{color:white;margin-top:24px}
@@ -293,5 +315,13 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
  .planner li strong{font-size:16px}
  .planner li p,.planner li button{font-size:13px}
  .planner li button{padding:9px}
+}
+@media(max-width:600px){
+ .planner #quick details{padding:0;margin:6px 0}
+ .planner #quick summary,.planner #preferences summary{padding:6px 0}
+ .planner #modes{margin:6px 0}
+ .planner #count{margin-top:8px}
+ .planner progress{margin:8px 0}
+ .planner .cover{margin:8px 0}
 }
 </style>

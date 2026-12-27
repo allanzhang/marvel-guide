@@ -55,6 +55,7 @@ const assert=require('node:assert/strict');
       assert.equal(await p.locator('#fans section').count(),2);
       await p.selectOption('#target','gambit');
       assert((await p.locator('#pathway button').count())>1);
+      if(await p.isVisible('#pathway summary'))await p.click('#pathway summary');
       await p.locator('#pathway button').first().click();
       assert(await p.isVisible('#pathway button+p'));
       if(width===1440)await shot('P1-跨人物路径');
@@ -77,7 +78,7 @@ const assert=require('node:assert/strict');
         await p.waitForFunction(()=>window.scrollY>150);
         await p.waitForFunction(()=>sessionStorage.getItem('marvel-guide:position:'+location.pathname)===location.hash.slice(1));
         await go(path);
-        assert(await p.isVisible('#locator a'));
+        await p.locator('#locator a').waitFor({state:'visible'});
       }
       console.log(width,'experience passed');
     }

@@ -39,7 +39,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
         >
           <!-- 篇章头图（全宽） -->
           <div class="era-hero full-bleed">
-            {era.backdropUrl && <img class="era-hero__bg spoiling" src={mediaUrl(era.backdropUrl)} alt="" aria-hidden="true" />}
+            {era.backdropUrl && <img class="era-hero__bg spoiling" loading={era===sortedEras[0]?"eager":"lazy"} fetchpriority={era===sortedEras[0]?"high":"low"} src={mediaUrl(era.backdropUrl)} alt="" aria-hidden="true" />}
             <div class="era-hero__shade"></div>
             <span class="era-hero__year-bg" aria-hidden="true">{era.startYear < 0 ? '远古' : Math.abs(era.startYear)}</span>
             <div class="era-hero__inner">
@@ -68,7 +68,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
                 <!-- 大事件全宽特别条目 -->
                 <article class="entry entry--major" id={m.id}>
                   <div data-guard={m.id} class="entry--major__media">
-                    <img class="entry--major__img" src={workBackdropUrl(m.id)} alt={m.title} />
+                    <img class="entry--major__img" loading="lazy" decoding="async" width="1280" height="720" src={workBackdropUrl(m.id)} alt={m.title} />
                     <div class="entry--major__veil"></div>
                   </div>
                   <div class="entry--major__body">
@@ -122,7 +122,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
                 <!-- 常规条目（左右交替） -->
                 <article class="entry" id={m.id} class:list={[{ 'entry--flip': i % 2 === 1 }]}>
                   <div class="entry__media">
-                    <img src={posterUrl(m.id)} alt={m.title} />
+                    <img loading="lazy" decoding="async" width="300" height="450" src={posterUrl(m.id)} alt={m.title} />
                   </div>
                   <div class="entry__body">
                     <span class="entry__year">{m.yearLabel}</span>
@@ -528,7 +528,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
     box-shadow: var(--shadow);
   }
   .entry--major__media { position: relative; overflow: hidden; }
-  .entry--major__img { width: 100%; max-height: 640px; object-fit: cover; object-position: center 30%; display: block; }
+  .entry--major__img { width: 100%; height:auto; max-height: 640px; object-fit: cover; object-position: center 30%; display: block; }
   .entry--major__veil {
     position: absolute;
     inset: 0;

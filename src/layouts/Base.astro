@@ -5,7 +5,6 @@ import '../styles/guide.css';
 import Search from '../components/Search.astro';
 const { title = '漫威电影世界图鉴', description = '把看过的 MCU 重新串起来：主线复盘、剧情时序、作品图鉴、人物弧线与概念解释。' } = Astro.props;
 const path = Astro.url.pathname;
-const SITE = import.meta.env.SITE || 'https://example.com';
 const BASE = import.meta.env.BASE_URL || '/';
 // canonical 用 origin（纯域名）+ pathname（Astro 已含 base），避免双 base
 const canonical = `${Astro.url.origin}${path === '/' ? '/' : path}`;
@@ -36,6 +35,7 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
   <meta name="description" content={description} />
   <meta name="theme-color" content="#b02a1e" />
   <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
+  <link rel="sitemap" type="application/xml" href={Astro.url.origin+BASE+"sitemap.xml"} />
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="漫威电影世界图鉴" />

@@ -2,7 +2,7 @@
 import { readdirSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SITE = process.env.SITE_URL || 'https://example.com';
+import {site as SITE,base} from '../site.mjs';
 const DIST = `${process.cwd()}/dist`;
 const urls = [];
 
@@ -28,3 +28,7 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 `;
 writeFileSync(`${process.cwd()}/dist/sitemap.xml`, xml);
 console.log(`sitemap.xml 已生成（dist/）：${urls.length} 个 URL`);
+
+const robots = ['User-agent: *','Allow: /','Disallow: '+base+'posters/',
+  'Disallow: '+base+'portraits/','','Sitemap: '+SITE+'/sitemap.xml',''].join('\n');
+writeFileSync(join(DIST,'robots.txt'),robots);

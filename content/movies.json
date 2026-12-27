@@ -3136,24 +3136,33 @@
       "setup": [],
       "payoff": [
         {
-          "text": "宇宙碰撞接连发生，英雄没能阻止杜姆重塑现实。",
+          "text": "杜姆重塑现实，建立由他统治的斗界。大多数人失去了旧世界的记忆，里德甚至把杜姆当作救世主。",
+          "works": []
+        },
+        {
+          "text": "史蒂夫仍记得过去，却被迫以「游牧者」的身份在斗界战斗。尾声出现的托尼来自另一个现实。",
           "works": []
         }
       ],
       "characterStates": [
         {
           "id": "victor-von-doom",
-          "state": "在重塑后的斗界居于统治地位。尾声中的另一位托尼来自不同现实。"
+          "state": "统治斗界，改写了许多人的记忆和身份。"
         },
         {
           "id": "reed-richards",
           "state": "在斗界的新秩序中，里德和家人效忠杜姆。"
+        },
+        {
+          "id": "steve-rogers",
+          "state": "保留记忆，在斗界被迫战斗。"
         }
       ]
     },
     "sources": {
       "Radio Times": "https://www.radiotimes.com/movies/scifi/avengers-doomsday-ending-explained-spoilers",
-      "Nerdist": "https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/"
+      "Nerdist": "https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/",
+      "迪士尼官方资料": "https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/"
     },
     "unverifiedQuotes": []
   },

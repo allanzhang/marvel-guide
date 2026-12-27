@@ -273,14 +273,14 @@
       "id": "original-avengers-return",
       "category": "人物去向",
       "question": "史蒂夫、托尼、娜塔莎这些初代复仇者之后还会不会回归？",
-      "shortAnswer": "托尼和娜塔莎在终局中已明确牺牲；史蒂夫的主宇宙故事已结束，但变体、闪回或其他宇宙形式仍有理论空间。",
+      "shortAnswer": "史蒂夫已在《毁灭之日》出场。片尾出现的托尼来自另一个现实，主线托尼和娜塔莎在《终局之战》中的结局没有因此改写。",
       "answer": [
         "托尼打响指牺牲、娜塔莎在沃米尔牺牲，这两个结局在主宇宙中非常明确。史蒂夫选择回到过去生活，并把盾牌交给山姆。",
-        "多元宇宙当然允许变体或其他宇宙版本出现，但把这些当成主线回归会削弱终局的牺牲重量，需要谨慎看待未上映信息。"
+        "史蒂夫在斗界仍然记得过去。杜姆和尾声的托尼是不同角色，即使由同一位演员出演，也不能据此推断两人身份相同。谁会在续作中重聚仍待确认。"
       ],
       "relatedWorks": [
         "endgame",
-        "falcon-winter-soldier"
+        "avengers-doomsday"
       ],
       "relatedCharacters": [
         "tony-stark",
@@ -290,7 +290,12 @@
       ],
       "relatedConcepts": [
         "multiverse"
-      ]
+      ],
+      "sources": {
+        "Radio Times": "https://www.radiotimes.com/movies/scifi/avengers-doomsday-ending-explained-spoilers",
+        "Nerdist": "https://nerdist.com/article/avengers-doomsday-ending-explained-marvel-cinematic-universe/",
+        "迪士尼官方资料": "https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/"
+      }
     },
     {
       "id": "deadpool-mutants-mcu",

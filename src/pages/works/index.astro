@@ -15,9 +15,11 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
       <p class="wks-hero__desc">按剧情时序浏览，或筛选你的想看和已看片单。</p>
     </div>
   </section>
-  <div class="container-wide"><a class="explore-link" href={pageUrl("plan/")}>生成智能补课路线 ↗</a></div>
-  <div class="container-wide"><PriorityGuide /></div>
-  <FilterBar filters={[['watch','我的片单',[['later','想看'],['seen','看过'],['none','未标记']]],['type','全部类型',[['movie','电影'],['series','剧集']]],['priority','观看优先级',priorityChoices],['era','全部篇章',sortedEras.map(e=>[e.id,e.name])]]} />
+  <div class="container-wide wks-links">
+    <a class="explore-link" href={pageUrl("plan/")}>生成智能补课路线 ↗</a>
+    <PriorityGuide />
+  </div>
+  <FilterBar compact filters={[['watch','我的片单',[['later','想看'],['seen','看过'],['none','未标记']]],['type','全部类型',[['movie','电影'],['series','剧集']]],['priority','观看优先级',priorityChoices],['era','全部篇章',sortedEras.map(e=>[e.id,e.name])]]} />
 
   {sortedEras.map((era) => {
     const works = entriesOf(era.id);
@@ -26,7 +28,7 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
         <div class="wks-era__head container-wide">
           <span class="wks-era__num">{String(sortedEras.indexOf(era) + 1).padStart(2, '0')}</span>
           <div>
-            <h2>{era.name}</h2>
+            <h2>{era.name.split('（')[0]}</h2>
             <p class="spoiling">{era.coreGoal}</p>
           </div>
         </div>
@@ -55,24 +57,27 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
 </Base>
 
 <style>
+  .wks-links{display:flex;gap:0 22px;align-items:center;flex-wrap:wrap}
+  .wks-links .explore-link{font-size:14px;margin-block:6px}
+  .wks-links :global(.priority-guide){margin-block:6px}
   .wks-hero {
     background:
       radial-gradient(80% 80% at 80% 10%, rgba(176,42,30,.25), transparent 55%),
       linear-gradient(160deg, #121316 0%, #1b1c1f 60%, #20212a 100%);
     color: #fff;
-    padding: 80px 0 72px;
+    padding: 22px 0 14px;
   }
   .wks-hero__inner { padding: 0 48px; }
   .wks-hero__kicker { color: rgba(255,255,255,.65); font-size: var(--fs-tiny); letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
-  .wks-hero__title { font-size: clamp(42px, 6vw, 80px); line-height: 1.05; margin: 14px 0 18px; }
-  .wks-hero__desc { max-width: 640px; color: rgba(255,255,255,.8); font-size: 19px; line-height: 1.8; }
+  .wks-hero__title { font-size: clamp(30px, 4vw, 50px); line-height: 1.1; margin: 5px 0; }
+  .wks-hero__desc { max-width: 640px; color: rgba(255,255,255,.8); font-size: 14px; line-height: 1.5; }
 
-  .wks-era { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  .wks-era__head { display: flex; align-items: flex-start; gap: 18px; padding: 0 48px 28px; }
+  .wks-era { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .wks-era__head { display: flex; align-items: flex-start; gap: 18px; padding: 0 48px 14px; }
   .watch-label:not(:empty){float:right;color:var(--gold);font-size:13px}
   .wks-era__num { white-space:nowrap;flex:none; font-family: var(--font-serif); font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; }
-  .wks-era__head h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 6px; }
-  .wks-era__head p { color: var(--ink-soft); max-width: 680px; }
+  .wks-era__head h2 { font-size: clamp(19px, 2.5vw, 29px); margin-bottom: 6px; }
+  .wks-era__head p { font-size:14px; color: var(--ink-soft); max-width: 680px; }
 
   .wks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 0 48px; }
   .wks-card {
@@ -102,6 +107,11 @@ const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
 
   @media (max-width: 820px) {
     .wks-hero__inner, .wks-era__head, .wks-grid { padding-left: 20px; padding-right: 20px; }
-    .wks-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .wks-grid { grid-template-columns: repeat(auto-fill, minmax(min(130px,46%), 1fr)); gap: 12px; }
+    .wks-hero__desc{display:none}
+    .wks-card__body{padding:8px 10px 12px}
+    .wks-era__head{gap:10px}
+    .wks-era__head p{line-height:1.5}
+    .wks-era__num{font-size:23px}
   }
 </style>

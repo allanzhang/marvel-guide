@@ -56,6 +56,7 @@ for (const q of faq.questions) byCategory.get(q.category)?.push(q);
                 <p class="faq-card__short" set:html={softenText(q.shortAnswer)}></p>
                 <details class="faq-card__answer"><summary>展开详解</summary>
                   {q.answer.map((p) => <p set:html={softenText(p)}></p>)}
+  {q.sources && <p>资料来源　{Object.entries(q.sources).map(([name,url])=><a class="explore-link" href={url}>{name} ↗　</a>)}</p>}
                 </details>
                 {(works.length || chars.length || concepts.length) && (
                   <div class="faq-links">

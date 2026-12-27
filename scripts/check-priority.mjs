@@ -11,6 +11,11 @@ for (const [q, path] of Object.entries({
   'X战警':'concepts/mutants','时间线':'timeline','奇异博士2':'works/doctor-strange-2'
 })) assert(search(pool,q)[0]?.href.replace(/\/$/,'').endsWith('/'+path), q);
 
+for(const [term,fragment] of Object.entries({
+  '斗界':'event=battleworld','Battleworld':'event=battleworld','地球838':'event=838','复联5结局':'/#after'
+})) assert(search(pool,term).some(hit=>hit.href.includes(fragment)),term);
+for(const row of pool.filter(r=>['事件','人物版本'].includes(r.kind)))assert(row.safeLabel&&row.requires?.length,row.href);
+
 const index = rows => Object.fromEntries(rows.map(x=>[x.id,x]));
 const works = index([...read('content/movies.json'),...read('content/series.json')]);
 const people = index(read('content/characters.json'));

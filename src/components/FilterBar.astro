@@ -1,11 +1,12 @@
 ---
-const { filters } = Astro.props;
+const { filters,compact=false } = Astro.props;
 ---
 <form class="filter-bar container-wide" hidden>
-  {filters.map(([key,label,items])=><select name={key} aria-label={label}>
+  {filters.map(([key,label,items],i)=><select data-advanced={compact&&i>=2?'yes':undefined} name={key} aria-label={label}>
     <option value="">{label}</option>
     {items.map(([id,name])=><option value={id}>{name.split('（')[0]}</option>)}
   </select>)}
+  {compact && <button type="button" id="more-filters" aria-expanded="false">更多筛选</button>}
   <button type="reset">重置</button>
   <output aria-live="polite"></output>
 </form>
@@ -14,7 +15,20 @@ const { filters } = Astro.props;
   const form=document.querySelector<HTMLFormElement>('.filter-bar')!;
   form.hidden=false;
   const fields=Array.from(form.querySelectorAll('select'));
+  const more=form.querySelector<HTMLButtonElement>('#more-filters');
+  function advanced(){
+    if(!more)return;
+    const open=more.getAttribute('aria-expanded')==='true';
+    const selected:string[]=[];
+    for(const f of fields.filter(f=>f.dataset.advanced)){
+      f.hidden=!open;
+      if(f.value)selected.push(f.selectedOptions[0].text);
+    }
+    more.textContent=open?'收起筛选':selected.join(' · ')||'更多筛选';
+  }
+  if(more)more.onclick=()=>{more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'));advanced()};
   function apply(){
+    advanced();
     let count=0;
     document.querySelectorAll<HTMLElement>('[data-section]').forEach(group=>{
       let any=false;
@@ -56,9 +70,14 @@ const { filters } = Astro.props;
   load();
 </script>
 <style>
-.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;margin-bottom:10px}
+.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;margin-bottom:6px}
 select,button{background:var(--panel);border:1px solid #374154;border-radius:8px;padding:11px 15px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px;max-width:100%}
 button{background:transparent}
 output{font-size:14px;color:var(--ink-soft);margin-left:auto}
 @media(max-width:600px){select,button{font-size:14px;padding:8px;flex:1 1 42%}output{margin-left:0}}
+@media(max-width:600px){
+.filter-bar:has(#more-filters){gap:6px}
+.filter-bar:has(#more-filters) button{flex:0 1 auto;min-height:38px}
+.filter-bar:has(#more-filters) output{margin-left:auto}
+}
 </style>
