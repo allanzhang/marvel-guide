@@ -31,6 +31,15 @@ for(const w of works){
     add('stills/still-'+id+'-'+(k+1),path,'w1280');
   });
 }
+const art=manifest.illustrations;
+const expected=[...read('concepts'),...read('eras')].map(item=>item.id);
+assert.deepEqual(Object.keys(art).sort(),expected.sort(),'每个概念和篇章需要独立配图');
+const sources=new Set(images.map(item=>item.path));
+for(const [id,{work,image}] of Object.entries(art)){
+  assert(manifest.works[work]&&!sources.has(image),'图片来源重复或作品不存在 '+id);
+  sources.add(image);
+  add('backdrops/'+id,image,'w1280');
+}
 const portraits=Object.entries(manifest.portraits);
 assert.deepEqual(Object.keys(manifest.portraits).sort(),people.map(c=>c.id).sort(),'每位人物必须在选图清单中有造型照');
 for(const [id,p] of portraits){

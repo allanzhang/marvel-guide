@@ -1,0 +1,13 @@
+---
+import {priorityMeta} from '../lib/priorities.mjs';
+---
+<details class="priority-guide">
+  <summary>如何选择观看顺序？</summary>
+  <p>图鉴按整条漫威主线给出编辑建议。补课路线只考虑你选的目标，两种推荐都可以自由取舍。</p>
+  {Object.values(priorityMeta).map(v=><p><b>{v.label}</b>　{v.reason}。</p>)}
+  <p>例如《神奇四侠》在全系列属于背景推荐，准备看《复联5》时则优先介绍它所在的世界。</p>
+</details>
+<style>
+.priority-guide{font-size:14px;line-height:1.7;color:var(--ink-soft);max-width:48em;margin-block:12px}
+p{margin-top:8px}b{color:var(--ink)}
+</style>

@@ -9,7 +9,7 @@ const { id, upcoming }=Astro.props;
   <small role="status">仅保存在此浏览器</small>
 </div>
 <script>
-  import {readWatch,writeWatch,type State} from '../lib/watch';
+  import {readWatch,markWithFeedback,type State} from '../lib/watch';
   const bar=document.querySelector<HTMLElement>('.watch')!;
   const id=bar.dataset.work!;
   const buttons=bar.querySelectorAll('button');
@@ -22,12 +22,13 @@ const { id, upcoming }=Astro.props;
   buttons.forEach(btn=>btn.addEventListener('click',()=>{
     const state=btn.value as State;
     try{
-      writeWatch(id,readWatch(id)===state?'none':state);
+      markWithFeedback(id,readWatch(id)===state?'none':state,document.querySelector('h1')!.textContent!);
       refresh();
     } catch {
       bar.querySelector('small')!.textContent='浏览器存储不可用，未保存';
     }
   }));
+  window.addEventListener('watchchange',refresh);
   bar.hidden=false;
   refresh();
   window.addEventListener('pageshow',refresh);

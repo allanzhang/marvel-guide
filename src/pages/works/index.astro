@@ -1,14 +1,11 @@
 ---
+import {priorityMeta,priorityChoices} from '../../lib/priorities.mjs';
+import PriorityGuide from '../../components/PriorityGuide.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import Base from '../../layouts/Base.astro';
 import { sortedEras, sortedEntries, posterUrl, isSeries, pageUrl, softenText } from '../../lib/data.mjs';
 
 const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
-const priorityMeta = {
-  'must-watch': { label: '必看', en: 'MUST' },
-  recommended: { label: '推荐', en: 'REC' },
-  optional: { label: '可选', en: 'OPT' },
-};
 ---
 <Base title="作品图鉴 · 漫威电影世界图鉴" description="浏览 MCU 电影和剧集海报、剧情导读、主线定位、关键要点、片后状态、剧照、影评和观看决策。">
   <section class="wks-hero">
@@ -19,7 +16,8 @@ const priorityMeta = {
     </div>
   </section>
   <div class="container-wide"><a class="explore-link" href={pageUrl("plan/")}>生成智能补课路线 ↗</a></div>
-  <FilterBar filters={[['watch','我的片单',[['later','想看'],['seen','看过'],['none','未标记']]],['type','全部类型',[['movie','电影'],['series','剧集']]],['priority','观看优先级',[['must-watch','必看'],['recommended','推荐'],['optional','可选']]],['era','全部篇章',sortedEras.map(e=>[e.id,e.name])]]} />
+  <div class="container-wide"><PriorityGuide /></div>
+  <FilterBar filters={[['watch','我的片单',[['later','想看'],['seen','看过'],['none','未标记']]],['type','全部类型',[['movie','电影'],['series','剧集']]],['priority','观看优先级',priorityChoices],['era','全部篇章',sortedEras.map(e=>[e.id,e.name])]]} />
 
   {sortedEras.map((era) => {
     const works = entriesOf(era.id);

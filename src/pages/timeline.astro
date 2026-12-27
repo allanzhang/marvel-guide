@@ -1,15 +1,12 @@
 ---
+import {priorityMeta} from '../lib/priorities.mjs';
+import PriorityGuide from '../components/PriorityGuide.astro';
 import Explore from '../components/Explore.astro';
 import Guard from '../components/Guard.astro';
 import Base from '../layouts/Base.astro';
-import { sortedEras, sortedEntries, characters, charById, posterUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../lib/data.mjs';
+import { mediaUrl, sortedEras, sortedEntries, characters, charById, posterUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../lib/data.mjs';
 
 const entriesOf = (eraId) => sortedEntries.filter((m) => m.eraId === eraId);
-const priorityMeta = {
-  'must-watch': { label: '必看', en: 'MUST WATCH' },
-  recommended: { label: '推荐观看', en: 'RECOMMENDED' },
-  optional: { label: '可以跳过', en: 'OPTIONAL' },
-};
 ---
 
 <Base title="时间线 · 漫威电影世界图鉴" description="漫威电影宇宙剧情时间线：从二战到多元宇宙时代，按故事顺序排列的电影与剧集全览，每部附剧情导读。">
@@ -18,6 +15,7 @@ const priorityMeta = {
     <p class="tl-kicker">剧情时序 · 顺着读就懂 · TIMELINE</p>
     <h1 class="tl-page-title">剧情时间线</h1>
     <p class="tl-page-desc">按故事时间排列，跨季剧集按起点归档。平行世界、TVA 和时间未定作品单列。</p>
+    <PriorityGuide />
     <div style="margin-top:24px"><Explore active="time" /></div>
   </section>
 
@@ -40,7 +38,7 @@ const priorityMeta = {
         >
           <!-- 篇章头图（全宽） -->
           <div class="era-hero full-bleed">
-            {era.backdropUrl && <img class="era-hero__bg spoiling" src={pageUrl(era.backdropUrl)} alt="" aria-hidden="true" />}
+            {era.backdropUrl && <img class="era-hero__bg spoiling" src={mediaUrl(era.backdropUrl)} alt="" aria-hidden="true" />}
             <div class="era-hero__shade"></div>
             <span class="era-hero__year-bg" aria-hidden="true">{era.startYear < 0 ? '远古' : Math.abs(era.startYear)}</span>
             <div class="era-hero__inner">
@@ -84,7 +82,7 @@ const priorityMeta = {
                       <div class={`decision decision--${m.watchPriority}`}>
                         <span class="decision__tag">
                           <span>{priorityMeta[m.watchPriority]?.label || m.watchPriority}</span>
-                          <em>{priorityMeta[m.watchPriority]?.en || ''}</em>
+
                         </span>
                         {m.skipImpact && (
                           <p class="decision__impact">
@@ -136,7 +134,7 @@ const priorityMeta = {
                       <div class={`decision decision--${m.watchPriority}`}>
                         <span class="decision__tag">
                           <span>{priorityMeta[m.watchPriority]?.label || m.watchPriority}</span>
-                          <em>{priorityMeta[m.watchPriority]?.en || ''}</em>
+
                         </span>
                         {m.skipImpact && (
                           <p class="decision__impact">

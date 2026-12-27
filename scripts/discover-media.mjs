@@ -10,7 +10,7 @@ const cache=process.env.TMDB_CACHE || '.tmdb-cache';
 const offline=process.argv.includes('--offline');
 if(!offline && !/^[A-Za-z0-9._-]+$/.test(token||apiKey||''))throw Error('请设置 TMDB_ACCESS_TOKEN 或 TMDB_API_KEY');
 mkdirSync(cache,{recursive:true});
-const {works}=JSON.parse(readFileSync('content/media.json','utf8'));
+const {works,illustrations}=JSON.parse(readFileSync('content/media.json','utf8'));
 let total=0;
 for(const [id,w] of Object.entries(works)){
   const file=join(cache,id+'.json');
@@ -23,7 +23,7 @@ for(const [id,w] of Object.entries(works)){
   }
   const data=JSON.parse(readFileSync(file,'utf8'));
   if(data.id!==w.tmdbId)throw Error(id);
-  const selected=[w.poster,w.backdrop,...w.gallery];
+  const selected=[w.poster,w.backdrop,...w.gallery,...Object.values(illustrations).filter(a=>a.work===id).map(a=>a.image)];
   const candidates=['posters','backdrops'].flatMap(kind=>data.images[kind].map(pic=>({
     kind, path:pic.file_path, language:pic.iso_639_1, width:pic.width, height:pic.height,
     preview:'https://image.tmdb.org/t/p/'+(kind==='posters'?'w342':'w300')+pic.file_path

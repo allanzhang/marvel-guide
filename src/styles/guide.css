@@ -86,3 +86,29 @@ body main .faq-content{padding-top:24px}
  body main .planner>p{display:none}
  body main .shelves .home-atlas .explore a{min-height:66px}
 }
+#watch-note{position:fixed;z-index:80;inset:auto 50% 22px auto;transform:translateX(50%);width:max-content;max-width:92vw;display:flex;align-items:center;gap:16px;font-size:15px;padding:12px 18px;border:1px solid #50897c;color:#ddfff4;background:#132e2c;box-shadow:0 10px 30px #0007;border-radius:12px}
+#watch-note button{background:none;border:0;color:#ffdb99;font:inherit;flex:none;cursor:pointer;padding:4px}
+#preferences{margin-top:6px;border-block:1px solid #ffffff21}
+#preferences summary,#deferred summary{padding:9px 0}
+#preferences label,#preferences p,#deferred a{display:block;font-size:14px;margin-block:10px}
+#preferences input[type=number]{background:#121923;border:1px solid #465266;border-radius:8px;padding:9px;color:white;font:inherit;width:100%;margin-top:5px}
+#preferences input[type=checkbox]{accent-color:var(--gold)}
+#preferences button{font-size:13px;padding:6px 9px;margin-bottom:8px}
+#presets{display:flex;gap:5px;flex-wrap:wrap}
+#revisit{max-height:180px;overflow:auto}
+#duration{color:var(--gold);font-size:14px;margin-bottom:8px}
+#deferred a:hover{color:var(--gold)}
+@media(max-width:900px){
+ body main .planner #logic{display:none}
+ body main .planner .layout{gap:12px}
+ body main .planner #modes{margin-block:6px}
+ body main .planner .cover{margin-block:8px}
+ body main .planner #count{font-size:14px}
+ body main .planner .cover h2{font-size:17px;margin-bottom:1px}
+ body main .planner #preferences summary{padding-block:7px}
+ body main .planner li{padding-block:10px}
+ body main .planner li p{line-height:1.5}
+}
+@media(min-width:760px) and (max-width:820px){
+ body main .planner .layout{grid-template-columns:285px minmax(0,1fr)}
+}

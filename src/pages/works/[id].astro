@@ -1,4 +1,6 @@
 ---
+import {priorityMeta} from '../../lib/priorities.mjs';
+import PriorityGuide from '../../components/PriorityGuide.astro';
 import Watch from '../../components/Watch.astro';
 import { events } from '../../../content/branches.json';
 import Guard from '../../components/Guard.astro';
@@ -16,11 +18,6 @@ const era = eraById[w.eraId] || {};
 const eraColor = era.color || 'var(--accent)';
 const eraSoft = era.colorSoft || '#f5e6e3';
 const heroSrc = workBackdropUrl(w.id);
-const priorityMeta = {
-  'must-watch': { label: '必看', en: 'MUST WATCH' },
-  recommended: { label: '推荐观看', en: 'RECOMMENDED' },
-  optional: { label: '可以跳过', en: 'OPTIONAL' },
-};
 const wCharacters = (w.characters || []).map((cid) => charById[cid]).filter(Boolean);
 const idx = sortedEntries.findIndex((x) => x.id === w.id);
 const prev = sortedEntries[idx - 1];
@@ -63,11 +60,12 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
         <p data-guard={w.id} class="wd-hero__subtitle">{w.subtitle}</p>
         <a class="explore-link" href={pageUrl('plan/?target='+w.id)}>生成补课路线 ↗</a>
         <Watch id={w.id} upcoming={w.releaseStatus === "upcoming"} />
+        {w.watchPriority && <PriorityGuide />}
         {w.watchPriority && (
           <div data-guard={w.id} class={`decision decision--${w.watchPriority} wd-decision`}>
             <span class="decision__tag">
               <span>{priorityMeta[w.watchPriority]?.label || w.watchPriority}</span>
-              <em>{priorityMeta[w.watchPriority]?.en || ''}</em>
+
             </span>
             {w.skipImpact && (
               <p class="decision__impact"><b>如果跳过</b><span set:html={enrichText(cleanNote(w.skipImpact))}></span></p>

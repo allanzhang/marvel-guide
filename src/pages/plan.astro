@@ -15,6 +15,21 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       <div id="modes">
         {['精简','推荐','完整'].map((s,i)=><button data-mode={['short','standard','full'][i]}>{s}</button>)}
       </div>
+      <details id="preferences">
+        <summary>可用时间、只看电影与重温</summary>
+        <label>本次预算（分钟）<input type="number" min="1" max="60000" step="1" inputmode="numeric" id="budget" placeholder="不限"/></label>
+        <div id="presets">{[120,180,360,720].map(n=><button data-limit={n}>{n/60} 小时</button>)}</div>
+        <label><input type="checkbox" id="films"/> 只看电影</label>
+        <label for="memory">已看内容还记得多少？</label>
+        <select id="memory">
+          <option value="clear">记得清楚，跳过已看</option>
+          <option value="some">部分忘了，勾选想重温的作品</option>
+          <option value="all">基本忘了，重温全部已看</option>
+        </select>
+        <div id="revisit"></div>
+        <p>先安排指定重温，再选目标核心前作，最后按剧情依赖排序。整剧计时，预算不含目标作品。在此标签页刷新会保留用时，切换目标、档位或条件后重新计时。</p>
+        <button id="restart">重新计时</button> <button id="clear-prefs">重置条件</button>
+      </details>
       <p id="logic"></p>
       <p id="count" aria-live="polite"></p>
       <p id="omitted"></p><details><summary>查看可略过的作品</summary><p id="titles"></p></details><progress id="progress" aria-label="路线进度"></progress>
@@ -22,11 +37,13 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     </aside>
     <section>
       <h2>接下来怎么看</h2>
+      <p id="duration" role="status"></p>
+      <details id="deferred"><summary></summary><div></div></details>
       <p id="empty"></p>
       <ol id="queue"></ol>
       <details id="done"><summary></summary><ol></ol></details>
       <p id="problem" role="alert"></p>
-      <p class="footnote">按站内编辑整理的前作关系排序。剧集按整部计算，未上映作品的路线仅供参考。</p>
+      <p class="footnote">这里的核心前作仅针对目标作品，与图鉴的全系列分级不同。时长按 TMDB 电影片长或各季单集总和估算。剧集按整部计算，未上映作品的路线仅供参考。</p>
     </section>
   </div>
   <noscript>请启用 JavaScript 生成个人片单。</noscript>
@@ -34,8 +51,9 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
 </Base>
 <script>
   import rules from '../../content/prep.json';
-  import {plan} from '../lib/prep.mjs';
-  import {readWatch,writeWatch} from '../lib/watch';
+  import minutes from '../../content/minutes.json';
+  import {plan,schedule,durationLabel} from '../lib/prep.mjs';
+  import {readWatch,markWithFeedback} from '../lib/watch';
   type Work={id:string;title:string;poster:string;type:string;href:string;future:boolean};
   const get=(id:string)=>document.getElementById(id)!;
   const all:Work[]=JSON.parse(document.querySelector<HTMLElement>('.planner')!.dataset.list!);
@@ -69,6 +87,43 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     'guardians-1':'了解银河护卫队成员的来历'
   };
 
+  const budget=get('budget') as HTMLInputElement;
+  const films=get('films') as HTMLInputElement;
+  const memory=get('memory') as HTMLSelectElement;
+  const series=new Set(all.filter(w=>w.type==='剧集').map(w=>w.id));
+  const prefKey='marvel-guide:preferences';
+  let review=new Set<string>(), completed=new Set<string>(), spent=new Set<string>();
+  const sessionKey='marvel-guide:budget-session';
+  function scope(){
+    return JSON.stringify([goal.value,mode,budget.value,films.checked,memory.value,[...review]]);
+  }
+  function restoreSession(){
+    try{
+      const data=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
+      if(data?.scope===scope()){
+        spent=new Set(data.spent.filter(id=>works.has(id)&&minutes[id]));
+        completed=new Set(data.completed.filter(id=>works.has(id)&&minutes[id]));
+      }
+    }catch{}
+  }
+  function preferences(){
+    if(!budget.validity.valid){budget.reportValidity();return}
+    completed.clear();spent.clear();
+    try{localStorage.setItem(prefKey,JSON.stringify({minutes:budget.value,films:films.checked,memory:memory.value,review:[...review]}))}catch{}
+    draw();
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem(prefKey)||'{}');
+    budget.value=saved.minutes||'';
+    if(!budget.validity.valid)budget.value='';
+    films.checked=saved.films===true;
+    if(['clear','some','all'].includes(saved.memory))memory.value=saved.memory;
+    if(Array.isArray(saved.review))review=new Set(saved.review.filter(id=>works.has(id)));
+  }catch{}
+  for(const control of [budget,films,memory])control.onchange=()=>preferences();
+  document.querySelectorAll<HTMLButtonElement>('[data-limit]').forEach(btn=>btn.onclick=()=>{budget.value=btn.dataset.limit!;preferences()});
+  get('restart').onclick=()=>{spent.clear();completed.clear();draw()};
+  get('clear-prefs').onclick=()=>{budget.value='';films.checked=false;memory.value='clear';review.clear();preferences()};
   function draw(){
     const target=works.get(goal.value)!;
     const seen=new Set(all.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
@@ -88,19 +143,53 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     (get('go') as HTMLAnchorElement).href=target.href;
     modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
     get('logic').textContent=instructions.get(mode)!;
-    get('count').textContent=steps.length?'已看 '+finished+' / '+baseline.length+'　还需补 '+pending.length+' 部':'本档无需补课';
+    get('count').textContent=steps.length?'全路线已看 '+finished+' / '+baseline.length+'　还需补 '+pending.length+' 部':'本档无需补课';
     progress.hidden=!steps.length;
     progress.max=baseline.length||1;
     progress.value=finished+skipped;
     progress.setAttribute('aria-valuetext','已看 '+finished+' 部，可略过 '+skipped+' 部，待补 '+pending.length+' 部');
     progress.title='路线完成度包含已看和可略过的作品';
     get('empty').textContent=!steps.length?'可以直接看目标作品。':!pending.length?'这条路线已完成，可以开始看目标作品了。':'';
+    const seenSteps=baseline.filter(s=>seen.has(s.id));
+    const revisit=get('revisit');
+    revisit.hidden=memory.value!=='some';
+    revisit.replaceChildren();
+    if(!seenSteps.length)revisit.textContent='这条路线还没有已看作品。';
+    for(const s of seenSteps){
+      const label=document.createElement('label'),input=document.createElement('input');
+      input.type='checkbox';input.checked=review.has(s.id);
+      input.onchange=()=>{if(input.checked)review.add(s.id);else review.delete(s.id);preferences()};
+      label.append(input,' '+works.get(s.id)!.title);revisit.append(label);
+    }
+    for(const ids of [spent,completed])for(const id of ids)if(!seen.has(id))ids.delete(id);
+    try{sessionStorage.setItem(sessionKey,JSON.stringify({scope:scope(),spent:[...spent],completed:[...completed]}))}catch{}
+    const used=[...spent,...completed].reduce((n,id)=>n+minutes[id],0);
+    const limit=Number(budget.value)||Infinity;
+    const remaining=Math.max(0,limit-used);
+    const repeats=new Set(seenSteps.filter(s=>!spent.has(s.id)&&!completed.has(s.id)&&(memory.value==='all'||(memory.value==='some'&&review.has(s.id)))).map(s=>s.id));
+    const todo=new Set(pending.map(s=>s.id));
+    const pool=baseline.filter(s=>todo.has(s.id)||repeats.has(s.id)).map(s=>({...s,seen:seen.has(s.id)}));
+    const {queue,duration,reasons}=schedule(pool,target.id,minutes,series,{budget:remaining,films:films.checked,review:repeats});
+    const deferred=get('deferred');
+    deferred.hidden=!reasons.size;
+    deferred.querySelector('summary')!.textContent='本次未安排 '+reasons.size+' 部 · 查看原因';
+    const excluded=deferred.querySelector('div')!;excluded.replaceChildren();
+    for(const [id,reason] of reasons){
+      const w=works.get(id)!,a=document.createElement('a');
+      a.href=w.href;a.textContent=w.title+' · '+durationLabel(minutes[id])+' · '+reason;
+      excluded.append(a);
+    }
+    get('duration').textContent='本次 '+queue.length+' 部 · 约 '+durationLabel(duration)+(films.checked?' · 仅电影':'')+(limit===Infinity?'':' · 看完还余 '+durationLabel(remaining-duration));
+    if(limit!==Infinity && used>0)get('duration').textContent+=' · 已用 '+durationLabel(used);
+    if(queue.length)get('empty').textContent='';
+    else if(reasons.size)get('empty').textContent='当前条件下没有能安排的完整作品。可增加时间、取消筛选或展开未安排的作品读导读。';
     get('queue').replaceChildren();
     done.hidden=!finished;
     done.querySelector('summary')!.textContent='已看 '+finished+' 部 · 可撤销';
     done.querySelector('ol')!.replaceChildren();
     let index=0;
-    for(const step of [...pending,...baseline.filter(s=>seen.has(s.id)).map(s=>({...s,seen:true}))]){
+    for(const step of [...queue,...seenSteps.map(s=>({...s,seen:true}))]){
+      const repeat=step.seen&&queue.includes(step);
       const w=works.get(step.id)!;
       const item=document.createElement('li');
       const link=document.createElement('a');
@@ -109,29 +198,45 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       img.src=w.poster;img.alt='';img.loading='lazy';
       const body=document.createElement('div');
       const tag=document.createElement('small');
-      tag.textContent=(step.seen?'已看':String(++index).padStart(2,'0'))+' · '+w.type;
+      tag.textContent=(repeat?'重温':step.seen?'已看':String(++index).padStart(2,'0'))+' · '+w.type+' · '+durationLabel(minutes[w.id]);
       const title=document.createElement('strong');
       title.textContent=w.title;
       const why=document.createElement('p');
       why.textContent=(step.core?'核心前作':'背景补充')+' · '+(step.parent===target.id?(focus[w.id]||'衔接目标作品'):'衔接《'+works.get(step.parent)!.title+'》');
       body.append(tag,title,why);link.append(img,body);
       const mark=document.createElement('button');
-      mark.textContent=step.seen?'撤销看过':'标为看过';
+      mark.textContent=repeat?'重温完成':step.seen?'撤销看过':'标为看过';
       mark.setAttribute('aria-label',w.title+' '+mark.textContent);
       mark.onclick=()=>{
         try{
-          writeWatch(w.id,step.seen?'none':'seen');
+          if(repeat){
+            completed.add(w.id);
+            const note=get('watch-note');
+            note.hidden=false;
+            const undo=document.createElement('button');
+            undo.textContent='撤销';
+            const key=scope();
+            undo.onclick=()=>{if(key===scope()){completed.delete(w.id);draw()}note.hidden=true};
+            note.replaceChildren('《'+w.title+'》已重温，原观看记录保留',undo);
+            setTimeout(()=>{if(note.contains(undo))note.hidden=true},6500);
+          }else{
+            if(step.seen){spent.delete(w.id);completed.delete(w.id)}
+            else spent.add(w.id);
+            markWithFeedback(w.id,step.seen?'none':'seen',w.title);
+          }
           get('problem').textContent='';
-          if(step.seen)done.open=true;
+          if(step.seen&&!repeat)done.open=true;
           draw();
           (get('queue').querySelector('button')||done.querySelector('summary'))?.focus({preventScroll:true});
         }catch{get('problem').textContent='浏览器未允许保存，进度没有更新。'}
       };
       item.append(link,mark);
-      (step.seen?done.querySelector('ol')!:get('queue')).append(item);
+      (step.seen&&!repeat?done.querySelector('ol')!:get('queue')).append(item);
     }
   }
+  window.addEventListener('watchchange',draw);
   function save(){
+    spent.clear();completed.clear();restoreSession();
     const url=new URL(location.href);
     url.searchParams.set('target',goal.value);url.searchParams.set('mode',mode);
     history.replaceState(null,'',url);

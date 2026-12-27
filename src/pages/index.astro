@@ -1,7 +1,8 @@
 ---
 import Explore from '../components/Explore.astro';
 import Base from '../layouts/Base.astro';
-import { workById, charById, sortedEras, posterUrl, portraitUrl, workBackdropUrl, pageUrl } from '../lib/data.mjs';
+import { workById, charById, characterLabel, mediaUrl, sortedEras, posterUrl, portraitUrl, workBackdropUrl, pageUrl } from '../lib/data.mjs';
+import rules from '../../content/prep.json';
 const features = [
   ['avengers-doomsday','复仇者联盟 5','毁灭之日','从《终局之战》接上新故事。认清三个世界的英雄，读懂毁灭博士的野心。','智能补课','plan/?target=avengers-doomsday','电影详情'],
   ['endgame','复仇者联盟 4','终局之战','从第一次集结到最后一次并肩作战，重温无限宝石改变的那些命运。','回顾无限传奇','recap#era-era-infinity','电影详情'],
@@ -12,6 +13,11 @@ const picks = [
   ['deadpool-3','变种人的世界'],['thunderbolts','另一支队伍'],['fantastic-four-1','另一个地球'],['captain-america-4','新任美国队长']
 ];
 const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','sue-storm','bucky-barnes'];
+const catalog=Object.values(workById).filter(w=>w.releaseStatus!=='upcoming').map(w=>({
+  id:w.id,title:w.title.split('（')[0],poster:posterUrl(w.id),href:pageUrl('works/'+w.id),
+  cast:w.characters,core:w.watchPriority==='must-watch',deps:(rules[w.id]||[]).join(' ').split(' ').filter(Boolean)
+}));
+const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:characterLabel(c),portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id)}]));
 ---
 <Base title="漫威图鉴 · 复联 5 观前指南与 MCU 主线复盘">
   <section class="marquee" aria-label="精选专题" aria-roledescription="轮播">
@@ -33,14 +39,14 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
       </article>
     ))}
     </div>
-    <div class="switches container-wide">
-      {features.map(([id,series],i)=><button aria-label={series} aria-pressed={i===0?'true':'false'}></button>)}
+    <div class="switches container-wide" role="group" aria-label="切换专题">
+      {features.map(([id,series],i)=><button aria-label={series} aria-pressed={i===0?'true':'false'}>{['毁灭之日','终局之战','洛基'][i]}</button>)}
     </div>
   </section>
-  <div class="shelves container-wide">
+  <div class="shelves container-wide" data-works={JSON.stringify(catalog)} data-faces={JSON.stringify(faces)} data-picks={JSON.stringify(picks.map(p=>p[0]))}>
     <div class="home-atlas"><Explore /></div>
     <section>
-      <header><h2>复联 5 补课片单</h2><div class="tools">
+      <header><h2 id="pick-title">复联 5 补课片单</h2><div class="tools">
         <button aria-label="上一组作品" data-step="-1">‹</button>
         <button aria-label="下一组作品" data-step="1">›</button>
         <a href={pageUrl('works')}>全部作品 ↗</a>
@@ -52,8 +58,12 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
         </a>)}
       </div>
     </section>
+    <section id="recent" hidden>
+      <header><h2>最近浏览</h2><button type="button" aria-label="清除最近浏览和阅读位置">清除记录</button></header>
+      <nav aria-label="最近浏览"></nav>
+    </section>
     <section class="spoiling">
-      <header><h2>关键人物</h2><a href={pageUrl('characters')}>人物墙 ↗</a></header>
+      <header><h2 id="cast-title">关键人物</h2><a href={pageUrl('characters')}>人物墙 ↗</a></header>
       <div class="rail people">
         {people.map(id=><a href={pageUrl('characters/'+id)}>
           <img src={portraitUrl(id)} loading="lazy" alt=""/>
@@ -65,7 +75,7 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
       <header><h2>按篇章回顾主线</h2><a href={pageUrl('timeline')}>完整时间线 ↗</a></header>
       <div class="chapters">
         {sortedEras.map(era=><a href={pageUrl('recap#era-'+era.id)}>
-          <img class="spoiling" src={pageUrl(era.backdropUrl)} alt="" loading="lazy"/>
+          <img class="spoiling" src={mediaUrl(era.backdropUrl)} alt="" loading="lazy"/>
           <span>{era.years}</span><h3>{era.name.split('（')[0]}</h3>
         </a>)}
       </div>
@@ -77,6 +87,7 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
   </div>
 </Base>
 <script>
+  import {readWatch} from '../lib/watch';
   const rail=document.querySelector<HTMLElement>('.rail')!;
   const arrows=document.querySelectorAll<HTMLButtonElement>('[data-step]');
   function updateArrows(){
@@ -89,12 +100,78 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
   rail.addEventListener('scroll',updateArrows,{passive:true});
   new ResizeObserver(updateArrows).observe(rail);
   updateArrows();
+  const shelves=document.querySelector<HTMLElement>('.shelves')!.dataset;
+  type Film={id:string;title:string;href:string;poster:string;deps:string[];cast:string[];core:boolean};
+  const works:Film[]=JSON.parse(shelves.works!);
+  const faces=JSON.parse(shelves.faces!);
+  const picks:string[]=JSON.parse(shelves.picks!);
+  const cast=document.querySelector<HTMLElement>('.people')!;
+  const originalFilms=[...rail.children],originalPeople=[...cast.children];
+  const heading=document.getElementById('pick-title')!;
+  const peopleHeading=document.getElementById('cast-title')!;
+  function personalize(){
+    const seen=new Set(works.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
+    const later=new Set(works.filter(w=>readWatch(w.id)==='later').map(w=>w.id));
+    const active=seen.size+later.size>0;
+    const remaining=works.filter(w=>!seen.has(w.id));
+    const score=(w:Film)=>Number(later.has(w.id))*100+
+      Number(!seen.has('avengers-doomsday')&&picks.includes(w.id))*30+
+      w.deps.filter(d=>seen.has(d)).length*4+Number(w.core)*2;
+    const films=(remaining.length?remaining:works.filter(w=>w.core)).sort((a,b)=>score(b)-score(a)).slice(0,8);
+    heading.textContent=!active?'复联 5 补课片单':remaining.length?'接下来可以看':'重温主线';
+    peopleHeading.textContent=active?'片单相关人物':'关键人物';
+    if(!active){
+      rail.replaceChildren(...originalFilms);cast.replaceChildren(...originalPeople);
+    }else{
+      rail.replaceChildren(...films.map(w=>{
+        const a=originalFilms[0].cloneNode(true) as HTMLAnchorElement;
+        a.href=w.href;a.querySelector('img')!.src=w.poster;
+        a.querySelector('h3')!.textContent=w.title;
+        const note=a.querySelector('p')!;
+        note.removeAttribute('data-guard');note.removeAttribute('data-clear');
+        note.textContent=later.has(w.id)?'我的想看':!remaining.length?'已看 · 重温':w.deps.some(d=>seen.has(d))?'衔接已看作品':picks.includes(w.id)?'复联 5 补课':'主线推荐';
+        return a;
+      }));
+      const ids=[...new Set(films.flatMap(w=>w.cast.slice(0,2)).concat(films.flatMap(w=>w.cast)))].slice(0,7);
+      cast.replaceChildren(...ids.map(id=>{
+        const person=faces[id],a=originalPeople[0].cloneNode(true) as HTMLAnchorElement;
+        a.href=person.href;a.querySelector('img')!.src=person.portrait;
+        a.querySelector('h3')!.textContent=person.title;
+        return a;
+      }));
+    }
+    rail.scrollLeft=0;updateArrows();
+  }
+  window.addEventListener('pageshow',personalize);
+  window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('marvel-guide:watch:'))personalize()});
+  personalize();
   const slides=document.querySelectorAll<HTMLElement>('.marquee article');
   const controls=document.querySelectorAll('.switches button');
-  controls.forEach((button,i)=>button.addEventListener('click',()=>{
+  function change(i:number){
+    if(i<0)i=slides.length-1;
+    i%=slides.length;
     slides.forEach((s,j)=>s.hidden=i!==j);
     controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  }));
+  }
+  controls.forEach((button,i)=>{
+    button.onclick=()=>change(i);
+    button.onkeydown=e=>{
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      e.preventDefault();
+      const next=(i+(e.key==='ArrowRight'?1:-1)+slides.length)%slides.length;
+      change(next);controls[next].focus();
+    };
+  });
+  const hero=document.querySelector<HTMLElement>('.marquee')!;
+  let start:Touch|undefined;
+  hero.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+  hero.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-start.clientY))
+      change(slides.findIndex(s=>!s.hidden)+(dx<0?1:-1));
+    start=undefined;
+  });
 </script>
 <style>
 .marquee{position:relative;background:var(--paper)}
@@ -114,9 +191,15 @@ h1{font-size:clamp(66px,6.3vw,104px);line-height:1.18;letter-spacing:-.055em;mar
 .actions a:hover{background:var(--gold);color:#151820}
 .switches{display:flex;gap:6px;position:absolute;bottom:14px;left:0;right:0}
 .tools{display:flex;align-items:center;gap:10px}.tools button{border:1px solid var(--line);background:var(--panel);width:36px;height:36px;border-radius:50%;font:24px/1 Arial;color:white;cursor:pointer}.tools button:disabled{opacity:.4;cursor:default}
-.switches button{width:35px;height:44px;cursor:pointer;background:transparent;border:0}
-.switches button:before{content:"";display:block;background:#ffffff55;height:4px;border-radius:4px}
-button[aria-pressed=true]:before{background:var(--gold)}
+.switches button{min-height:42px;cursor:pointer;background:none;border:none;font:600 14px var(--font-sans);color:#bdc8d9;padding:0 10px;border-bottom:3px solid #ffffff20}
+.switches button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.switches button:hover{color:white}
+#recent{margin-top:24px}
+#recent button{font:inherit;font-size:14px;color:var(--ink-soft);background:none;border:none;cursor:pointer}
+#recent nav{display:flex;overflow:auto;gap:10px;padding-bottom:8px}
+#recent nav :global(a){flex:none;font-size:15px;padding:10px 16px;border:1px solid var(--line);border-radius:8px}
+#recent nav :global(a:first-child){color:var(--gold);background:#2b2621}
+#recent nav :global(a:hover){border-color:var(--gold)}
 .shelves section{margin-top:54px}
 .home-atlas{padding:6px 0 12px;border-bottom:1px solid var(--line)}
 .home-atlas + section{margin-top:14px}

@@ -21,3 +21,19 @@ export function plan(rules, target, mode, seen) {
   for(const id of chosen.keys())visit(id);
   return ordered;
 }
+
+// 预算限制本次观看，不改变整条路线或观影记录。先保留用户指定的重温，
+// 再按目标核心、直接前作、间接前作分配时间，输出仍沿用依赖顺序。
+export function schedule(steps,target,minutes,series,{budget=Infinity,films=false,review=new Set()}={}){
+  const pool=steps.filter(s=>!s.seen||review.has(s.id));
+  const rank=s=>review.has(s.id)?0:s.parent===target?(s.core?1:2):(s.core?3:4);
+  const reasons=new Map();
+  let duration=0;
+  for(const s of [...pool].sort((a,b)=>rank(a)-rank(b))){
+    if(films && series.has(s.id))reasons.set(s.id,'仅看电影');
+    else if(duration+minutes[s.id]>budget)reasons.set(s.id,'超出预算');
+    else duration+=minutes[s.id];
+  }
+  return {duration,queue:pool.filter(s=>!reasons.has(s.id)),reasons};
+}
+export const durationLabel=n=>n<60?n+' 分钟':Math.floor(n/60)+' 小时'+(n%60?' '+n%60+' 分钟':'');

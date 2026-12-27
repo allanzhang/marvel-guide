@@ -18,3 +18,27 @@ export function writeWatch(id:string,value:State){
   else localStorage.setItem(key(id),value);
   window.dispatchEvent(new Event('watchchange'));
 }
+
+// 撤销只恢复这次操作前的原值。如果另一个标签页已经改变记录，则保留新值。
+export function markWithFeedback(id:string,state:State,title:string){
+  const before=localStorage.getItem(key(id));
+  writeWatch(id,state);
+  const after=localStorage.getItem(key(id));
+  const note=document.getElementById('watch-note')!;
+  const undo=document.createElement('button');
+  undo.textContent='撤销';
+  undo.onclick=()=>{
+    try{
+      if(localStorage.getItem(key(id))!==after){note.textContent='记录已在其他页面变更，保留最新状态';return}
+      if(before===null)localStorage.removeItem(key(id));else localStorage.setItem(key(id),before);
+      window.dispatchEvent(new Event('watchchange'));
+      note.textContent='已撤销 · '+title;
+    }catch{note.textContent='浏览器不允许保存，撤销失败'}
+  };
+  const current=readWatch(id);
+  note.replaceChildren('《'+title+'》'+(current==='none'?'已取消标记':current==='later'?'已加入想看':'已标为看过'),undo);
+  note.hidden=false;
+  clearTimeout(timer);
+  timer=window.setTimeout(()=>{if(note.contains(undo))note.hidden=true},6500);
+}
+let timer:number;

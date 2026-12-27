@@ -1620,5 +1620,235 @@
         0.892
       ]
     }
+  },
+  "illustrations": {
+    "infinity-stones": {
+      "work": "endgame",
+      "image": "/1qjS1enn14Bey78GnF0q4xWGXCm.jpg"
+    },
+    "space-stone": {
+      "work": "captain-america-first-avenger",
+      "image": "/hgsIMz2AsadIWBiAThaQaYZX0UW.jpg"
+    },
+    "time-stone": {
+      "work": "doctor-strange-1",
+      "image": "/ruS48KVDDf24aXKuFJiB6XqgQHQ.jpg"
+    },
+    "reality-stone": {
+      "work": "thor-2",
+      "image": "/flywUGEf6XwwcMG0hanHC4mAuJF.jpg"
+    },
+    "power-stone": {
+      "work": "guardians-1",
+      "image": "/4aKoOZo7L6utw3gKKLJfVpsn0Ft.jpg"
+    },
+    "mind-stone": {
+      "work": "age-of-ultron",
+      "image": "/p4D3ZM9c4K0WmWweum3gwTHbpDZ.jpg"
+    },
+    "soul-stone": {
+      "work": "infinity-war",
+      "image": "/fjzjVPGJoHDIiK6cFvebcmhxDA7.jpg"
+    },
+    "infinity-gauntlet": {
+      "work": "infinity-war",
+      "image": "/zQNo3SwAoPPlpmqWpJaG2hCiqbi.jpg"
+    },
+    "tesseract": {
+      "work": "captain-america-first-avenger",
+      "image": "/fuBHHm9gfghGMIGdERP7em1YRPO.jpg"
+    },
+    "mjolnir": {
+      "work": "thor-1",
+      "image": "/8rk1VyBbMbb6tVLQ8FzfyFxx5EP.jpg"
+    },
+    "vibranium": {
+      "work": "black-panther-1",
+      "image": "/6QigJxMngVR6VuYpkn4Y5VaplCo.jpg"
+    },
+    "pym-particles": {
+      "work": "ant-man-1",
+      "image": "/xYUbSEhUTlP2YJO1HB58DLAnLml.jpg"
+    },
+    "ten-rings": {
+      "work": "shang-chi-1",
+      "image": "/n7K7qTUefF1UqojzNP9K97rhoMB.jpg"
+    },
+    "chaos-magic": {
+      "work": "age-of-ultron",
+      "image": "/eSQ2oiNAj6yfpdAR19osc2KUX3s.jpg"
+    },
+    "darkhold": {
+      "work": "doctor-strange-2",
+      "image": "/1EgtuYVWbb0Ct2eG0440l2rTIP.jpg"
+    },
+    "kamar-taj": {
+      "work": "doctor-strange-1",
+      "image": "/bLEAUR6ShzYDN6XL6h1LcKmIAQb.jpg"
+    },
+    "sorcerer-supreme": {
+      "work": "doctor-strange-1",
+      "image": "/qsaDaOFgOrDgN9XBFRbbxrW7Bcs.jpg"
+    },
+    "shield": {
+      "work": "avengers-1",
+      "image": "/AcPvwyYOopP2jJAC5VYs2Y7xhWQ.jpg"
+    },
+    "hydra": {
+      "work": "captain-america-first-avenger",
+      "image": "/kiB4ntjycXDLDDI6qO7MC6j0Zqm.jpg"
+    },
+    "tva": {
+      "work": "loki",
+      "image": "/wr7nrzDrpGCEgYnw15jyAB59PtZ.jpg"
+    },
+    "asgard": {
+      "work": "thor-1",
+      "image": "/7afPprGYTKItB18o52E3crJa43I.jpg"
+    },
+    "wakanda": {
+      "work": "black-panther-1",
+      "image": "/AlFqBwJnokrp9zWTXOUv7uhkaeq.jpg"
+    },
+    "quantum-realm": {
+      "work": "ant-man-and-wasp",
+      "image": "/xYiqc17z3IvpRrjMYxJorxRqbw4.jpg"
+    },
+    "nine-realms": {
+      "work": "thor-2",
+      "image": "/lYPyEqMQLgB4jXMYPaQ552jUqA2.jpg"
+    },
+    "sakaar": {
+      "work": "ragnarok",
+      "image": "/1aHHw39uTX4NPQ6nruvpWbPu2yw.jpg"
+    },
+    "sacred-timeline": {
+      "work": "loki",
+      "image": "/Afp8OhiO0Ajb3NPoCBvfu2pqaeO.jpg"
+    },
+    "time-branch": {
+      "work": "endgame",
+      "image": "/3uE2GVshybzB0KN0DSsBS9aTTXv.jpg"
+    },
+    "the-snap": {
+      "work": "infinity-war",
+      "image": "/z75yuSzbDUPyx380GPa0g6IdaOn.jpg"
+    },
+    "sokovia-accords": {
+      "work": "civil-war",
+      "image": "/6eRgvzgdAgeAqtWdQeAAdvW79Bu.jpg"
+    },
+    "multiverse": {
+      "work": "doctor-strange-2",
+      "image": "/v4ZgR8JXoJJf4Bag1dQCmhPySSh.jpg"
+    },
+    "skrulls": {
+      "work": "secret-invasion",
+      "image": "/tsHDoHYc4JHTiXVV8KfdQxujxfq.jpg"
+    },
+    "kree": {
+      "work": "captain-marvel-1",
+      "image": "/qAzYK4YPSWDc7aa4R43LcwRIAyb.jpg"
+    },
+    "chitauri": {
+      "work": "avengers-1",
+      "image": "/r9K23BRz3NEIufuDGHrdJzSHEji.jpg"
+    },
+    "eternals-race": {
+      "work": "eternals-1",
+      "image": "/4NybrtAXRtJd2h83fOTPGftz3LI.jpg"
+    },
+    "celestials": {
+      "work": "eternals-1",
+      "image": "/7tzGLvgqOW0RlwmLt9UJBuSjgZ0.jpg"
+    },
+    "deviants": {
+      "work": "eternals-1",
+      "image": "/kZrogUlN8EmU9c8LBW3dgPD03ov.jpg"
+    },
+    "mutants": {
+      "work": "deadpool-3",
+      "image": "/lD4mhKoiaXpKrtBEjACeWgz7w0O.jpg"
+    },
+    "inhumans": {
+      "work": "agents-of-shield",
+      "image": "/jFqAUXdWWgctyT2yZxNBSl3fyik.jpg"
+    },
+    "frost-giants": {
+      "work": "thor-1",
+      "image": "/wqL1bonVxoeSNLpi8qk0kGxlZmL.jpg"
+    },
+    "dark-elves": {
+      "work": "thor-2",
+      "image": "/yYXHiboKBlQegD8LjwMU7xr9L7P.jpg"
+    },
+    "aether": {
+      "work": "thor-2",
+      "image": "/5mM7eBKSouzAVFXhfNcrWjlcNEe.jpg"
+    },
+    "zehoberei": {
+      "work": "infinity-war",
+      "image": "/be35YUapZGUksrW3X25QLmHJjqC.jpg"
+    },
+    "incursion": {
+      "work": "doctor-strange-2",
+      "image": "/iKUwhA4DUxMcNKu5lLSbDFwwilk.jpg"
+    },
+    "variant": {
+      "work": "loki",
+      "image": "/pDRKTdPLuFEp60ZR0ydTIQSpkYG.jpg"
+    },
+    "void": {
+      "work": "deadpool-3",
+      "image": "/emz3txG0WRJkskXgfLGR3a2eWKE.jpg"
+    },
+    "anchor-being": {
+      "work": "deadpool-3",
+      "image": "/waPt1Dv5kWhbNna5rTv2NGfeb7O.jpg"
+    },
+    "temporal-loom": {
+      "work": "loki",
+      "image": "/f5tjVQtxihaVwXOdpITSPeIqlpX.jpg"
+    },
+    "adamantium": {
+      "work": "captain-america-4",
+      "image": "/4ybBpFNwTQCbBewWrpO2YFNWRuB.jpg"
+    },
+    "earth-828": {
+      "work": "fantastic-four-1",
+      "image": "/2idBAPo2ufQGVL4ADTeOtlAZ1pB.jpg"
+    },
+    "new-avengers": {
+      "work": "thunderbolts",
+      "image": "/o74jujryamQ0Woyi9ekXfmdJ5P1.jpg"
+    },
+    "latveria": {
+      "work": "avengers-doomsday",
+      "image": "/2ocQJbmnzu0I8ODVq9Ul1XcJtrX.jpg"
+    },
+    "sentry-void": {
+      "work": "thunderbolts",
+      "image": "/t47XI42e9r0KKu8EMfwBDxhIi5b.jpg"
+    },
+    "era-ww2": {
+      "work": "captain-america-first-avenger",
+      "image": "/bUpV3bh1pp15Jw7xGR5NhpTM6SV.jpg"
+    },
+    "era-assembly": {
+      "work": "avengers-1",
+      "image": "/uOEYdf4iiz7ur1TID9LnMc5aO2Y.jpg"
+    },
+    "era-civil-war": {
+      "work": "civil-war",
+      "image": "/7FWlcZq3r6525LWOcvO9kNWurN1.jpg"
+    },
+    "era-infinity": {
+      "work": "endgame",
+      "image": "/xuYDe1Ntxp9OOvz4aEypxmilgvr.jpg"
+    },
+    "era-multiverse": {
+      "work": "avengers-doomsday",
+      "image": "/tXNt66khUBZcusc22INKCeGRr4l.jpg"
+    }
   }
 }

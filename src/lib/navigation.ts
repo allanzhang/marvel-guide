@@ -1,3 +1,5 @@
+import {remember,recentHome} from './recent';
+recentHome();
 const menu=document.getElementById('menu')!;
 const links=document.getElementById('nav-links')!;
 function openMenu(active:boolean){
@@ -53,6 +55,12 @@ document.addEventListener('click',e=>{
 
 // 长页仅保存条目标识，切换防剧透时重新生成标题。
 const entries=Array.from(document.querySelectorAll<HTMLElement>('article.entry,article.recap-event'));
+if(!entries.length){
+  remember();
+  window.addEventListener('pageshow',()=>remember());
+  window.addEventListener('pagehide',()=>remember());
+  window.addEventListener('hashchange',()=>remember());
+}
 if(entries.length){
   const bookmark='marvel-guide:position:'+location.pathname;
   const nav=document.createElement('nav');
@@ -72,20 +80,25 @@ if(entries.length){
   select.onchange=()=>{if(select.value)location.hash=select.value};
   nav.append(select);
   try{
-    const last=sessionStorage.getItem(bookmark);
+    const last=localStorage.getItem(bookmark)||sessionStorage.getItem(bookmark);
     if(last&&entries.some(el=>el.id===last)){
       const a=document.createElement('a');a.href='#'+last;a.textContent='上次读到';
       nav.append(a);
     }
   }catch{}
   document.body.append(nav);
+  let lastId='';
+  remember();
   let scheduled=false;
   function update(){
     scheduled=false;
     const item=entries.filter(e=>e.getBoundingClientRect().top<=innerHeight*.45).at(-1);
     if(!item)return;
     if(document.activeElement!==select)select.value=item.id;
-    try{sessionStorage.setItem(bookmark,item.id)}catch{}
+    if(lastId===item.id)return;
+    lastId=item.id;
+    try{sessionStorage.setItem(bookmark,item.id);localStorage.setItem(bookmark,item.id)}catch{}
+    remember(item.id,entries.indexOf(item)+1);
   }
   window.addEventListener('scroll',()=>{if(!scheduled){requestAnimationFrame(update);scheduled=true}},{passive:true});
   update();

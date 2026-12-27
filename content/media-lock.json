@@ -1335,6 +1335,234 @@
     "key": "a7544ceba0a5ca21",
     "sha256": "7e44dd5d71655986681e82a28bd8943ce2dd3d6bb99322d98d4c7ea276aed840"
   },
+  "public/backdrops/infinity-stones.webp": {
+    "key": "50794096175f2fa5",
+    "sha256": "b74bb6df749bb48de8b6fa87784789dad925c87404d10b77c8a7cc1e0df27b5e"
+  },
+  "public/backdrops/space-stone.webp": {
+    "key": "3520dfd3d129d7bc",
+    "sha256": "1a9298605f296f7e534b69dce8f5a4e8044b03d1773249b107cd1cd3c2696f35"
+  },
+  "public/backdrops/time-stone.webp": {
+    "key": "16d10eeb9be350d1",
+    "sha256": "a76be739df922b7108d0f37344a9e1ef668412d842aae1155d4c52e186fa458b"
+  },
+  "public/backdrops/reality-stone.webp": {
+    "key": "164fddbf0c255407",
+    "sha256": "5d1da297568355cb429da2f830f1365454edc3e94ac1d7bc4066d0ad060e8bb3"
+  },
+  "public/backdrops/power-stone.webp": {
+    "key": "8d51b5e3e9a077c8",
+    "sha256": "394d3340ade70d4b780ee05282f66735c8a976e33cdb34c7a8427ec3acda893c"
+  },
+  "public/backdrops/mind-stone.webp": {
+    "key": "b3c6252c575ff73f",
+    "sha256": "610fab74bd73f85b1cecba61899c396656f351d03ea11d848a0f854eb0a842a0"
+  },
+  "public/backdrops/soul-stone.webp": {
+    "key": "523c7d64496e7a56",
+    "sha256": "cad73e389f646552aae23ba36bd912d1c77ee27d3a21211faadb40a406824b89"
+  },
+  "public/backdrops/infinity-gauntlet.webp": {
+    "key": "d5d820a25ac73042",
+    "sha256": "041c0dfc2c47453110cefb542fd6b905ed00399e9e1279c894c21bd6c269e291"
+  },
+  "public/backdrops/tesseract.webp": {
+    "key": "fc40853ed543e642",
+    "sha256": "f7d9d334d1d2dd966dda2040f62a1397194f3c62ac5a016a767acf378a7e04e6"
+  },
+  "public/backdrops/mjolnir.webp": {
+    "key": "f49a6a99c4feca80",
+    "sha256": "3ce6712b0593881f1c3d67f626c5d572d1b8e498b5dd1b1a20adaa2000e11d1b"
+  },
+  "public/backdrops/vibranium.webp": {
+    "key": "d84a319d6619bdfb",
+    "sha256": "e736fcefa25e6205cc11c4d6697a2b41e533a0707cbbefbac10bc91d37feb8c0"
+  },
+  "public/backdrops/pym-particles.webp": {
+    "key": "0b502926af50f0f3",
+    "sha256": "b44c9eb6c1fef0ad45a5110b30158d2662a69693ff691de4f36a460d623005be"
+  },
+  "public/backdrops/ten-rings.webp": {
+    "key": "b67c4b6af2e3da90",
+    "sha256": "ec1562fc4afc7bccb3e6463d11537501f454711d1373a771e0e5d23c319c210a"
+  },
+  "public/backdrops/chaos-magic.webp": {
+    "key": "7f3f4b6bede6521e",
+    "sha256": "9119861b897273e7495deadf3c9e47f6a2e40fc25960a733fa4f8b0695f02c42"
+  },
+  "public/backdrops/darkhold.webp": {
+    "key": "73950d533c632a31",
+    "sha256": "a27a5c63732f28e3666952adc63c99bc6337de0608cabdc94deae1619a060b86"
+  },
+  "public/backdrops/kamar-taj.webp": {
+    "key": "df65ca061b91b78f",
+    "sha256": "1c0a8903aea43c5efaa8eb8639ea7ff6fc269540979cfca4c4669f493028435b"
+  },
+  "public/backdrops/sorcerer-supreme.webp": {
+    "key": "58aa97b045305536",
+    "sha256": "bbff19daee6bca09776f5dfff0ff2204365d87b108ca4833e132243d29e1ad5c"
+  },
+  "public/backdrops/shield.webp": {
+    "key": "ce497804b7ed6c60",
+    "sha256": "e1952aff931d422a7b5a5044d26b85da9983ccb9b2242b50d1494f39d39eb6ec"
+  },
+  "public/backdrops/hydra.webp": {
+    "key": "ba69ed14edc8354c",
+    "sha256": "c253ac8953bb12a4f2a9ba8ae452ac8811c932b7311dda8ff9d00365cf89dd6b"
+  },
+  "public/backdrops/tva.webp": {
+    "key": "9f01c91d06fa0a9c",
+    "sha256": "dbcac828f050783f807a47dfae5a53372661d50ab5911d7f90f0baea7b4d0ec9"
+  },
+  "public/backdrops/asgard.webp": {
+    "key": "edeba7e016af3be9",
+    "sha256": "d3b7d6aced7a79d75cffd5e773e499a2d0e0fc2bd3a60928e06ad857c7e359d7"
+  },
+  "public/backdrops/wakanda.webp": {
+    "key": "b7c3013212d0f820",
+    "sha256": "ebb55094bf5449ee7d09577a06c6191957f530e57ac7583d7077cf8fea758e34"
+  },
+  "public/backdrops/quantum-realm.webp": {
+    "key": "72bdbc2665345a06",
+    "sha256": "13ed6af023b5a22bb9c6ee2e8d4cb751ff9446edbdb1604ce122d5c4ce52ee3f"
+  },
+  "public/backdrops/nine-realms.webp": {
+    "key": "6bce703d14a038ea",
+    "sha256": "be91291477459d6d09a46357bd1a079707721ceddbc0cb3a991d0508348bb83b"
+  },
+  "public/backdrops/sakaar.webp": {
+    "key": "3895a44d5d27651b",
+    "sha256": "657110cb29c90d04a9c3d253c5415454992641041f4edc4fa512b1b52c6e2f22"
+  },
+  "public/backdrops/sacred-timeline.webp": {
+    "key": "ce95b316db684f32",
+    "sha256": "ec221ea9a97bc8d844fb820152a98328cec1446f1b36cf71ba75e99320667a7a"
+  },
+  "public/backdrops/time-branch.webp": {
+    "key": "36dbf285243c7d57",
+    "sha256": "847b0c10428c15cb09e7b17a26b6f36e6829869e0059c2acc3d3759d2480e2cb"
+  },
+  "public/backdrops/the-snap.webp": {
+    "key": "bdf2714762050c18",
+    "sha256": "6475a472e6567e7e75d2c2b3ba4aa957df2853725fe0b91273f685dc9ae88864"
+  },
+  "public/backdrops/sokovia-accords.webp": {
+    "key": "3aa8c9984a981ee3",
+    "sha256": "b13b890355d86703ee99318d396ef5baeb01d9f61747e446c895009287dcf219"
+  },
+  "public/backdrops/multiverse.webp": {
+    "key": "983a0dcf5b7a5bd6",
+    "sha256": "8302d0ca3e2643c8965c305f61668b7dd9cb0445306f54db23ca756c2264a0c5"
+  },
+  "public/backdrops/skrulls.webp": {
+    "key": "b20db7f11f482598",
+    "sha256": "f8220f53ede8addbe441f6d50b6351f78d2a0f8623bd9cd0e508a6681341d5b9"
+  },
+  "public/backdrops/kree.webp": {
+    "key": "d432b5287e1721fd",
+    "sha256": "3a0a009aa4f615594668b91f8e50003ed72e7235771c9ee1b4e034886c7e4480"
+  },
+  "public/backdrops/chitauri.webp": {
+    "key": "7be378705dc28dfc",
+    "sha256": "eb9ec10acefc95686e0caf036eeb2c5eded2c0cb3452b172d727d23c6f2f39a6"
+  },
+  "public/backdrops/eternals-race.webp": {
+    "key": "6bfe2f3c1eaaa58e",
+    "sha256": "0cf6d889a0f6bb8e9a4ba52b742bf4a894f8a948fb259afa7a50d337dd2bd916"
+  },
+  "public/backdrops/celestials.webp": {
+    "key": "2e1ba60de06f3430",
+    "sha256": "8ec46b9e440a8894ed8db4270af77181068b27ea5be1e94325539eba2f14185c"
+  },
+  "public/backdrops/deviants.webp": {
+    "key": "7df2fafb12f79744",
+    "sha256": "abc64e75e11ce1cd7829b72ac7ddd32134cc13e9891dced4b55b65a6384dafd1"
+  },
+  "public/backdrops/mutants.webp": {
+    "key": "c4465b831110d9b4",
+    "sha256": "2af91c88e7aa19f12d1960ea73577df0a9a8e1fb02503ffb76df7bc7a5409ae0"
+  },
+  "public/backdrops/inhumans.webp": {
+    "key": "4f10fa18497d3482",
+    "sha256": "099d23a6278a18ecd1bf739fe140194e5e5fa4c4dd8b3c8d5d1040a9843961c8"
+  },
+  "public/backdrops/frost-giants.webp": {
+    "key": "2c8a5b38bb9ca442",
+    "sha256": "79351dfdc57a417d05085129d3b38fca417a5fb1abdc7666fe15f281a4236d41"
+  },
+  "public/backdrops/dark-elves.webp": {
+    "key": "73e8da731ba3dae1",
+    "sha256": "5e1a8553fbf75279bdc2420ebb765f7c00270e2cb213e2eff7cd0bf79cf2dbbe"
+  },
+  "public/backdrops/aether.webp": {
+    "key": "a0f3d3dc6cce45c8",
+    "sha256": "840d87fd0ecbddc003eeac80a4839536551400c1ffc21e63fba2b5a28276b99f"
+  },
+  "public/backdrops/zehoberei.webp": {
+    "key": "c72ec4f4640cd229",
+    "sha256": "33063981991789a8f454c8d75cfcb3c720be6c3bdaf7649cfb339016934f6071"
+  },
+  "public/backdrops/incursion.webp": {
+    "key": "fd603d4f07e92e7e",
+    "sha256": "cf692caab94e7534c69a4c586392db3c90532f94ca4495700352bbfee98a6a64"
+  },
+  "public/backdrops/variant.webp": {
+    "key": "76e9f31cba6af40e",
+    "sha256": "0ecaf235651272b9c86040a65891b5d169947fb3e0ac16b9c14989148c9f7177"
+  },
+  "public/backdrops/void.webp": {
+    "key": "e3b8b3d5b7116b8e",
+    "sha256": "8cfb263be7dd747a30e3973a781f56ba55be7a1214f10692052fd2a5b1c80987"
+  },
+  "public/backdrops/anchor-being.webp": {
+    "key": "cb026ad1718b070e",
+    "sha256": "e05f9f6249f87f90f09f0ecb8591013e3e5f395c5aaabb193f40ff5cf613374b"
+  },
+  "public/backdrops/temporal-loom.webp": {
+    "key": "b965821d440b68f3",
+    "sha256": "cff004840012eb92f3ba9e7f0e6e9daecfbc57ee9eceb6b0f5f493db8ee13ef4"
+  },
+  "public/backdrops/adamantium.webp": {
+    "key": "30463aac1532c6dc",
+    "sha256": "3a9412e2c4be87aa30cfe16a9dbd03d7d8860149071b5ec4514d580858d4ef4b"
+  },
+  "public/backdrops/earth-828.webp": {
+    "key": "a62cf7c3af5f630f",
+    "sha256": "d1429c2eb962989c0352d1fc7d321b5bea9b17f4b512be5776fd07fbd848357f"
+  },
+  "public/backdrops/new-avengers.webp": {
+    "key": "c90b7110446a7082",
+    "sha256": "76517fd6cdba71d7fc7a333b523ef4e9c6574fcb36f5e1057fa9ab95568b01f7"
+  },
+  "public/backdrops/latveria.webp": {
+    "key": "5914dd24d3b48815",
+    "sha256": "01d69d4205d3ad927b34d50434e98114908c134b3d81f5197a2fdba546fc792d"
+  },
+  "public/backdrops/sentry-void.webp": {
+    "key": "ed28a52483941e17",
+    "sha256": "edc583156a71741fca1f628d67be20dff0229247f4d55fc482ca4d21640c309f"
+  },
+  "public/backdrops/era-ww2.webp": {
+    "key": "9d1726f2abd7a225",
+    "sha256": "6e0831a689ddb3a0a256b64400f56a6c1f93ed3f3dfa092c4dffc3f01840ec04"
+  },
+  "public/backdrops/era-assembly.webp": {
+    "key": "b827cc0563d22973",
+    "sha256": "e84a40c99ba66de712a7ec10d1d8e33bb48b2691183be6d37b637ad6afc132d2"
+  },
+  "public/backdrops/era-civil-war.webp": {
+    "key": "0cddd9676a121182",
+    "sha256": "99497fdd84c32e137d1176735ba67515f2fe206c518a24f843f64afe9be61d94"
+  },
+  "public/backdrops/era-infinity.webp": {
+    "key": "ae90b05cd1862042",
+    "sha256": "0754a2412393bd947bd7801363bb11ca3c57619495e578a76c77b9dd97a243d8"
+  },
+  "public/backdrops/era-multiverse.webp": {
+    "key": "c74b5899f5919303",
+    "sha256": "5f270e50c2f550e6731477686023a24aeea051eacbd985394e393dc9cbc5925a"
+  },
   "public/portraits/portrait-johnny-storm.webp": {
     "key": "23e234a1e50d3474",
     "sha256": "6bde474d795344ec2fadf173cac91f9765acc0c2fc621e710db2c36ced39b729"
