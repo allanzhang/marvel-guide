@@ -1,4 +1,5 @@
 // 共享数据加载：所有页面统一从这里读取 JSON，避免路径不一致
+import {thumbnail,mobileWidth} from './thumbnails.mjs';
 import { readFileSync } from 'node:fs';
 
 const read = (p) => JSON.parse(readFileSync(`${process.cwd()}/content/${p}`, 'utf8'));
@@ -43,14 +44,19 @@ export const sortedSeries = [...series].sort(storyOrder);
 export const sortedEntries = [...movies, ...series].sort(storyOrder);
 export const isSeries = (item) => item.type === 'series';
 
-const BASE = import.meta.env.BASE_URL || '/';
+export const {events} = read('branches.json');
+const BASE = import.meta.env?.BASE_URL || '/';
 const mediaLock = read('media-lock.json');
 export const mediaUrl = (relative) => {
   const path = relative.replace(/^\//, '');
   const version = mediaLock['public/'+path]?.sha256.slice(0,12);
   return BASE+path+(version ? '?v='+version : '');
 };
-export const posterUrl = id => mediaUrl(`posters/poster-${id}.webp`);
+export function cardUrl(relative,width=undefined) {
+  const path='public/'+relative.replace(/^\//, '');
+  return BASE+thumbnail(path,mediaLock[path].sha256,width);
+}
+export const posterUrl = id => cardUrl(`posters/poster-${id}.webp`);
 // 人物墙和关系节点共用短名。组织、身份说明不当作角色名。
 const shortNames = {
   'nick-fury':'尼克·弗瑞', 'jane-foster':'简·福斯特', 'america-chavez':'美国小姐',
@@ -61,8 +67,9 @@ export function characterLabel(c) {
   const name=c.name.split('（')[0];
   return shortNames[c.id] || (name.length<=4 ? name : c.alias.split('（')[0]);
 }
-export const portraitUrl = id => mediaUrl(`portraits/portrait-${id}.webp`);
+export const portraitUrl = id => cardUrl(`portraits/portrait-${id}.webp`);
 export const backdropUrl = name => mediaUrl(`backdrops/${name}.webp`);
+export const mobileBackdropUrl = id => cardUrl('backdrops/work-'+id+'.webp',mobileWidth);
 export const workBackdropUrl = id => backdropUrl('work-'+id);
 // 页面链接 helper（加 base 前缀）
 export const pageUrl = (path) => `${BASE}${path.replace(/^\//, '')}`;

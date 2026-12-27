@@ -7,7 +7,7 @@ import DoomBrief from '../../components/DoomBrief.astro';
 import CrossWork from '../../components/CrossWork.astro';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
-import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, workBackdropUrl, mediaUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
+import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, mobileBackdropUrl, workBackdropUrl, mediaUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
 
 export async function getStaticPaths() {
   const { sortedEntries } = await import('../../lib/data.mjs');
@@ -52,7 +52,10 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
   <article class="work-detail">
     <!-- 全宽头图 -->
     <section class="wd-hero full-bleed">
-      <img data-guard={w.id} class="wd-hero__bg" src={heroSrc} alt="" aria-hidden="true" />
+      <picture>
+        <source media="(max-width: 640px)" srcset={mobileBackdropUrl(w.id)}/>
+        <img data-guard={w.id} class="wd-hero__bg" src={heroSrc} alt="" aria-hidden="true" />
+      </picture>
       <div class="wd-hero__shade"></div>
       <div class="wd-hero__inner">
         <p class="wd-hero__year">剧情 · {w.yearLabel}</p>

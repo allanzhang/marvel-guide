@@ -16,7 +16,7 @@ for (const file of readdirSync(root, { recursive:true })) {
   if (/title="[^"]*<span/.test(html)) errors.add(url+' 术语提示包含非法标签');
   if (!html.includes('rel="canonical" href="'+new URL(site).origin+url+'"')) errors.add('canonical 不匹配 '+url);
   pages.set(url, new Set(ids));
-  for (const [,ref] of html.matchAll(/\s(?:href|src|data-later)="([^"]+)"/g)) refs.push([url,ref.replace(/&(?:amp|#38);/g,'&')]);
+  for (const [,ref] of html.matchAll(/\s(?:href|src|srcset|data-later|data-original)="([^"]+)"/g)) refs.push([url,ref.replace(/&(?:amp|#38);/g,'&')]);
 }
 for (const item of JSON.parse(readFileSync(join(root,'search.json'),'utf8'))) refs.push([base,item.href]);
 for (const [source,ref] of refs) {

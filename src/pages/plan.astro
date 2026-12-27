@@ -252,7 +252,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       const link=document.createElement('a');
       link.href=w.href;
       const img=new Image();
-      img.src=w.poster;img.alt='';img.loading='lazy';
+      img.loading='lazy';img.alt='';img.src=w.poster;
       const body=document.createElement('div');
       const tag=document.createElement('small');
       tag.textContent=(repeat?'重温':step.seen?'已看':String(++index).padStart(2,'0'))+' · '+w.type+' · '+durationLabel(minutes[w.id]);

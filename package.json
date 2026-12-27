@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare-assets.mjs",
+    "prebuild": "node scripts/prepare-assets.mjs",
     "dev": "astro dev",
     "build": "astro build && node scripts/gen-sitemap.mjs && node scripts/check-site.mjs && node scripts/check-priority.mjs && node scripts/check-metadata.mjs",
     "preview": "astro preview",

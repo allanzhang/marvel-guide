@@ -35,3 +35,17 @@ export function search(pool,q){
   }).filter(r=>r.rank<4||norm(r.item.terms).includes(term))
     .sort((a,b)=>a.rank-b.rank).map(r=>r.item);
 }
+
+// Only store the non-repeated part of the search terms. The full names
+// suffix is reconstructed on load, preserving substring and alias matching.
+export function pack({kind,label,href,names,terms,requires,safeLabel}){
+  const prefix=terms.slice(0,-names.join(' ').length);
+  const row=[kind,label,href.slice(1),names.slice(1),prefix===label+' '?'':prefix];
+  if(requires)row.push(requires,safeLabel);
+  return row;
+}
+export function unpack([kind,label,path,aliases,prefix,requires,safeLabel],base){
+  const names=[label,...aliases];
+  const terms=(prefix||label+' ')+names.join(' ');
+  return {kind,label,href:base+path,names,terms,...(requires?{requires,safeLabel}:{})};
+}

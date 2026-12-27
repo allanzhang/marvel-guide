@@ -1,7 +1,7 @@
 ---
 import Explore from '../components/Explore.astro';
 import Base from '../layouts/Base.astro';
-import { workById, charById, characterLabel, mediaUrl, sortedEras, posterUrl, portraitUrl, workBackdropUrl, pageUrl } from '../lib/data.mjs';
+import { workById, charById, characterLabel, mediaUrl, cardUrl, sortedEras, posterUrl, portraitUrl, mobileBackdropUrl, workBackdropUrl, pageUrl } from '../lib/data.mjs';
 import rules from '../../content/prep.json';
 const features = [
   ['avengers-doomsday','复仇者联盟 5','毁灭之日','从《终局之战》接上新故事。认清三个世界的英雄，读懂毁灭博士的野心。','智能补课','plan/?target=avengers-doomsday','电影详情'],
@@ -14,7 +14,7 @@ const picks = [
 ];
 const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','sue-storm','bucky-barnes'];
 const catalog=Object.values(workById).filter(w=>w.releaseStatus!=='upcoming').map(w=>({
-  id:w.id,title:w.title.split('（')[0],poster:posterUrl(w.id),href:pageUrl('works/'+w.id),
+  id:w.id,title:w.title.split('（')[0],poster:posterUrl(w.id),original:mediaUrl(`posters/poster-${w.id}.webp`),href:pageUrl('works/'+w.id),
   cast:w.characters,core:w.watchPriority==='must-watch',deps:(rules[w.id]?.[0]||'').split(' ').filter(Boolean)
 }));
 const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:characterLabel(c),portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id)}]));
@@ -24,8 +24,11 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
     <div aria-live="polite">
     {features.map(([id,series,name,description,action,url,detail],i)=>(
       <article hidden={i!==0}>
-        <img class="only-safe art" loading="lazy" src={posterUrl(id)} alt=""/>
-        <img data-guard={id} loading={i===0?"eager":"lazy"} src={workBackdropUrl(id)} fetchpriority={i===0?'high':'low'} alt="" />
+        <img class="only-safe art" loading="lazy" src={mediaUrl(`posters/poster-${id}.webp`)} alt=""/>
+        <picture>
+          <source media="(max-width: 640px)" srcset={mobileBackdropUrl(id)}/>
+          <img data-guard={id} loading={i===0?"eager":"lazy"} src={workBackdropUrl(id)} fetchpriority={i===0?'high':'low'} alt="" />
+        </picture>
         <div class="copy container-wide">
           <p class="franchise">{series}</p>
           <h1>{name}</h1>
@@ -62,7 +65,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
       <a id="topic" hidden href={pageUrl('plan/?target=avengers-doomsday')}>单独规划复联 5 补课路线 ↗</a>
       <div class="rail">
         {picks.map(([id,note])=><a href={pageUrl('works/'+id)}>
-          <img data-later={posterUrl(id)} alt="" width="300" height="450" />
+          <img decoding="async" data-later={posterUrl(id)} data-original={mediaUrl(`posters/poster-${id}.webp`)} alt="" width="300" height="450" />
           <h3>{workById[id].title.split('（')[0]}</h3><p data-guard={id}>{note}</p>
         </a>)}
       </div>
@@ -84,7 +87,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
       <header><h2>按篇章回顾主线</h2><a href={pageUrl('timeline')}>完整时间线 ↗</a></header>
       <div class="chapters">
         {sortedEras.map(era=><a href={pageUrl('recap#era-'+era.id)}>
-          <img class="spoiling" data-later={mediaUrl(era.backdropUrl)} alt="" loading="lazy"/>
+          <img class="spoiling" data-later={cardUrl(era.backdropUrl)} alt="" loading="lazy"/>
           <span>{era.years}</span><h3>{era.name.split('（')[0]}</h3>
         </a>)}
       </div>
@@ -110,7 +113,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
   new ResizeObserver(updateArrows).observe(rail);
   updateArrows();
   const shelves=document.querySelector<HTMLElement>('.shelves')!.dataset;
-  type Film={id:string;title:string;href:string;poster:string;deps:string[];cast:string[];core:boolean};
+  type Film={id:string;title:string;href:string;poster:string;original:string;deps:string[];cast:string[];core:boolean};
   const works:Film[]=JSON.parse(shelves.works!);
   const faces=JSON.parse(shelves.faces!);
 
@@ -122,6 +125,11 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
   const media=new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting){
       const img=entry.target as HTMLImageElement;
+      img.onerror=()=>{
+        img.onerror=null;
+        const original=img.dataset.original;
+        if(original)img.src=original;
+      };
       img.src=img.dataset.later!;
       media.unobserve(img);
     }
@@ -150,6 +158,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
       rail.replaceChildren(...films.map(w=>{
         const a=originalFilms[0].cloneNode(true) as HTMLAnchorElement;
         a.href=w.href;a.querySelector('img')!.removeAttribute('src');a.querySelector('img')!.dataset.later=w.poster;
+        a.querySelector('img')!.dataset.original=w.original;
         a.querySelector('h3')!.textContent=w.title;
         const note=a.querySelector('p')!;
         note.removeAttribute('data-guard');note.removeAttribute('data-clear');
@@ -169,7 +178,7 @@ const faces=Object.fromEntries(Object.values(charById).map(c=>[c.id,{title:chara
     });
     rail.scrollLeft=0;updateArrows();
   }
-  window.addEventListener('pageshow',personalize);
+  window.addEventListener('pageshow',e=>{if(e.persisted)personalize()});
   window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('marvel-guide:watch:'))personalize()});
   personalize();
   const slides=Array.from(document.querySelectorAll<HTMLElement>('.marquee article'));

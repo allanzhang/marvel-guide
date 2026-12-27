@@ -1,10 +1,13 @@
 // 构建后的搜索索引与剧情数据回归。避免只验证源 JSON、漏掉页面映射问题。
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { search } from '../src/lib/search.mjs';
+import {base} from '../site.mjs';
+import { search,unpack } from '../src/lib/search.mjs';
 
 const read = file => JSON.parse(readFileSync(file,'utf8'));
 const pool = read('dist/search.json');
+const packed = read('src/generated/index.json');
+assert.deepEqual(packed.map(row=>unpack(row,base)),pool,'浏览器索引必须完整保留别名、路径和剧透依赖');
 for (const [q, path] of Object.entries({
   '复联４':'works/endgame','复联 5':'works/avengers-doomsday','美队':'characters/steve-rogers',
   '蜘蛛侠3':'works/spider-man-no-way-home','钢铁侠':'characters/tony-stark',

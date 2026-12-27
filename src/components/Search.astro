@@ -1,17 +1,15 @@
----
-import { pageUrl } from '../lib/data.mjs';
----
 <button id="find" aria-label="全站搜索" aria-haspopup="dialog">
   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
   <span>搜索</span><kbd>/</kbd>
 </button>
-<dialog id="finder" aria-label="全站搜索" data-src={pageUrl('search.json')}>
+<dialog id="finder" aria-label="全站搜索">
   <form method="dialog"><input type="search" placeholder="搜索电影、人物、概念或问题" aria-label="搜索词" autofocus/><button>关闭</button></form>
   <p role="status"></p><div class="results"></div>
 </dialog>
 <script>
   import {unlocked} from '../lib/shield';
-  import {search,norm} from '../lib/search.mjs';
+  import index from '../generated/index.json';
+  import {search,norm,unpack} from '../lib/search.mjs';
   const modal = document.querySelector<HTMLDialogElement>('#finder')!;
   const input = modal.querySelector('input')!;
   modal.addEventListener('keydown',e=>{
@@ -20,7 +18,7 @@ import { pageUrl } from '../lib/data.mjs';
   const list = modal.querySelector('.results')!;
   const status = modal.querySelector('p')!;
   type Entry = { requires?:string[]; safeLabel?:string; label:string; kind:string; href:string; terms:string; names:string[] };
-  let data:Entry[] = [];
+  const data:Entry[] = index.map(row=>unpack(row,import.meta.env.BASE_URL));
 
   function render(){
     const term = norm(input.value);
@@ -45,18 +43,10 @@ import { pageUrl } from '../lib/data.mjs';
     }
     list.scrollTop=0;
   }
-  window.addEventListener('shieldchange',()=>{if(data.length)render()});
-  async function openSearch(){
+  window.addEventListener('shieldchange',()=>{if(modal.open)render()});
+  function openSearch(){
     modal.showModal();
     input.select();
-    if(!data.length){
-      status.textContent='正在读取图鉴…';
-      try {
-        const response=await fetch(modal.dataset.src!);
-        if(!response.ok) throw Error();
-        data=await response.json();
-      }catch{status.textContent='索引加载失败，请关闭后重试'; return}
-    }
     render();
   }
   document.querySelector('#find')!.addEventListener('click',openSearch);
@@ -65,7 +55,7 @@ import { pageUrl } from '../lib/data.mjs';
       e.preventDefault();openSearch();
     }
   });
-  input.addEventListener('input',()=>{if(data.length)render()});
+  input.addEventListener('input',()=>{if(modal.open)render()});
   input.addEventListener('keydown',e=>{
     if(e.key==='Enter' && !e.isComposing){e.preventDefault();list.querySelector('a')?.click()}
     if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('a')?.focus()}

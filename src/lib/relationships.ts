@@ -5,6 +5,15 @@ import { network, shortestPath, categories } from './network.mjs';
 import {splitVersions,originals} from './versions.mjs';
 type Person = {terms:string[];world?:string;base?:string;variant?:{note:string;href:string};id:string;name:string;label:string;alias:string;portrait:string;href:string;works:string[]};
 type Edge = {records:{from:string;type:string;text:string}[];works:Set<string>};
+// Native lazy loading can still pull the entire filmography on a phone.
+const filmImages=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting || !target.isConnected)continue;
+    const img=target as HTMLImageElement;
+    img.src=img.dataset.poster!;
+    filmImages.unobserve(img);
+  }
+},{rootMargin:'180px 0px'});
 const el = (id:string) => document.getElementById(id)!;
 const data = el('dataset').dataset;
 const people:Person[] = splitVersions(JSON.parse(data.people!), JSON.parse(data.versions!));
@@ -54,6 +63,8 @@ function avatar(id:string, index?:number){
   const node=document.createElement(index===undefined?'a':'button');
   node.className='node';
   const img=new Image();
+  img.decoding='async';
+  img.fetchPriority=index===undefined?'high':'auto';
   img.src=p.portrait;
   img.alt='';
   const text=document.createElement('span');
@@ -116,10 +127,14 @@ function select(id:string){
   version.hidden=!version.childElementCount;
   const ids=edge?Array.from(edge.works):(graph===complete?person(root).works:[]);
   el('sources').hidden=!ids.length;
+  filmImages.disconnect();
   el('films').replaceChildren(...ids.map(key=>{
     const a=document.createElement('a'),img=new Image();
     a.href=works[key].href;
-    img.src=works[key].poster;
+    img.loading='lazy';
+    img.fetchPriority='low';
+    img.dataset.poster=works[key].poster;
+    filmImages.observe(img);
     img.alt='';
     a.append(img,works[key].label+' ↗');
     return a;
@@ -179,7 +194,7 @@ function display(root:string, picked='', to='', filter='全部'){
       for(const [next,edge] of graph.get(id)!){
         if(next===root)continue;
         const button=document.createElement('button');
-        const img=new Image();img.src=person(next).portrait;img.alt='';
+        const img=new Image();img.loading='lazy';img.src=person(next).portrait;img.alt='';
         button.append(img,label(next)+' · '+edge.records[0].type);
         button.onclick=()=>{display(id,next);updateUrl();el('orbit').scrollIntoView({block:'center'})};
         branch.append(button);
@@ -236,8 +251,8 @@ function display(root:string, picked='', to='', filter='全部'){
     route.slice(1).forEach((id,i)=>{
       const btn=document.createElement('button');
       const edge=graph.get(route[i])!.get(id)!;
-      const photo=new Image();photo.src=person(route[i]).portrait;photo.alt='';
-      const end=new Image();end.src=person(id).portrait;end.alt='';
+      const photo=new Image();photo.loading='lazy';photo.src=person(route[i]).portrait;photo.alt='';
+      const end=new Image();end.loading='lazy';end.src=person(id).portrait;end.alt='';
       const note=document.createElement('small');
       note.textContent=edge.records[0].type;
       btn.append(photo,nameOf(route[i]),note,end,nameOf(id));

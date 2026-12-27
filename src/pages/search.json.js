@@ -1,6 +1,5 @@
-import { sortedEntries, characters, concepts, faq, recap, pageUrl } from '../lib/data.mjs';
+import { sortedEntries, characters, concepts, faq, recap, pageUrl, events } from '../lib/data.mjs';
 
-import {events} from '../../content/branches.json';
 import {versions} from '../lib/versions.mjs';
 import {aliases} from '../lib/search.mjs';
 export function GET() {

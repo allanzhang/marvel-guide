@@ -1,7 +1,7 @@
 ---
 import FilterBar from '../../components/FilterBar.astro';
 import Base from '../../layouts/Base.astro';
-import { concepts, conceptOrder, pageUrl, backdropUrl } from '../../lib/data.mjs';
+import { concepts, conceptOrder, pageUrl, cardUrl } from '../../lib/data.mjs';
 
 const byCat = (cat) => concepts.filter((c) => c.category === cat);
 ---
@@ -26,7 +26,7 @@ const byCat = (cat) => concepts.filter((c) => c.category === cat);
             {members.map((c) => (
               <a data-entry class="ccard" href={pageUrl(`concepts/${c.id}`)}>
                 <div class="ccard__media">
-                  <img src={backdropUrl(c.id)} alt={c.name} loading="lazy" />
+                  <img src={cardUrl(`backdrops/${c.id}.webp`)} alt={c.name} loading="lazy" />
                 </div>
                 <div class="ccard__body">
                   <h3 class="ccard__name">{c.name.split('（')[0]}</h3>

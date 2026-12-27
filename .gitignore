@@ -14,3 +14,7 @@ docs/
 AGENTS.md
 
 .tmdb-cache/
+
+# Derived by scripts/prepare-assets.mjs
+public/thumbs/
+src/generated/

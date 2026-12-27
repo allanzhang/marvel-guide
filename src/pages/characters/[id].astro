@@ -3,7 +3,7 @@ import {versions,originals} from '../../lib/versions.mjs';
 import { biography, chinese } from '../../lib/biography.mjs';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
-import { characters, eraById, storyOrder, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
+import { characters, eraById, storyOrder, mediaUrl, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
 
 export async function getStaticPaths() {
   return characters.map((c) => ({ params: { id: c.id }, props: { c } }));
@@ -51,7 +51,7 @@ const universeEn = {
         <a class="explore-link" href={pageUrl('relationships/?person='+c.id)}>查看人物关系图谱 ↗</a>
       </div>
       <div class="pd-hero__portrait">
-        <img class="pd-hero__portrait-img" width="540" height="720" src={portraitUrl(c.id)} alt={displayName} />
+        <img class="pd-hero__portrait-img" width="540" height="720" src={mediaUrl(`portraits/portrait-${c.id}.webp`)} alt={displayName} />
       </div>
     </div>
   </section>
