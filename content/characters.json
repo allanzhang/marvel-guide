@@ -17,7 +17,8 @@
       "age-of-ultron",
       "civil-war",
       "infinity-war",
-      "endgame"
+      "endgame",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -871,7 +872,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "拥有精湛医术的外科医生"
   },
   {
     "id": "tchalla",
@@ -1080,7 +1082,8 @@
           "evolution": "从绑架者到真正的父亲，勇度在护卫队2中为他牺牲。"
         }
       ]
-    }
+    },
+    "safeIntro": "从地球来到太空的冒险者"
   },
   {
     "id": "gamora",
@@ -1634,7 +1637,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "阿斯加德的二王子，擅长幻术和计谋。"
   },
   {
     "id": "ultron",
@@ -1803,7 +1807,8 @@
     "role": "她见证了超级士兵计划的诞生，是史蒂夫精神世界的锚点。史蒂夫在终局之战中放弃英雄身份穿越回过去选择与她共度一生，两人的感情线是漫威电影宇宙（the Marvel Cinematic Universe）最动人的支线之一。",
     "storyline": "1943年参与超级士兵计划，与美国队长（Captain America）并肩作战并建立感情。史蒂夫坠海后她继续为神盾局（S.H.I.E.L.D.）的前身服务，终局之战中，老年史蒂夫将这段感情带到了圆满结局。",
     "movies": [
-      "captain-america-first-avenger"
+      "captain-america-first-avenger",
+      "avengers-doomsday"
     ],
     "series": [
       "agent-carter"
@@ -1922,7 +1927,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "史蒂夫的童年挚友"
   },
   {
     "id": "sam-wilson",
@@ -1992,7 +1998,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "擅长空中救援的退伍军人"
   },
   {
     "id": "pepper-potts",
@@ -2037,7 +2044,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "托尼信赖的工作伙伴"
   },
   {
     "id": "james-rhodes",
@@ -2111,7 +2119,8 @@
       "civil-war",
       "ant-man-and-wasp",
       "endgame",
-      "ant-man-3"
+      "ant-man-3",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -2328,7 +2337,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "卡玛泰姬的法师"
   },
   {
     "id": "ancient-one",
@@ -2434,7 +2444,8 @@
     "storyline": "在红房子（Red Room）接受训练，与娜塔莎重逢后联手瓦解红房子（Red Room）阴谋，2023年娜塔莎牺牲后成为新的黑寡妇（Black Widow）。",
     "movies": [
       "black-widow",
-      "thunderbolts"
+      "thunderbolts",
+      "avengers-doomsday"
     ],
     "series": [
       "hawkeye"
@@ -2450,6 +2461,11 @@
           "title": "继承黑寡妇",
           "work": "hawkeye",
           "summary": "误以为克林特害死娜塔莎，最终和解并继承黑寡妇身份。"
+        },
+        {
+          "title": "走进虚无",
+          "work": "thunderbolts",
+          "summary": "叶莲娜走进虚无寻找鲍勃，队友也跟了进来。大家陪他直面创伤，救回被吞没的人。"
         }
       ],
       "relationships": [
@@ -2562,7 +2578,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "萨卡星的战士"
   },
   {
     "id": "shuri",
@@ -2579,7 +2596,8 @@
       "black-panther-1",
       "infinity-war",
       "endgame",
-      "black-panther-2"
+      "black-panther-2",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -2624,7 +2642,8 @@
     "role": "多元宇宙（the Multiverse）时代的新生代英雄代表。他接过了十环组织（Ten Rings）的传承，也是复仇者联盟在新时代需要拉拢的力量之一。",
     "storyline": "2024年直面父亲文武（Wenwu）与十环往事，觉醒十环之力，成为新一代守护者。此后的故事延续到多元宇宙（the Multiverse）的更大冲突中。",
     "movies": [
-      "shang-chi-1"
+      "shang-chi-1",
+      "avengers-doomsday"
     ],
     "characterArc": {
       "stages": [
@@ -2649,7 +2668,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "在旧金山生活的武术高手"
   },
   {
     "id": "ikaris",
@@ -2739,7 +2759,7 @@
     "universe": "sacred",
     "who": "来自遥远未来的时间旅行者，拥有操控时间线、穿越多元宇宙（the Multiverse）的可怕能力。他自称征服者康（Kang the Conqueror），坚信自己命中注定要统御所有时间线——而最可怕的是，他不是一个，而是无数个散布在不同宇宙的变体。",
     "role": "《蚁人3》里被流放的征服者，与《洛基》里的遗留之人是不同的变体。两人的故事解释了为什么有人想控制时间线。",
-    "storyline": "2025年在量子领域（Quantum Realm）被斯科特·朗（Scott Lang）一家发现，试图逃回现实；其背后的变体军团预示着一场跨时间线的征服战争。",
+    "storyline": "被放逐的征服者康试图借助皮姆粒子离开量子领域。斯科特和霍普阻止了他，其他变体在片尾集会。",
     "movies": [
       "ant-man-3"
     ],
@@ -2765,7 +2785,7 @@
         {
           "with": "loki",
           "type": "时间线对手",
-          "evolution": "从TVA中的操控者到被洛基间接杀死，他的死释放了所有康变体。",
+          "evolution": "遗留之人让洛基和希尔维选择是否接管 TVA。洛基试图劝阻，希尔维杀死了遗留之人。",
           "keyWorks": [
             "loki"
           ]
@@ -2834,7 +2854,7 @@
     "universe": "sacred",
     "who": "《惊奇队长（Captain Marvel）》中卡罗尔挚友玛丽亚·兰博的女儿，成年后成为神剑局特工。她多次穿越旺达幻视（WandaVision）的魔法结界，身体被重构，获得了操控电磁光谱（Photon）的能力。",
     "role": "连接《惊奇队长（Captain Marvel）》与《旺达幻视（WandaVision）》两条线的关键人物，也是《惊奇队长（Captain Marvel）2》的光速纠缠核心之一。",
-    "storyline": "1995年以孩童身份登场，2023年在《旺达幻视（WandaVision）》中觉醒光谱（Photon）能力，2026年与惊奇队长（Captain Marvel）、卡玛拉组队。",
+    "storyline": "1995 年以孩童身份登场，成年后在西景镇获得能力。到《惊奇队长2》时，她已经是宇航员，与卡罗尔和卡玛拉一起行动。",
     "movies": [
       "the-marvels"
     ],
@@ -2951,7 +2971,7 @@
     "universe": "multi",
     "who": "天才科学家，能任意伸缩身体的「神奇先生（Mister Fantastic）」。他是神奇四侠（Fantastic Four）的领袖，也是多元宇宙（the Multiverse）中最聪明的头脑之一。",
     "role": "多元宇宙（the Multiverse）时代的科学家阵营代表。神奇四侠作为漫威「第一家庭」，其加入标志着更多平行宇宙力量进入主线。",
-    "storyline": "2025年在平行宇宙的太空实验中获得能力，与家人组成神奇四侠，成为多元宇宙（the Multiverse）时代的关键新力量。",
+    "storyline": "地球-828 拥有复古未来风格的六十年代。太空任务改变了里德、苏、约翰尼和本。四年后，已是公众英雄的神奇四侠必须面对行星吞噬者的威胁，同时守护自己的家人。",
     "movies": [
       "fantastic-four-1",
       "avengers-doomsday"
@@ -2986,7 +3006,7 @@
     "universe": "multi",
     "who": "里德的妻子，能隐身并制造力场的「隐形女（Invisible Woman）」。她是神奇四侠（Fantastic Four）中最沉稳可靠的核心成员。",
     "role": "神奇四侠的中坚力量，代表了多元宇宙（the Multiverse）时代的新英雄家族。",
-    "storyline": "2025年与家人一同获得能力，加入神奇四侠对抗宇宙级威胁。",
+    "storyline": "地球-828 拥有复古未来风格的六十年代。太空任务改变了里德、苏、约翰尼和本。四年后，已是公众英雄的神奇四侠必须面对行星吞噬者的威胁，同时守护自己的家人。",
     "movies": [
       "fantastic-four-1",
       "avengers-doomsday"
@@ -3123,7 +3143,8 @@
     "role": "《黑豹（Black Panther）2》的核心反派。他以振金（Vibranium）为筹码向世界宣战，与瓦坎达（Wakanda）的冲突本质是「两个被世界遗忘的文明如何自处」的碰撞。",
     "storyline": "2025年在《黑豹（Black Panther）2》中浮出水面，与瓦坎达（Wakanda）对抗，最终达成脆弱的停战。",
     "movies": [
-      "black-panther-2"
+      "black-panther-2",
+      "avengers-doomsday"
     ],
     "series": [],
     "characterArc": {
@@ -3774,7 +3795,8 @@
           ]
         }
       ]
-    }
+    },
+    "safeIntro": "擅长计算机技术的斯凯"
   },
   {
     "id": "jennifer-walters",
@@ -3817,7 +3839,7 @@
     "tagline": "谁有权决定世界的秩序？",
     "group": "villains",
     "isCoreSix": false,
-    "who": "毁灭博士名叫维克多·冯·杜姆。小罗伯特·唐尼曾出演钢铁侠，这次饰演的是杜姆。",
+    "who": "维克多·冯·杜姆由小罗伯特·唐尼饰演。在原著漫画里，他是拉脱维尼亚的统治者，兼通科学与魔法，也是里德·理查兹的宿敌。电影中的人物经历以银幕呈现为准。",
     "role": "当三个宇宙面临危机，杜姆想按自己的意志重建秩序。复仇者、神奇四侠和 X 战警都被卷入其中。",
     "storyline": "理解杜姆，可以先想一个问题。如果拯救自己的世界需要替另一个世界决定命运，谁有资格做这个选择？",
     "movies": [
@@ -3850,5 +3872,680 @@
         }
       ]
     }
+  },
+  {
+    "id": "johnny-storm",
+    "name": "约翰尼·斯托姆（Johnny Storm）",
+    "alias": "霹雳火（Human Torch）",
+    "tagline": "苏的弟弟，能以火焰包裹全身并高速飞行。",
+    "group": "solo",
+    "isCoreSix": false,
+    "who": "苏的弟弟，能以火焰包裹全身并高速飞行。",
+    "role": "他和姐姐苏在同一次太空任务中获得能力，一起保卫地球-828。",
+    "storyline": "《复仇者联盟5》公开阵容包含约翰尼·斯托姆。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "fantastic-four-1",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "人物背景",
+          "work": "fantastic-four-1",
+          "summary": "他和姐姐苏在同一次太空任务中获得能力，一起保卫地球-828。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "姐弟",
+          "evolution": "他和姐姐苏在同一次太空任务中获得能力，一起保卫地球-828。",
+          "keyWorks": [
+            "fantastic-four-1"
+          ],
+          "with": "sue-storm"
+        }
+      ]
+    },
+    "monogram": true
+  },
+  {
+    "id": "ben-grimm",
+    "name": "本·格林（Ben Grimm）",
+    "alias": "石头人（The Thing）",
+    "tagline": "神奇四侠的飞行员，拥有岩石般的外表和巨力。",
+    "group": "solo",
+    "isCoreSix": false,
+    "who": "神奇四侠的飞行员，拥有岩石般的外表和巨力。",
+    "role": "本是里德的老朋友，也是第一家庭面对行星吞噬者时的坚实后盾。",
+    "storyline": "《复仇者联盟5》公开阵容包含本·格林。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "fantastic-four-1",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "人物背景",
+          "work": "fantastic-four-1",
+          "summary": "本是里德的老朋友，也是第一家庭面对行星吞噬者时的坚实后盾。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "挚友",
+          "evolution": "本是里德的老朋友，也是第一家庭面对行星吞噬者时的坚实后盾。",
+          "keyWorks": [
+            "fantastic-four-1"
+          ],
+          "with": "reed-richards"
+        }
+      ]
+    },
+    "monogram": true
+  },
+  {
+    "id": "charles-xavier",
+    "name": "查尔斯·泽维尔（Charles Xavier）",
+    "alias": "X教授（Professor X）",
+    "tagline": "能够感知他人思想的变种人教育者。",
+    "group": "solo",
+    "isCoreSix": false,
+    "who": "能够感知他人思想的变种人教育者。",
+    "role": "X 教授主张与普通人共存，与万磁王在如何保护同胞上长期存在分歧。",
+    "storyline": "《复仇者联盟5》公开阵容包含查尔斯·泽维尔。人物背景沿用 X 战警系列介绍，不预设本片版本的经历。",
+    "movies": [
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "X 战警系列背景",
+          "work": "avengers-doomsday",
+          "summary": "X 教授主张与普通人共存，与万磁王在如何保护同胞上长期存在分歧。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "朋友与对手",
+          "evolution": "X 教授主张与普通人共存，与万磁王在如何保护同胞上长期存在分歧。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "magneto"
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "magneto",
+    "name": "埃里克·兰谢尔（Erik Lehnsherr）",
+    "alias": "万磁王（Magneto）",
+    "tagline": "能够操控磁场的变种人。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "能够操控磁场的变种人。",
+    "role": "保护变种人的共同目标让他与查尔斯相识，不同的手段又让两人分道扬镳。",
+    "storyline": "《复仇者联盟5》公开阵容包含埃里克·兰谢尔。人物背景沿用 X 战警系列介绍，不预设本片版本的经历。",
+    "movies": [
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "X 战警系列背景",
+          "work": "avengers-doomsday",
+          "summary": "保护变种人的共同目标让他与查尔斯相识，不同的手段又让两人分道扬镳。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "朋友与对手",
+          "evolution": "保护变种人的共同目标让他与查尔斯相识，不同的手段又让两人分道扬镳。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "charles-xavier"
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "cyclops",
+    "name": "斯科特·萨默斯（Scott Summers）",
+    "alias": "镭射眼（Cyclops）",
+    "tagline": "通过特制目镜控制双眼释放的冲击波。",
+    "group": "solo",
+    "isCoreSix": false,
+    "who": "通过特制目镜控制双眼释放的冲击波。",
+    "role": "作为泽维尔的学生，他经常承担 X 战警的战术指挥任务。",
+    "storyline": "《复仇者联盟5》公开阵容包含斯科特·萨默斯。人物背景沿用 X 战警系列介绍，不预设本片版本的经历。",
+    "movies": [
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "X 战警系列背景",
+          "work": "avengers-doomsday",
+          "summary": "作为泽维尔的学生，他经常承担 X 战警的战术指挥任务。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "师徒",
+          "evolution": "作为泽维尔的学生，他经常承担 X 战警的战术指挥任务。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "charles-xavier"
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "mystique",
+    "name": "瑞雯·达克霍姆（Raven Darkhölme）",
+    "alias": "魔形女（Mystique）",
+    "tagline": "可以改变外貌，模仿他人形态的变种人。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "可以改变外貌，模仿他人形态的变种人。",
+    "role": "在早期 X 战警电影中，她曾利用变形能力协助万磁王潜入重地。",
+    "storyline": "《复仇者联盟5》公开阵容包含瑞雯·达克霍姆。人物背景沿用 X 战警系列介绍，不预设本片版本的经历。",
+    "movies": [
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "X 战警系列背景",
+          "work": "avengers-doomsday",
+          "summary": "在早期 X 战警电影中，她曾利用变形能力协助万磁王潜入重地。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "盟友",
+          "evolution": "在早期 X 战警电影中，她曾利用变形能力协助万磁王潜入重地。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "magneto"
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "nightcrawler",
+    "name": "库尔特·瓦格纳（Kurt Wagner）",
+    "alias": "夜行者（Nightcrawler）",
+    "tagline": "能在短距离内瞬间移动的变种人。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "能在短距离内瞬间移动的变种人。",
+    "role": "在 X 战警的故事中，夜行者擅长穿越障碍，与队友配合救援。",
+    "storyline": "《复仇者联盟5》公开阵容包含库尔特·瓦格纳。人物背景沿用 X 战警系列介绍，不预设本片版本的经历。",
+    "movies": [
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "X 战警系列背景",
+          "work": "avengers-doomsday",
+          "summary": "在 X 战警的故事中，夜行者擅长穿越障碍，与队友配合救援。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "队友",
+          "evolution": "在 X 战警的故事中，夜行者擅长穿越障碍，与队友配合救援。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ],
+          "with": "cyclops"
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "beast",
+    "name": "汉克·麦考伊（Hank McCoy）",
+    "alias": "野兽（Beast）",
+    "tagline": "拥有敏捷身手与深厚科学知识的变种人。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "拥有敏捷身手与深厚科学知识的变种人。",
+    "role": "莫妮卡在另一个世界醒来时，汉克正在照看她。不同世界的汉克需区分看待。",
+    "storyline": "《复仇者联盟5》公开阵容包含汉克·麦考伊。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "the-marvels",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "人物背景",
+          "work": "the-marvels",
+          "summary": "莫妮卡在另一个世界醒来时，汉克正在照看她。不同世界的汉克需区分看待。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "救助伙伴",
+          "evolution": "莫妮卡在另一个世界醒来时，汉克正在照看她。不同世界的汉克需区分看待。",
+          "keyWorks": [
+            "the-marvels"
+          ],
+          "with": "monica-rambeau"
+        },
+        {
+          "with": "charles-xavier",
+          "type": "队友",
+          "evolution": "在 X 战警系列中，汉克与查尔斯是研究变种人能力的老伙伴。这里记录的是系列背景，不能据此推定不同电影中的他们都来自同一宇宙。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ]
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "gambit",
+    "name": "雷米·勒博（Remy LeBeau）",
+    "alias": "牌皇（Gambit）",
+    "tagline": "能向物体注入动能，惯用扑克牌作武器。",
+    "group": "solo",
+    "isCoreSix": false,
+    "who": "能向物体注入动能，惯用扑克牌作武器。",
+    "role": "在虚空里与死侍一行联手突围。其他世界的版本是否共享这段经历尚需区分。",
+    "storyline": "《复仇者联盟5》公开阵容包含雷米·勒博。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "deadpool-3",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "人物背景",
+          "work": "deadpool-3",
+          "summary": "在虚空里与死侍一行联手突围。其他世界的版本是否共享这段经历尚需区分。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "盟友",
+          "evolution": "在虚空里与死侍一行联手突围。其他世界的版本是否共享这段经历尚需区分。",
+          "keyWorks": [
+            "deadpool-3"
+          ],
+          "with": "deadpool"
+        }
+      ]
+    },
+    "monogram": true,
+    "searchTerms": [
+      "X战警成员",
+      "X-Men character"
+    ]
+  },
+  {
+    "id": "mbaku",
+    "name": "姆巴库（M’Baku）",
+    "alias": "贾巴里首领（Jabari Leader）",
+    "tagline": "瓦坎达山地部族贾巴里的领袖。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "瓦坎达山地部族贾巴里的领袖。",
+    "role": "他曾挑战特查拉的王位，后来在危急关头向对方伸出援手。",
+    "storyline": "《复仇者联盟5》公开阵容包含姆巴库。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "black-panther-1",
+      "black-panther-2",
+      "infinity-war",
+      "endgame",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "初次登场",
+          "work": "black-panther-1",
+          "summary": "瓦坎达山地部族贾巴里的领袖。"
+        },
+        {
+          "title": "再度行动",
+          "work": "endgame",
+          "summary": "姆巴库与瓦坎达的战士共同抵抗灭霸的军队。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "对手与盟友",
+          "evolution": "他曾挑战特查拉的王位，后来在危急关头向对方伸出援手。",
+          "keyWorks": [
+            "black-panther-1"
+          ],
+          "with": "tchalla"
+        }
+      ]
+    },
+    "monogram": true
+  },
+  {
+    "id": "namora",
+    "name": "纳摩拉（Namora）",
+    "alias": "塔洛坎战士（Talokan Warrior）",
+    "tagline": "守卫海底王国塔洛坎的战士。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "守卫海底王国塔洛坎的战士。",
+    "role": "她跟随纳摩对抗瓦坎达，也对两国停战的决定提出疑问。",
+    "storyline": "《复仇者联盟5》公开阵容包含纳摩拉。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "black-panther-2",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "人物背景",
+          "work": "black-panther-2",
+          "summary": "她跟随纳摩对抗瓦坎达，也对两国停战的决定提出疑问。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "下属",
+          "evolution": "她跟随纳摩对抗瓦坎达，也对两国停战的决定提出疑问。",
+          "keyWorks": [
+            "black-panther-2"
+          ],
+          "with": "namor"
+        }
+      ]
+    },
+    "monogram": true
+  },
+  {
+    "id": "john-walker",
+    "name": "约翰·沃克（John Walker）",
+    "alias": "美国密探（U.S. Agent）",
+    "tagline": "美国军方选出的盾牌接任者。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "美国军方选出的盾牌接任者。",
+    "role": "沃克被撤去美国队长头衔，山姆最终接过盾牌。沃克后来以美国密探身份行动。",
+    "storyline": "《复仇者联盟5》公开阵容包含约翰·沃克。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "thunderbolts",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "初次登场",
+          "work": "falcon-winter-soldier",
+          "summary": "美国军方选出的盾牌接任者。"
+        },
+        {
+          "title": "再度行动",
+          "work": "thunderbolts",
+          "summary": "沃克陷入金库的圈套，与叶莲娜等人合作。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "对手",
+          "evolution": "沃克被撤去美国队长头衔，山姆最终接过盾牌。沃克后来以美国密探身份行动。",
+          "keyWorks": [
+            "falcon-winter-soldier"
+          ],
+          "with": "sam-wilson"
+        }
+      ]
+    },
+    "monogram": true,
+    "series": [
+      "falcon-winter-soldier"
+    ],
+    "safeIntro": "美国军人"
+  },
+  {
+    "id": "red-guardian",
+    "name": "阿列克谢·肖斯塔科夫（Alexei Shostakov）",
+    "alias": "红色守卫（Red Guardian）",
+    "tagline": "曾在美国执行卧底任务的苏联超级士兵。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "曾在美国执行卧底任务的苏联超级士兵。",
+    "role": "在伪装家庭里扮演父亲的阿列克谢，多年后仍把叶莲娜当作女儿。",
+    "storyline": "《复仇者联盟5》公开阵容包含阿列克谢·肖斯塔科夫。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "black-widow",
+      "thunderbolts",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "初次登场",
+          "work": "black-widow",
+          "summary": "曾在美国执行卧底任务的苏联超级士兵。"
+        },
+        {
+          "title": "再度行动",
+          "work": "thunderbolts",
+          "summary": "阿列克谢赶去接应叶莲娜和她的伙伴。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "养父女",
+          "evolution": "在伪装家庭里扮演父亲的阿列克谢，多年后仍把叶莲娜当作女儿。",
+          "keyWorks": [
+            "black-widow"
+          ],
+          "with": "yelyena-belova"
+        }
+      ]
+    },
+    "monogram": true
+  },
+  {
+    "id": "ghost",
+    "name": "艾娃·斯塔尔（Ava Starr）",
+    "alias": "幽灵（Ghost）",
+    "tagline": "量子事故让她的身体可以穿透物质。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "量子事故让她的身体可以穿透物质。",
+    "role": "为了缓解量子失衡带来的痛苦，她与斯科特一行争夺实验设备。",
+    "storyline": "《复仇者联盟5》公开阵容包含艾娃·斯塔尔。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "ant-man-and-wasp",
+      "thunderbolts",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "初次登场",
+          "work": "ant-man-and-wasp",
+          "summary": "量子事故让她的身体可以穿透物质。"
+        },
+        {
+          "title": "再度行动",
+          "work": "thunderbolts",
+          "summary": "艾娃在金库遭到伏击，与其他幸存者一起寻找出路。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "对手",
+          "evolution": "为了缓解量子失衡带来的痛苦，她与斯科特一行争夺实验设备。",
+          "keyWorks": [
+            "ant-man-and-wasp"
+          ],
+          "with": "scott-lang"
+        }
+      ]
+    },
+    "monogram": true
+  },
+  {
+    "id": "bob-reynolds",
+    "name": "鲍勃·雷诺兹（Bob Reynolds）",
+    "alias": "哨兵（Sentry）",
+    "tagline": "秘密实验的幸存者，拥有惊人的力量。",
+    "group": "solo",
+    "isCoreSix": false,
+    "who": "秘密实验的幸存者，拥有惊人的力量。",
+    "role": "哨兵的另一面虚无吞没纽约。叶莲娜找到鲍勃，陪他面对最痛苦的回忆。",
+    "storyline": "《复仇者联盟5》公开阵容包含鲍勃·雷诺兹。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "thunderbolts",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "人物背景",
+          "work": "thunderbolts",
+          "summary": "哨兵的另一面虚无吞没纽约。叶莲娜找到鲍勃，陪他面对最痛苦的回忆。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "伙伴",
+          "evolution": "哨兵的另一面虚无吞没纽约。叶莲娜找到鲍勃，陪他面对最痛苦的回忆。",
+          "keyWorks": [
+            "thunderbolts"
+          ],
+          "with": "yelyena-belova"
+        }
+      ]
+    },
+    "monogram": true,
+    "safeIntro": "金库里的神秘男子"
+  },
+  {
+    "id": "joaquin-torres",
+    "name": "华金·托雷斯（Joaquin Torres）",
+    "alias": "新猎鹰（Falcon）",
+    "tagline": "擅长空中侦察的美国空军军官。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "擅长空中侦察的美国空军军官。",
+    "role": "从协助山姆搜集情报到接过猎鹰的飞翼，华金逐渐成为他的空中搭档。",
+    "storyline": "《复仇者联盟5》公开阵容包含华金·托雷斯。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "captain-america-4",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "初次登场",
+          "work": "falcon-winter-soldier",
+          "summary": "擅长空中侦察的美国空军军官。"
+        },
+        {
+          "title": "再度行动",
+          "work": "captain-america-4",
+          "summary": "从协助山姆搜集情报到接过猎鹰的飞翼，华金逐渐成为他的空中搭档。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "搭档",
+          "evolution": "从协助山姆搜集情报到接过猎鹰的飞翼，华金逐渐成为他的空中搭档。",
+          "keyWorks": [
+            "falcon-winter-soldier",
+            "captain-america-4"
+          ],
+          "with": "sam-wilson"
+        }
+      ]
+    },
+    "monogram": true,
+    "series": [
+      "falcon-winter-soldier"
+    ],
+    "safeIntro": "美国空军军官"
+  },
+  {
+    "id": "cassie-lang",
+    "name": "凯西·朗（Cassie Lang）",
+    "alias": "蚁人之女（Cassie）",
+    "tagline": "斯科特的女儿，对量子技术充满好奇。",
+    "group": "support",
+    "isCoreSix": false,
+    "who": "斯科特的女儿，对量子技术充满好奇。",
+    "role": "斯科特想弥补错过的成长岁月，凯西则希望像父亲一样亲自帮助别人。",
+    "storyline": "《复仇者联盟5》公开阵容包含凯西·朗。可从下方关联作品回顾人物经历。",
+    "movies": [
+      "ant-man-1",
+      "ant-man-and-wasp",
+      "endgame",
+      "ant-man-3",
+      "avengers-doomsday"
+    ],
+    "characterArc": {
+      "stages": [
+        {
+          "title": "初次登场",
+          "work": "ant-man-1",
+          "summary": "斯科特的女儿，对量子技术充满好奇。"
+        },
+        {
+          "title": "再度行动",
+          "work": "ant-man-3",
+          "summary": "斯科特想弥补错过的成长岁月，凯西则希望像父亲一样亲自帮助别人。"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "父女",
+          "evolution": "斯科特想弥补错过的成长岁月，凯西则希望像父亲一样亲自帮助别人。",
+          "keyWorks": [
+            "endgame",
+            "ant-man-3"
+          ],
+          "with": "scott-lang"
+        }
+      ]
+    },
+    "monogram": true
   }
 ]

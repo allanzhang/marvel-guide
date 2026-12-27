@@ -10,6 +10,7 @@ import { pageUrl } from '../lib/data.mjs';
   <p role="status"></p><div class="results"></div>
 </dialog>
 <script>
+  import {search,norm} from '../lib/search.mjs';
   const modal = document.querySelector<HTMLDialogElement>('#finder')!;
   const input = modal.querySelector('input')!;
   modal.addEventListener('keydown',e=>{
@@ -17,13 +18,13 @@ import { pageUrl } from '../lib/data.mjs';
   });
   const list = modal.querySelector('.results')!;
   const status = modal.querySelector('p')!;
-  type Entry = { label:string; kind:string; href:string; terms:string };
+  type Entry = { label:string; kind:string; href:string; terms:string; names:string[] };
   let data:Entry[] = [];
-  const norm = (s:string) => s.toLowerCase().replace(/[\s·：:（）-]/g,'');
+
   function render(){
     const term = norm(input.value);
     const pool=document.documentElement.hasAttribute('data-safe')?data.filter(x=>!['主线','问答'].includes(x.kind)):data;
-    const hits = term ? pool.filter(x=>norm(x.terms).includes(term)) : pool.slice(0,6);
+    const hits:Entry[] = search(pool,term);
     status.textContent = term ? (hits.length ? '找到 '+hits.length+' 条结果' : '没有匹配结果，试试更短的关键词') : '近期作品';
     list.replaceChildren(...hits.map(x=>{
       const a=document.createElement('a');

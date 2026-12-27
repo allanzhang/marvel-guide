@@ -45,18 +45,19 @@ const excerpt = (text) => {
 };
 const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
   ...state,
-  name: charById[state.id]?.alias || charById[state.id]?.name || state.id,
+  name: charById[state.id]?.name || state.id,
 }));
 ---
 
-<Base title={`${w.title} · 漫威电影世界图鉴`} description={`${w.title}：${(w.summary || '').slice(0, 120)}…`}>
+<Base title={`${w.title} · 漫威电影世界图鉴`} description={`${w.title} · 剧情导读、人物与补课路线`}>
   <article class="work-detail">
     <!-- 全宽头图 -->
     <section class="wd-hero full-bleed">
       <img data-guard={w.id} class="wd-hero__bg" src={heroSrc} alt="" aria-hidden="true" />
       <div class="wd-hero__shade"></div>
       <div class="wd-hero__inner">
-        <p class="wd-hero__year">{w.yearLabel}</p>
+        <p class="wd-hero__year">剧情 · {w.yearLabel}</p>
+        <p class="original">{isSeries(w) ? '播出' : w.releaseStatus === 'upcoming' ? '计划上映' : '上映'} · {w.releaseLabel}</p>
         <h1 class="wd-hero__title">{w.title.split('（')[0]}</h1>
         {w.title.includes('（') && <p class="original">{w.title.slice(w.title.indexOf('（')+1,-1)}</p>}
         <p data-guard={w.id} class="wd-hero__subtitle">{w.subtitle}</p>
@@ -127,7 +128,9 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
                 {w.aftermath.setup?.length > 0 && (
                   <div>
                     <b>埋下</b>
+                    <Guard works={w.aftermath.setupWorks || [w.id]} prompt="伏笔涉及未看作品">
                     <ul>{w.aftermath.setup.map((item) => <li set:html={enrichText(item)}></li>)}</ul>
+                    </Guard>
                   </div>
                 )}
                 {w.aftermath.payoff?.length > 0 && (
@@ -155,6 +158,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
         </section>
       )}
 
+      {(w.backgroundNote || w.relationsNote || w.timelineNote || w.crossUniverseNote) && <Guard prompt="跨作品背景与注解">
       {(w.backgroundNote || w.relationsNote || w.timelineNote) && (
         <section class="wd-section">
           <h2>观众须知</h2>
@@ -170,6 +174,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
           <p>{w.crossUniverseNote}</p>
         </section>
       )}
+      </Guard>}
     </div>
 
     <!-- 剧照 -->
@@ -188,12 +193,13 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
     {wCharacters.length > 0 && (
       <section class="wd-cast">
         <div class="container-wide">
-          <h2 class="wd-cast__title">出场人物</h2>
+          <h2 class="wd-cast__title">{w.id === "avengers-doomsday" ? "公开阵容" : "出场人物"} · {wCharacters.length}</h2>
+          {w.id === "avengers-doomsday" && <a class="explore-link" href="https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters">查看 Disney+ 角色名单 ↗</a>}
           <div class="wd-cast__grid">
             {wCharacters.map((c) => (
               <a class="cast" href={pageUrl(`characters/${c.id}`)}>
                 <img src={portraitUrl(c.id)} alt={c.name} loading="lazy" />
-                <span>{charById[c.id]?.alias || c.name}</span>
+                <span><span class="spoiling">{c.alias.split('（')[0]}<br/></span>{c.name.split('（')[0]}</span>
               </a>
             ))}
             </div>
@@ -213,6 +219,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
 
     <!-- 影评 -->
     {sortedReviews.length > 0 && (
+      <Guard prompt="影评可能涉及其他作品">
       <section class="wd-reviews">
         <div class="wd-reviews__inner">
           <h2>精选影评</h2>
@@ -229,6 +236,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
           ))}
         </div>
       </section>
+      </Guard>
     )}
 
     </Guard>

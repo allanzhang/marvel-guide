@@ -58,7 +58,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     'doctor-strange-2':'理解不同现实之间的边界',
     'deadpool-3':'认识变种人和跨宇宙旅行',
     'captain-america-4':'了解山姆面对的政治环境',
-    thunderbolts:'熟悉叶莲娜与巴基所在的队伍',
+    thunderbolts:'认识叶莲娜、巴基与金库里的鲍勃',
     'infinity-war':'回顾灭霸与无限宝石的争夺',
     'avengers-1':'认识初代复仇者如何合作',
     'civil-war':'理解超级英雄之间的理念分歧',
@@ -68,7 +68,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
     'spider-man-no-way-home':'了解彼得与平行世界的联系',
     'guardians-1':'了解银河护卫队成员的来历'
   };
-  const previous=new Map<string,'none'|'later'>();
+
   function draw(){
     const target=works.get(goal.value)!;
     const seen=new Set(all.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
@@ -111,9 +111,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       mark.setAttribute('aria-label',w.title+' '+mark.textContent);
       mark.onclick=()=>{
         try{
-          const before=readWatch(w.id);
-          if(before!=='seen')previous.set(w.id,before);
-          writeWatch(w.id,step.seen?(previous.get(w.id)||'none'):'seen');
+          writeWatch(w.id,step.seen?'none':'seen');
           get('problem').textContent='';
           if(step.seen)done.open=true;
           draw();

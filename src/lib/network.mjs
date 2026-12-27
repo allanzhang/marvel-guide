@@ -34,7 +34,7 @@ export function shortestPath(links, start, end) {
 export function categories(edge) {
   const types=edge.records.map(r=>r.type).join(' ');
   const groups=[];
-  if (/挚爱|爱人|伴侣|家人|父|母|兄|姐妹|姨母|暧昧/.test(types)) groups.push('亲密关系');
+  if (/挚爱|爱人|伴侣|家人|父|母|兄|姐弟|姐妹|姨母|暧昧/.test(types)) groups.push('亲密关系');
   if (/导师|师徒|继承|传承/.test(types)) groups.push('师徒传承');
   if (/对手|对立|仇人|冲突|宿敌|追捕|利用|牺牲品|工具|毁灭者|背叛|误会|镜像/.test(types)) groups.push('对立冲突');
   if (/搭档|盟友|队友|朋友|伙伴|战友|好友|挚友|同类|庇护|知己|共事|下属|守护|信任|托付/.test(types)) groups.push('伙伴盟友');

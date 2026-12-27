@@ -4,7 +4,7 @@
     "title": "神盾局特工（Agents of S.H.I.E.L.D.）",
     "subtitle": "剧集 · 7 季",
     "year": 2013,
-    "yearLabel": "2013–2020",
+    "yearLabel": "2013 起 · 跨多条时间线",
     "eraId": "era-assembly",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它是神盾局的独立延伸线，不了解它也能看懂电影中的关键转折。",
@@ -48,14 +48,15 @@
       "/stills/still-agents-of-shield-2.webp",
       "/stills/still-agents-of-shield-3.webp",
       "/stills/still-agents-of-shield-4.webp"
-    ]
+    ],
+    "releaseLabel": "2013–2020"
   },
   {
     "id": "loki",
     "title": "洛基（Loki）",
     "subtitle": "剧集 · 2 季",
     "year": 2023,
-    "yearLabel": "S1 2021 · S2 2023",
+    "yearLabel": "2012 分支 · TVA 时间之外",
     "eraId": "era-multiverse",
     "watchPriority": "must-watch",
     "skipImpact": "如果不看这部，TVA、神圣时间线、时间分支和多元宇宙的核心规则都会缺解释。",
@@ -64,9 +65,9 @@
     "isMajorEvent": true,
     "order": 1,
     "backgroundNote": "观众须知·背景：终局之战中，2012年纽约大战的洛基（Loki）带着宇宙魔方（the Tesseract）逃走，被时间变异管理局（the Time Variance Authority, TVA）逮捕——本剧是这条分支洛基（Loki）的故事，发生在主时间线之外。",
-    "relationsNote": "人物关系：本剧主角是「另一条时间线的洛基（Loki）」，与电影中的洛基（Loki）并非同一个；关键人物包括时间变异管理局（the Time Variance Authority）特工莫比乌斯（Mobius）、女版洛基（Loki）希尔维（Sylvie），以及贯穿多元宇宙（the Multiverse）的「遗留之人（He Who Remains）」——即康（Kang）（Kang the Conqueror）的一个变体。",
+    "relationsNote": "洛基与莫比乌斯和希尔维追查 TVA 的来历，发现时间线的管理者是遗留之人。",
     "timelineNote": "时间线衔接：本剧是理解多元宇宙（the Multiverse）与康（Kang）的关键。看完《复仇者联盟（The Avengers）4》后看本剧，再看《蚁人（Ant-Man）3》《奇异博士（Doctor Strange）2》会更懂时间线分支的由来。",
-    "summary": "终局之战中，2012年纽约大战的洛基（Loki）带着宇宙魔方（the Tesseract）逃走，被时间变异管理局（TVA）逮捕——本剧就是这条分支洛基（Loki）的故事。第一季中，洛基（Loki）被迫与TVA合作追查时间线异常，遇见了自己的女版变体希尔维，两人一路揭开TVA的真相：所谓「神圣时间线（the Sacred Timeline）」不过是「遗留之人（He Who Remains）」——征服者康（Kang the Conqueror）的终极变体——为掌控时间而裁剪出的剧本。当遗留之人（He Who Remains）在与希尔维的对峙中死去，无数时间线分支瞬间失控，多元宇宙（the Multiverse）正式开启。第二季里，洛基（Loki）直面自己造成的混乱，在时间线崩坏与无数康（Kang）的变体威胁下，最终做出选择：独自坐上时间王座，守护所有时间线的平衡。这部剧是整个多元宇宙（the Multiverse）时代的基石，其核心观点是——每个人都在自由意志与既定命运之间挣扎，而洛基（Loki）这个「诡计之神（God of Mischief）」，最终却成了最无私的守护者。",
+    "summary": "从 2012 年纽约逃走的洛基被 TVA 逮捕。他与莫比乌斯、希尔维一道追查时间线被裁剪的原因。希尔维在时间尽头杀死遗留之人。第二季中，洛基发现时间隐力装置无法容纳无限增长的分支，最终亲自维系这些时间线。",
     "characters": [
       "loki"
     ],
@@ -110,8 +111,8 @@
     ],
     "aftermath": {
       "setup": [
-        "无数康变体涌出，为量子狂潮和秘密战争铺路。",
-        "洛基成为多元宇宙战争中位置特殊的变量。"
+        "TVA 转而监测遗留之人的变体。",
+        "分支存续，各条时间线上的人可以自行选择未来。"
       ],
       "payoff": [
         "回收终局时间劫案中 2012 洛基逃脱的分支。"
@@ -123,20 +124,22 @@
         },
         {
           "id": "kang",
-          "state": "以遗留之人和多变体形式成为阶段威胁框架。"
+          "state": "遗留之人死去后，TVA 开始监测他的变体。"
         }
       ]
-    }
+    },
+    "releaseLabel": "S1 2021 · S2 2023",
+    "timelineTrack": "parallel"
   },
   {
     "id": "wandavision",
     "title": "旺达幻视（WandaVision）",
     "subtitle": "剧集 · 1 季",
     "year": 2023,
-    "yearLabel": "2021",
+    "yearLabel": "2023 · 终局后数周",
     "eraId": "era-multiverse",
     "watchPriority": "must-watch",
-    "skipImpact": "如果不看这部，猩红女巫的力量觉醒、幻视复活和她后续黑化的动机都会缺关键过渡。",
+    "skipImpact": "会错过西景镇事件、旺达的魔法和莫妮卡能力的来源。",
     "type": "series",
     "seasons": "S1",
     "isMajorEvent": true,
@@ -144,7 +147,7 @@
     "backgroundNote": "观众须知·背景：故事发生在《复仇者联盟4：终局之战（Avengers: Endgame）》之后，旺达（绯红女巫）因失去幻视（Vision）与两个孩子，用混沌魔法（Chaos Magic）在郊区小镇西景镇（Westview）制造了一片虚构的「情景喜剧」世界。",
     "relationsNote": "人物关系：本剧解释旺达如何从复仇者变成《奇异博士（Doctor Strange）2》中的反派绯红女巫（Scarlet Witch）；幻视（Vision）以被旺达重塑的形态登场；莫妮卡·兰博（Monica Rambeau）在本剧觉醒能力，为《惊奇队长2（The Marvels）》铺垫。",
     "timelineNote": "时间线衔接：建议在《奇异博士2：疯狂多元宇宙（Doctor Strange in the Multiverse of Madness）》之前观看本剧，否则无法理解旺达为何黑化。",
-    "summary": "终局之战后，旺达与幻视（Vision）在一座叫西景镇（Westview）的小镇过着看似完美的家庭生活——但一切都透着诡异：他们像情景喜剧一样历经上世纪各年代的生活，而镇上的居民其实全被旺达的混沌魔法（Chaos Magic）控制。剧集以复古情景喜剧的形式层层剥开真相：这方「乐园」是旺达在失去幻视（Vision）与两个孩子后，用悲伤编织的避难所。她不愿承认现实，幻视（Vision）的「尸体」被她重塑成理想中的丈夫，镇民则成了这场大型幻想剧的「演员」。随着天剑局的介入与真相浮出，旺达终于正视自己的创伤，在告别幻视（Vision）的最后一刻说出全剧最动人的台词：「悲伤是什么？是永不消逝的爱。」这部剧表面是超英故事，内核却是一场关于丧亲、创伤与疗愈的心理剧，也直接解释了旺达为何在《奇异博士（Doctor Strange）2》中走向失控。",
+    "summary": "终局之后，旺达在西景镇和幻视过上了情景喜剧里的理想生活，还迎来了双胞胎比利和汤米。随着外界不断尝试联络，旺达不得不面对自己创造的幻境给居民造成的痛苦。解除结界，也意味着要与家人道别。",
     "characters": [
       "wanda-maximoff",
       "vision",
@@ -198,7 +201,7 @@
       "characterStates": [
         {
           "id": "wanda-maximoff",
-          "state": "放开西景镇幻境，却被黑暗神书进一步吞噬。"
+          "state": "解除结界，隐居并研读黑暗神书。"
         },
         {
           "id": "vision",
@@ -206,31 +209,37 @@
         },
         {
           "id": "monica-rambeau",
-          "state": "能力被激活，后续接入惊奇队长线。"
+          "state": "穿越西景镇的屏障后获得新能力。"
         }
+      ],
+      "setupWorks": [
+        "doctor-strange-2"
       ]
-    }
+    },
+    "releaseLabel": "2021"
   },
   {
     "id": "falcon-winter-soldier",
     "title": "猎鹰与冬兵（The Falcon and the Winter Soldier）",
     "subtitle": "剧集 · 1 季",
-    "year": 2023,
-    "yearLabel": "2021",
+    "year": 2024,
+    "yearLabel": "终局后约半年",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，山姆·威尔逊接受美国队长身份的过程会缺完整铺垫。",
     "type": "series",
     "seasons": "S1",
     "isMajorEvent": false,
-    "order": 3,
+    "order": -2,
     "backgroundNote": "观众须知·背景：承接《终局之战》结尾——美国队长（Captain America）把盾牌交给了猎鹰（Falcon）山姆·威尔逊（Sam Wilson）。本剧讲述他是否接任美队（Cap）的心路历程。",
     "relationsNote": "人物关系：主角是猎鹰（Falcon）（Sam Wilson）与冬兵巴基（Bucky Barnes）；反派是「旗帜粉碎者」组织。本剧为《美国队长（Captain America）4》中山姆正式成为新美队（Cap）做铺垫。",
     "timelineNote": "时间线衔接：看完《复仇者联盟（The Avengers）4》后看本剧，再看《美国队长4：勇敢新世界（Captain America: Brave New World）》更连贯。",
     "summary": "终局之战结尾，美国队长（Captain America）把盾牌交给了猎鹰（Falcon）山姆·威尔逊（Sam Wilson），本剧讲述他接任美队（Cap）的挣扎与成长。战后世界并不太平：响指（the Snap）五年留下的人口危机催生了「旗帜粉碎者」组织，他们反对世界恢复原状，主张回到人口减半的「更好时代」。山姆与冬兵巴基这对互看不顺眼的搭档被迫联手追查，一路上山姆不断自我怀疑——一个没有血清的黑人，配得上美国队长（Captain America）这面盾牌吗？巴基则在努力摆脱「冬日战士（Winter Soldier）」的杀戮阴影。两人从针锋相对到真正理解彼此，山姆最终明白：美队（Cap）的力量从来不在血清，而在信念与担当。这部剧的核心观点，是对「美国队长（Captain America）」这一象征的重新定义——它属于所有愿意承担责任的人，而非某个被选中的白人。",
     "characters": [
       "sam-wilson",
-      "bucky-barnes"
+      "bucky-barnes",
+      "john-walker",
+      "joaquin-torres"
     ],
     "quotes": [
       "I am Captain America."
@@ -262,24 +271,25 @@
       "/stills/still-falcon-winter-soldier-2.webp",
       "/stills/still-falcon-winter-soldier-3.webp",
       "/stills/still-falcon-winter-soldier-4.webp"
-    ]
+    ],
+    "releaseLabel": "2021"
   },
   {
     "id": "hawkeye",
     "title": "鹰眼（Hawkeye）",
     "subtitle": "剧集 · 1 季",
     "year": 2024,
-    "yearLabel": "2021",
+    "yearLabel": "2024 · 圣诞节",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，你会晚一点认识凯特·毕肖普，也会少看到鹰眼的终局后状态。",
     "type": "series",
     "seasons": "S1",
     "isMajorEvent": false,
-    "order": 4,
+    "order": 9,
     "backgroundNote": "观众须知·背景：圣诞节前的纽约，鹰眼（Hawkeye）克林特·巴顿（Clint Barton）想和家人过个普通节日，却被年轻女孩凯特·毕肖普（Kate Bishop）卷入一场阴谋。",
     "relationsNote": "人物关系：引入新角色凯特·毕肖普（Kate Bishop），她是鹰眼（Hawkeye）的继承人；反派涉及叶莲娜·贝洛娃（Yelena Belova）——她在追查姐姐黑寡妇（Black Widow）之死的真相。",
-    "timelineNote": "时间线衔接：紧接《复仇者联盟（The Avengers）4》，建议先看过《黑寡妇（Black Widow）》电影再观看，能理解叶莲娜的动机。",
+    "timelineNote": "时间线衔接：故事发生在 2024 年圣诞节前夕。建议先看《黑寡妇》，了解叶莲娜的背景。",
     "summary": "圣诞前夕的纽约，鹰眼（Hawkeye）克林特·巴顿（Clint Barton）只想和家人过个普通节日，却被年轻射手凯特·毕肖普卷入一场阴谋。凯特是克林顿的超级粉丝，无意间捡到他昔日作为「浪人」的套装，引来黑帮追杀。两人被迫组队查明真相：这套装牵扯出克林顿在响指（the Snap）五年间以「浪人」身份杀戮黑帮的黑暗过往，而黑寡妇（Black Widow）的妹妹叶莲娜也在暗中追踪克林顿，为姐姐之死讨说法。剧中凯特·毕肖普接过了鹰眼（Hawkeye）的衣钵，成为新一代神射手；克林顿则在节日氛围中与自己的过去和解，把这份责任传承给更年轻的人。这部剧节奏轻快、充满节日温情，核心观点是英雄也会疲惫、也会犯错，而真正的传承是把经验与责任交给下一代。",
     "characters": [
       "clint-barton",
@@ -317,14 +327,15 @@
       "/stills/still-hawkeye-2.webp",
       "/stills/still-hawkeye-3.webp",
       "/stills/still-hawkeye-4.webp"
-    ]
+    ],
+    "releaseLabel": "2021"
   },
   {
     "id": "moon-knight",
     "title": "月光骑士（Moon Knight）",
     "subtitle": "剧集 · 1 季",
     "year": 2024,
-    "yearLabel": "2022",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它主要建立月光骑士的独立神话体系，不承担多元宇宙主线的衔接责任。",
@@ -369,14 +380,15 @@
       "/stills/still-moon-knight-2.webp",
       "/stills/still-moon-knight-3.webp",
       "/stills/still-moon-knight-4.webp"
-    ]
+    ],
+    "releaseLabel": "2022"
   },
   {
     "id": "ms-marvel",
     "title": "惊奇女士（Ms. Marvel）",
     "subtitle": "剧集 · 1 季",
     "year": 2024,
-    "yearLabel": "2022",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，卡玛拉·克汗的能力来源和《惊奇队长2》中的三人关系会缺背景。",
@@ -421,14 +433,15 @@
       "/stills/still-ms-marvel-2.webp",
       "/stills/still-ms-marvel-3.webp",
       "/stills/still-ms-marvel-4.webp"
-    ]
+    ],
+    "releaseLabel": "2022"
   },
   {
     "id": "secret-invasion",
     "title": "秘密入侵（Secret Invasion）",
     "subtitle": "剧集 · 1 季",
     "year": 2025,
-    "yearLabel": "2023",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它补充斯克鲁人政治阴谋和弗瑞的独立危机，对电影主线的直接影响有限。",
@@ -467,14 +480,15 @@
       "/stills/still-secret-invasion-2.webp",
       "/stills/still-secret-invasion-3.webp",
       "/stills/still-secret-invasion-4.webp"
-    ]
+    ],
+    "releaseLabel": "2023"
   },
   {
     "id": "agent-carter",
     "title": "特工卡特（Agent Carter）",
     "subtitle": "剧集 · 2 季",
     "year": 1946,
-    "yearLabel": "S1 2015 · S2 2016",
+    "yearLabel": "1946–1947",
     "eraId": "era-ww2",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它补充佩姬·卡特在二战后建立神盾局过程中的工作线，不承担电影主线解释责任。",
@@ -507,14 +521,15 @@
       "/stills/still-agent-carter-2.webp",
       "/stills/still-agent-carter-3.webp",
       "/stills/still-agent-carter-4.webp"
-    ]
+    ],
+    "releaseLabel": "S1 2015 · S2 2016"
   },
   {
     "id": "she-hulk",
     "title": "女浩克（She-Hulk: Attorney at Law）",
     "subtitle": "剧集 · 1 季",
     "year": 2024,
-    "yearLabel": "2022",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它是法律喜剧支线，主要扩展女浩克的日常与世界观彩蛋。",
@@ -559,14 +574,15 @@
       "/stills/still-she-hulk-2.webp",
       "/stills/still-she-hulk-3.webp",
       "/stills/still-she-hulk-4.webp"
-    ]
+    ],
+    "releaseLabel": "2022"
   },
   {
     "id": "daredevil",
     "title": "夜魔侠（Daredevil）",
     "subtitle": "剧集 · 3 季",
     "year": 2015,
-    "yearLabel": "2015–2018",
+    "yearLabel": "约 2015 起",
     "eraId": "era-assembly",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它主要建立地狱厨房的街头秩序，对复仇者主线没有直接前置要求。",
@@ -607,14 +623,15 @@
       "/stills/still-daredevil-2.webp",
       "/stills/still-daredevil-3.webp",
       "/stills/still-daredevil-4.webp"
-    ]
+    ],
+    "releaseLabel": "2015–2018"
   },
   {
     "id": "jessica-jones",
     "title": "杰西卡·琼斯（Jessica Jones）",
     "subtitle": "剧集 · 3 季",
     "year": 2015,
-    "yearLabel": "2015–2019",
+    "yearLabel": "约 2015 起",
     "eraId": "era-assembly",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它补充杰茜卡·琼斯的个人创伤与反派关系，不影响后续电影理解。",
@@ -659,15 +676,16 @@
       "/stills/still-jessica-jones-2.webp",
       "/stills/still-jessica-jones-3.webp",
       "/stills/still-jessica-jones-4.webp"
-    ]
+    ],
+    "releaseLabel": "2015–2019"
   },
   {
     "id": "luke-cage",
     "title": "卢克·凯奇（Luke Cage）",
     "subtitle": "剧集 · 2 季",
     "year": 2016,
-    "yearLabel": "2016–2018",
-    "eraId": "era-assembly",
+    "yearLabel": "约 2016 起",
+    "eraId": "era-civil-war",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它是哈莱姆区的街头故事，只扩展世界观，不提供主线必需信息。",
     "type": "series",
@@ -711,15 +729,16 @@
       "/stills/still-luke-cage-2.webp",
       "/stills/still-luke-cage-3.webp",
       "/stills/still-luke-cage-4.webp"
-    ]
+    ],
+    "releaseLabel": "2016–2018"
   },
   {
     "id": "iron-fist",
     "title": "铁拳（Iron Fist）",
     "subtitle": "剧集 · 2 季",
     "year": 2017,
-    "yearLabel": "2017–2018",
-    "eraId": "era-assembly",
+    "yearLabel": "约 2017 起",
+    "eraId": "era-civil-war",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它是铁拳与昆岚起源的补充线，对电影主线没有直接影响。",
     "type": "series",
@@ -763,15 +782,16 @@
       "/stills/still-iron-fist-2.webp",
       "/stills/still-iron-fist-3.webp",
       "/stills/still-iron-fist-4.webp"
-    ]
+    ],
+    "releaseLabel": "2017–2018"
   },
   {
     "id": "defenders",
     "title": "捍卫者（The Defenders）",
     "subtitle": "剧集 · 1 季",
     "year": 2017,
-    "yearLabel": "2017",
-    "eraId": "era-assembly",
+    "yearLabel": "约 2017 起",
+    "eraId": "era-civil-war",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它把几位街头英雄集合起来，属于支线交汇，不是主线必读内容。",
     "type": "series",
@@ -813,15 +833,16 @@
       "/stills/still-defenders-2.webp",
       "/stills/still-defenders-3.webp",
       "/stills/still-defenders-4.webp"
-    ]
+    ],
+    "releaseLabel": "2017"
   },
   {
     "id": "punisher",
     "title": "惩罚者（The Punisher）",
     "subtitle": "剧集 · 2 季",
     "year": 2017,
-    "yearLabel": "2017–2019",
-    "eraId": "era-assembly",
+    "yearLabel": "约 2017 起",
+    "eraId": "era-civil-war",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它补充弗兰克·卡斯特的个人审判故事，不改变电影时间线的因果。",
     "type": "series",
@@ -853,6 +874,7 @@
       "/stills/still-punisher-2.webp",
       "/stills/still-punisher-3.webp",
       "/stills/still-punisher-4.webp"
-    ]
+    ],
+    "releaseLabel": "2017–2019"
   }
 ]

@@ -17,7 +17,7 @@ const priorityMeta = {
   <section class="tl-hero container-wide">
     <p class="tl-kicker">剧情时序 · 顺着读就懂 · TIMELINE</p>
     <h1 class="tl-page-title">漫威电影世界的时间线 <span class="en">The Marvel Timeline</span></h1>
-    <p class="tl-page-desc">以下按故事发生的先后排列，从二战前一直讲到多元宇宙（the Multiverse）时代。每个篇章都有一段导读，帮你在开始前先建立大框架。</p>
+    <p class="tl-page-desc">主线按故事时间大致排列，跨季剧集按起点归档。平行世界、TVA 与时间未定的作品单列在末尾。上映与播出年份仅供对照。</p>
     <div style="margin-top:24px"><Explore active="time" /></div>
   </section>
 
@@ -63,7 +63,9 @@ const priorityMeta = {
           <!-- 篇章内条目 -->
           <div class="era-entries container-wide">
             {eraEntries.map((m, i) => (
-              m.isMajorEvent ? (
+              <>
+              {m.timelineTrack && !eraEntries[i-1]?.timelineTrack && <h3 class="parallel-heading">平行世界与时间未定的作品</h3>}
+              {m.isMajorEvent ? (
                 <!-- 大事件全宽特别条目 -->
                 <article class="entry entry--major" id={m.id}>
                   <div data-guard={m.id} class="entry--major__media">
@@ -72,6 +74,7 @@ const priorityMeta = {
                   </div>
                   <div class="entry--major__body">
                     <span class="entry__year">{m.yearLabel}</span>
+                    <small class="release">{isSeries(m) ? "播出" : m.releaseStatus === "upcoming" ? "计划上映" : "上映"} · {m.releaseLabel}</small>
                     {m.watchPriority && <span class={`priority-badge priority-badge--${m.watchPriority}`}>{priorityMeta[m.watchPriority]?.label || m.watchPriority}</span>}
                     {isSeries(m) && <span class="entry__series-badge">剧集 · {m.seasons}</span>}
                     <h3 class="entry__title"><a href={pageUrl(`works/${m.id}`)} set:html={softenText(m.title)}></a></h3>
@@ -91,6 +94,7 @@ const priorityMeta = {
                       </div>
                     )}
                     <p class="entry__summary" set:html={enrichText(m.summary)}></p>
+                    {(m.backgroundNote || m.crossUniverseNote) && <Guard prompt="跨作品注解">
                     {m.backgroundNote && (
                       <div class="entry__know">
                         <span class="entry__know-label">观众须知 · Viewer's Guide</span>
@@ -100,6 +104,7 @@ const priorityMeta = {
                       </div>
                     )}
                     {m.crossUniverseNote && <p class="entry__note">{m.crossUniverseNote}</p>}
+                    </Guard>}
                     {m.quotes && m.quotes.length > 0 && (
                       <div class="entry__quotes">
                         <span class="entry__quotes-label">经典台词 · Iconic Quotes</span>
@@ -109,7 +114,7 @@ const priorityMeta = {
                       </div>
                     )}
                     <div class="entry__chars">
-                      {m.characters.map((cid) => <a class="char-chip" href={pageUrl(`characters/${cid}`)}>{charById[cid]?.alias || charById[cid]?.name}</a>)}
+                      {m.characters.map((cid) => <a class="char-chip" href={pageUrl(`characters/${cid}`)}>{charById[cid]?.name}</a>)}
                     </div>
                     </Guard>
                   </div>
@@ -122,6 +127,7 @@ const priorityMeta = {
                   </div>
                   <div class="entry__body">
                     <span class="entry__year">{m.yearLabel}</span>
+                    <small class="release">{isSeries(m) ? "播出" : m.releaseStatus === "upcoming" ? "计划上映" : "上映"} · {m.releaseLabel}</small>
                     {isSeries(m) && <span class="entry__series-badge">剧集 · {m.seasons}</span>}
                     <h3 class="entry__title"><a href={pageUrl(`works/${m.id}`)} set:html={softenText(m.title)}></a></h3>
                     <Guard works={[m.id]}>
@@ -140,6 +146,7 @@ const priorityMeta = {
                       </div>
                     )}
                     <p class="entry__summary" set:html={enrichText(m.summary)}></p>
+                    {(m.backgroundNote || m.crossUniverseNote) && <Guard prompt="跨作品注解">
                     {m.backgroundNote && (
                       <div class="entry__know">
                         <span class="entry__know-label">观众须知 · Viewer's Guide</span>
@@ -149,6 +156,7 @@ const priorityMeta = {
                       </div>
                     )}
                     {m.crossUniverseNote && <p class="entry__note">{m.crossUniverseNote}</p>}
+                    </Guard>}
                     {m.quotes && m.quotes.length > 0 && (
                       <div class="entry__quotes">
                         <span class="entry__quotes-label">经典台词 · Iconic Quotes</span>
@@ -158,12 +166,13 @@ const priorityMeta = {
                       </div>
                     )}
                     <div class="entry__chars">
-                      {m.characters.map((cid) => <a class="char-chip" href={pageUrl(`characters/${cid}`)}>{charById[cid]?.alias || charById[cid]?.name}</a>)}
+                      {m.characters.map((cid) => <a class="char-chip" href={pageUrl(`characters/${cid}`)}>{charById[cid]?.name}</a>)}
                     </div>
                     </Guard>
                   </div>
                 </article>
-              )
+              )}
+              </>
             ))}
           </div>
         </section>
@@ -350,6 +359,8 @@ const priorityMeta = {
   }
   .entry__media img { width: 100%; height: auto; display: block; }
   .entry__body { min-width: 0; }
+  .parallel-heading { margin:40px 0 24px; font-size:clamp(21px,3vw,32px); color:var(--accent); }
+  .release { display:block; color:var(--ink-soft); margin-bottom:8px; font-size:14px; }
   .entry__year {
     display: inline-block;
     font-family: var(--font-serif);

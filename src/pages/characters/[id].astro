@@ -1,7 +1,7 @@
 ---
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
-import { characters, eraById, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
+import { characters, eraById, storyOrder, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
 
 export async function getStaticPaths() {
   return characters.map((c) => ({ params: { id: c.id }, props: { c } }));
@@ -11,7 +11,7 @@ const { c } = Astro.props;
 const displayName = c.alias ? `${c.name} · ${c.alias}` : c.name;
 const cMovies = sortedMovies.filter((m) => c.movies.includes(m.id));
 const cSeries = sortedSeries.filter((s) => (c.series || []).includes(s.id));
-const cWorks = [...cMovies, ...cSeries].sort((a, b) => a.year - b.year || (a.order || 0) - (b.order || 0));
+const cWorks = [...cMovies, ...cSeries].sort(storyOrder);
 const arc = c.characterArc || { stages: [], relationships: [] };
 const arcStages = (arc.stages || []).map((stage) => ({ ...stage, work: workById[stage.work] })).filter((s) => s.work);
 const arcRelationships = (arc.relationships || []).map((rel) => ({
@@ -34,7 +34,7 @@ const universeEn = {
 }[c.universe] || '';
 ---
 
-<Base title={`${displayName} · 漫威电影世界图鉴`} description={`${displayName} 是谁、在漫威电影宇宙中的作用与完整故事线——${c.tagline || '漫威电影世界图鉴'}`}>
+<Base title={`${displayName} · 漫威电影世界图鉴`} description={`${displayName} 是谁、在漫威电影宇宙中的作用与完整故事线`}>
   <!-- 头图：左文右图（竖版肖像完整显示，不拉伸） -->
   <section class="pd-hero full-bleed">
     <div class="pd-hero__bg-gradient"></div>
@@ -43,6 +43,7 @@ const universeEn = {
         {isCrossUniverse && <span class="pd-hero__universe">{universeLabel}{universeEn && <em class="pd-hero__universe-en"> · {universeEn}</em>}</span>}
         <h1 class="pd-hero__name">{c.name}{c.alias && <span class="pd-hero__name-alias">{c.alias}</span>}</h1>
         <p class="pd-hero__tag spoiling">{c.tagline}</p>
+        <p class="pd-hero__tag only-safe">{c.safeIntro || c.tagline}</p>
         <a class="explore-link" href={pageUrl('relationships/?person='+c.id)}>查看人物关系图谱 ↗</a>
       </div>
       <div class="pd-hero__portrait">

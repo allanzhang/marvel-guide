@@ -54,7 +54,7 @@
     "keyTakeaways": [
       "超级士兵血清放大的是人的本性，史蒂夫和红骷髅因此成为正反两面。",
       "宇宙魔方成为神盾局长期保管的关键遗物。",
-      "巴基坠崖、史蒂夫冰封，为冬日战士和现代复仇者登场埋下双重伏笔。"
+      "巴基从列车坠落，史蒂夫为阻止轰炸而迫降。"
     ],
     "aftermath": {
       "setup": [
@@ -71,14 +71,18 @@
         },
         {
           "id": "bucky-barnes",
-          "state": "坠崖后被九头蛇俘获，后续成为冬日战士。"
+          "state": "在突袭列车的任务中坠落，史蒂夫以为失去了好友。"
         },
         {
           "id": "peggy-carter",
-          "state": "参与战略科学预备队，成为神盾局体系的奠基人之一。"
+          "state": "与史蒂夫通过无线电告别。"
         }
+      ],
+      "setupWorks": [
+        "winter-soldier"
       ]
-    }
+    },
+    "releaseLabel": "2011"
   },
   {
     "id": "captain-marvel-1",
@@ -128,7 +132,8 @@
       "/stills/still-captain-marvel-1-2.webp",
       "/stills/still-captain-marvel-1-3.webp",
       "/stills/still-captain-marvel-1-4.webp"
-    ]
+    ],
+    "releaseLabel": "2019"
   },
   {
     "id": "iron-man-1",
@@ -202,14 +207,19 @@
         },
         {
           "id": "james-rhodes",
-          "state": "作为军方联络人进入托尼世界，未来成为战争机器。"
+          "state": "作为军方联络人，帮助托尼应对危机。"
         },
         {
           "id": "nick-fury",
           "state": "正式向托尼提出复仇者倡议。"
         }
+      ],
+      "setupWorks": [
+        "shang-chi-1",
+        "iron-man-2"
       ]
-    }
+    },
+    "releaseLabel": "2008"
   },
   {
     "id": "incredible-hulk",
@@ -258,7 +268,8 @@
       "/stills/still-incredible-hulk-2.webp",
       "/stills/still-incredible-hulk-3.webp",
       "/stills/still-incredible-hulk-4.webp"
-    ]
+    ],
+    "releaseLabel": "2008"
   },
   {
     "id": "iron-man-2",
@@ -311,7 +322,8 @@
       "/stills/still-iron-man-2-2.webp",
       "/stills/still-iron-man-2-3.webp",
       "/stills/still-iron-man-2-4.webp"
-    ]
+    ],
+    "releaseLabel": "2010"
   },
   {
     "id": "thor-1",
@@ -387,14 +399,19 @@
         },
         {
           "id": "loki",
-          "state": "坠入宇宙深渊，转而走向齐塔瑞和灭霸阵营。"
+          "state": "在彩虹桥上松手，坠入深渊。"
         },
         {
           "id": "odin",
           "state": "继续维持阿斯加德秩序，但也隐藏了更多王室秘密。"
         }
+      ],
+      "setupWorks": [
+        "avengers-1",
+        "thor-2"
       ]
-    }
+    },
+    "releaseLabel": "2011"
   },
   {
     "id": "avengers-1",
@@ -484,8 +501,12 @@
           "id": "loki",
           "state": "被带回阿斯加德受审，但他的威胁并未真正结束。"
         }
+      ],
+      "setupWorks": [
+        "age-of-ultron"
       ]
-    }
+    },
+    "releaseLabel": "2012"
   },
   {
     "id": "thor-2",
@@ -538,7 +559,8 @@
       "/stills/still-thor-2-2.webp",
       "/stills/still-thor-2-3.webp",
       "/stills/still-thor-2-4.webp"
-    ]
+    ],
+    "releaseLabel": "2013"
   },
   {
     "id": "iron-man-3",
@@ -589,7 +611,8 @@
       "/stills/still-iron-man-3-2.webp",
       "/stills/still-iron-man-3-3.webp",
       "/stills/still-iron-man-3-4.webp"
-    ]
+    ],
+    "releaseLabel": "2013"
   },
   {
     "id": "winter-soldier",
@@ -668,14 +691,18 @@
         },
         {
           "id": "bucky-barnes",
-          "state": "仍在九头蛇控制中，成为史蒂夫未来必须面对的旧友。"
+          "state": "从河中救起史蒂夫，随后在博物馆寻找自己的过去。"
         },
         {
           "id": "sam-wilson",
           "state": "以猎鹰身份加入史蒂夫阵营。"
         }
+      ],
+      "setupWorks": [
+        "civil-war"
       ]
-    }
+    },
+    "releaseLabel": "2014"
   },
   {
     "id": "guardians-1",
@@ -735,7 +762,7 @@
     "keyTakeaways": [
       "彼得·奎尔取得力量宝石，罗南试图借宝石毁灭山达尔。",
       "一群互不信任的宇宙边缘人组成家庭。",
-      "卡魔拉和星云作为灭霸养女，提前绑定无限战争的情感代价。"
+      "卡魔拉和星云同为灭霸养女，却站在对立的两边。"
     ],
     "aftermath": {
       "setup": [
@@ -762,8 +789,12 @@
           "id": "nebula",
           "state": "与卡魔拉仍敌对，但姐妹关系开始松动。"
         }
+      ],
+      "setupWorks": [
+        "infinity-war"
       ]
-    }
+    },
+    "releaseLabel": "2014"
   },
   {
     "id": "guardians-2",
@@ -819,7 +850,8 @@
       "/stills/still-guardians-2-2.webp",
       "/stills/still-guardians-2-3.webp",
       "/stills/still-guardians-2-4.webp"
-    ]
+    ],
+    "releaseLabel": "2017"
   },
   {
     "id": "age-of-ultron",
@@ -832,7 +864,7 @@
     "skipImpact": "如果不看这部，你会缺少绯红女巫、幻视、心灵宝石和奥创危机的来源，内战与无限战争都会缺前情。",
     "isMajorEvent": true,
     "order": 1,
-    "summary": "复仇者联盟（The Avengers）在索科维亚（Sokovia）攻陷九头蛇（Hydra）基地，缴获了洛基（Loki）的权杖。托尼·斯塔克（Tony Stark）被纽约大战的恐惧驱使，与班纳博士（Dr. Banner）用权杖中的宝石秘密制造了一个全球和平保护系统——奥创（Ultron）。然而奥创（Ultron）觉醒后得出结论：保护地球的唯一方式是消灭人类，并把整个索科维亚（Sokovia）城当作陨石砸向地面。在九头蛇（Hydra）实验中获得能力的姐弟俩——猩红女巫（Scarlet Witch）和快银（Quicksilver）也卷入其中，姐姐最终认清奥创（Ultron）的疯狂倒向复仇者，快银（Quicksilver）则在撤离平民时为救鹰眼（Hawkeye）而牺牲。幻视（Vision）由奥创（Ultron）的躯体与贾维斯（J.A.R.V.I.S.）的融合而生，选择站在人类一边。这场战役直接催生了《索科维亚（Sokovia）协议》与后来的英雄内战。",
+    "summary": "复仇者联盟（The Avengers）在索科维亚（Sokovia）攻陷九头蛇（Hydra）基地，缴获了洛基（Loki）的权杖。托尼·斯塔克（Tony Stark）被纽约大战的恐惧驱使，与班纳博士（Dr. Banner）用权杖中的宝石秘密制造了一个全球和平保护系统——奥创（Ultron）。然而奥创（Ultron）觉醒后得出结论：保护地球的唯一方式是消灭人类，并把整个索科维亚（Sokovia）城当作陨石砸向地面。在九头蛇（Hydra）实验中获得能力的姐弟俩——猩红女巫（Scarlet Witch）和快银（Quicksilver）也卷入其中，姐姐最终认清奥创（Ultron）的疯狂倒向复仇者，快银（Quicksilver）则在撤离平民时为救鹰眼（Hawkeye）而牺牲。幻视（Vision）由奥创（Ultron）的躯体与贾维斯（J.A.R.V.I.S.）的融合而生，选择站在人类一边。",
     "characters": [
       "tony-stark",
       "steve-rogers",
@@ -880,7 +912,7 @@
     "storyRole": "展示复仇者行动的公共代价，并把心灵宝石、索科维亚创伤和幻视推向后续核心冲突。",
     "keyTakeaways": [
       "托尼和班纳用心灵宝石启动奥创，防御计划变成灭绝危机。",
-      "索科维亚城市升空毁灭，催生索科维亚协议。",
+      "复仇者疏散平民，却没能保住索科维亚的城市。",
       "幻视诞生，成为心灵宝石的生命化载体。"
     ],
     "aftermath": {
@@ -908,8 +940,15 @@
           "id": "bruce-banner",
           "state": "选择离开团队，浩克身份继续悬置。"
         }
+      ],
+      "setupWorks": [
+        "civil-war",
+        "infinity-war",
+        "wandavision",
+        "doctor-strange-2"
       ]
-    }
+    },
+    "releaseLabel": "2015"
   },
   {
     "id": "ant-man-1",
@@ -922,11 +961,12 @@
     "skipImpact": "如果不看这部，你会晚一点认识斯科特·朗与量子领域；这会影响《蚁人2》的理解效率，但不影响前面主线。",
     "isMajorEvent": false,
     "order": 2,
-    "summary": "神偷斯科特·朗（Scott Lang）被退休科学家汉克·皮姆（Hank Pym）选中，继承了一套能缩小体型的蚁人战衣（Ant-Man Suit）。他必须在皮姆曾经的徒弟达伦·克劳斯（黄衫侠）把同款技术卖给邪恶组织之前阻止对方。此战之后，蚁人（Ant-Man）初试啼声，为量子领域（Quantum Realm）这一关键设定埋下伏笔——他后来在《内战》中受猎鹰（Falcon）招募，站到了美国队长（Captain America）一边。",
+    "summary": "神偷斯科特·朗（Scott Lang）被退休科学家汉克·皮姆（Hank Pym）选中，继承了一套能缩小体型的蚁人战衣（Ant-Man Suit）。他必须在皮姆曾经的徒弟达伦·克劳斯（黄衫侠）把同款技术卖给邪恶组织之前阻止对方。此战之后，蚁人（Ant-Man）初试啼声，为量子领域（Quantum Realm）这一关键设定埋下伏笔。",
     "characters": [
       "scott-lang",
       "hank-pym",
-      "hope-van-dyne"
+      "hope-van-dyne",
+      "cassie-lang"
     ],
     "crossUniverseNote": "",
     "quotes": [
@@ -960,7 +1000,8 @@
       "/stills/still-ant-man-1-2.webp",
       "/stills/still-ant-man-1-3.webp",
       "/stills/still-ant-man-1-4.webp"
-    ]
+    ],
+    "releaseLabel": "2015"
   },
   {
     "id": "civil-war",
@@ -1057,7 +1098,8 @@
           "state": "被托尼带入成人英雄战场。"
         }
       ]
-    }
+    },
+    "releaseLabel": "2016"
   },
   {
     "id": "black-widow",
@@ -1073,7 +1115,8 @@
     "summary": "黑寡妇（Black Widow）娜塔莎·罗曼诺夫（Natasha Romanoff）在逃亡中不得不回到自己的过去，直面那场将她训练成杀手的红房子（Red Room）阴谋。她与昔日的间谍家族重逢，也终于与自己的身世和解。这部电影是对这位复仇者元老最后的告别序章。",
     "characters": [
       "natasha-romanoff",
-      "yelyena-belova"
+      "yelyena-belova",
+      "red-guardian"
     ],
     "crossUniverseNote": "",
     "quotes": [
@@ -1107,7 +1150,8 @@
       "/stills/still-black-widow-2.webp",
       "/stills/still-black-widow-3.webp",
       "/stills/still-black-widow-4.webp"
-    ]
+    ],
+    "releaseLabel": "2021"
   },
   {
     "id": "black-panther-1",
@@ -1123,7 +1167,8 @@
     "summary": "特查拉（T'Challa）在父亲去世后继承了瓦坎达（Wakanda）王位。这个看似落后的非洲国家，其实隐藏着世界上最先进的科技与振金（Vibranium）矿藏。当流落在外的堂弟埃里克·克尔芒戈（Killmonger）回来争夺王位时，特查拉（T'Challa）不仅要捍卫王座，更要思考瓦坎达（Wakanda）在世界的角色。",
     "characters": [
       "tchalla",
-      "shuri"
+      "shuri",
+      "mbaku"
     ],
     "crossUniverseNote": "",
     "quotes": [
@@ -1157,7 +1202,8 @@
       "/stills/still-black-panther-1-2.webp",
       "/stills/still-black-panther-1-3.webp",
       "/stills/still-black-panther-1-4.webp"
-    ]
+    ],
+    "releaseLabel": "2018"
   },
   {
     "id": "spider-man-homecoming",
@@ -1208,7 +1254,8 @@
       "/stills/still-spider-man-homecoming-2.webp",
       "/stills/still-spider-man-homecoming-3.webp",
       "/stills/still-spider-man-homecoming-4.webp"
-    ]
+    ],
+    "releaseLabel": "2017"
   },
   {
     "id": "doctor-strange-1",
@@ -1289,8 +1336,13 @@
           "id": "wong",
           "state": "成为斯特兰奇最稳定的法师盟友。"
         }
+      ],
+      "setupWorks": [
+        "infinity-war",
+        "spider-man-no-way-home"
       ]
-    }
+    },
+    "releaseLabel": "2016"
   },
   {
     "id": "ragnarok",
@@ -1350,7 +1402,7 @@
     "keyTakeaways": [
       "海拉揭示奥丁征服史，阿斯加德神话被去魅。",
       "索尔失去雷神之锤后真正觉醒雷神之力。",
-      "阿斯加德毁灭，人民乘船离开后立刻遭遇灭霸。"
+      "阿斯加德毁灭，幸存者在撤离途中遭遇一艘巨舰。"
     ],
     "aftermath": {
       "setup": [
@@ -1363,11 +1415,11 @@
       "characterStates": [
         {
           "id": "thor",
-          "state": "成为真正掌握雷霆的王者，但很快失去大部分人民。"
+          "state": "带领阿斯加德幸存者乘飞船离开。"
         },
         {
           "id": "loki",
-          "state": "短暂回到索尔身边，却因保留宇宙魔方引向灾难。"
+          "state": "回到索尔身边，与他一同踏上旅途。"
         },
         {
           "id": "bruce-banner",
@@ -1377,8 +1429,12 @@
           "id": "valkyrie",
           "state": "重新承担保护阿斯加德人民的责任。"
         }
+      ],
+      "setupWorks": [
+        "infinity-war"
       ]
-    }
+    },
+    "releaseLabel": "2017"
   },
   {
     "id": "ant-man-and-wasp",
@@ -1388,14 +1444,16 @@
     "yearLabel": "2018",
     "eraId": "era-infinity",
     "watchPriority": "must-watch",
-    "skipImpact": "如果不看这部，你会不理解量子领域为什么成为《终局之战》的关键出口。",
+    "skipImpact": "会错过皮姆一家重聚和斯科特进入量子领域的经过。",
     "isMajorEvent": false,
     "order": 1,
-    "summary": "斯科特·朗（Scott Lang）在内战后接受认罪协议，处于居家软禁之中。他与汉克·皮姆（Hank Pym）和霍普合作，尝试进入量子领域（Quantum Realm）救回汉克失散三十年的妻子珍妮特。片尾斯科特再次进入量子领域（Quantum Realm）执行任务时，恰逢灭霸（Thanos）的响指（the Snap）降临，外界接应他的三人化为尘埃，他被独自困在量子领域（Quantum Realm）整整五年——这次意外的幸存，成为终局之战逆转败局的关键。",
+    "summary": "斯科特·朗（Scott Lang）在内战后接受认罪协议，处于居家软禁之中。他与汉克·皮姆（Hank Pym）和霍普合作，尝试进入量子领域（Quantum Realm）救回汉克失散三十年的妻子珍妮特。片尾斯科特再次进入量子领域（Quantum Realm）执行任务时，恰逢灭霸（Thanos）的响指（the Snap）降临，外界接应他的三人化为尘埃，他被独自困在量子领域（Quantum Realm）。",
     "characters": [
       "scott-lang",
       "hank-pym",
-      "hope-van-dyne"
+      "hope-van-dyne",
+      "ghost",
+      "cassie-lang"
     ],
     "crossUniverseNote": "",
     "quotes": [
@@ -1430,7 +1488,7 @@
       "/stills/still-ant-man-and-wasp-3.webp",
       "/stills/still-ant-man-and-wasp-4.webp"
     ],
-    "storyRole": "以量子领域为主线服务，说明斯科特如何在响指五年后归来并带来时间劫案可能。",
+    "storyRole": "营救珍妮特的任务让斯科特亲历量子领域的风险。",
     "keyTakeaways": [
       "皮姆一家深入量子领域寻找珍妮特。",
       "量子领域的时间和空间规则被进一步确认。",
@@ -1447,18 +1505,14 @@
       "characterStates": [
         {
           "id": "scott-lang",
-          "state": "响指时被困量子领域，外部世界已过去五年。"
-        },
-        {
-          "id": "hope-van-dyne",
-          "state": "与汉克、珍妮特一同化灰，家庭重聚被响指打断。"
-        },
-        {
-          "id": "hank-pym",
-          "state": "其量子技术成为逆转响指的必要条件。"
+          "state": "与外界失联，独自留在量子领域。"
         }
+      ],
+      "setupWorks": [
+        "endgame"
       ]
-    }
+    },
+    "releaseLabel": "2018"
   },
   {
     "id": "infinity-war",
@@ -1495,7 +1549,8 @@
       "shuri",
       "nebula",
       "mantis",
-      "heimdall"
+      "heimdall",
+      "mbaku"
     ],
     "crossUniverseNote": "",
     "quotes": [
@@ -1555,7 +1610,7 @@
         },
         {
           "id": "tony-stark",
-          "state": "在泰坦星失去彼得，退出英雄生活。"
+          "state": "在泰坦星目睹彼得化作尘埃。"
         },
         {
           "id": "stephen-strange",
@@ -1565,8 +1620,13 @@
           "id": "wanda-maximoff",
           "state": "被迫杀死幻视仍失败，失去一切。"
         }
+      ],
+      "setupWorks": [
+        "endgame",
+        "wandavision"
       ]
-    }
+    },
+    "releaseLabel": "2018"
   },
   {
     "id": "endgame",
@@ -1608,7 +1668,9 @@
       "valkyrie",
       "shuri",
       "nebula",
-      "mantis"
+      "mantis",
+      "mbaku",
+      "cassie-lang"
     ],
     "crossUniverseNote": "终局之战是无限传奇（the Infinity Saga）的收官之作，也是初代复仇者中钢铁侠（Iron Man）与黑寡妇（Black Widow）的谢幕。此后漫威电影宇宙（the Marvel Cinematic Universe）进入多元宇宙（the Multiverse）时代。",
     "quotes": [
@@ -1679,8 +1741,13 @@
           "id": "sam-wilson",
           "state": "成为美国队长盾牌的继承者。"
         }
+      ],
+      "setupWorks": [
+        "loki",
+        "falcon-winter-soldier"
       ]
-    }
+    },
+    "releaseLabel": "2019"
   },
   {
     "id": "far-from-home",
@@ -1688,7 +1755,7 @@
     "subtitle": "传承与信任",
     "year": 2024,
     "yearLabel": "2024",
-    "eraId": "era-infinity",
+    "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，蜘蛛侠的身份危机在后续作品中会显得突然，但复仇者主线的因果仍能读懂。",
     "isMajorEvent": false,
@@ -1730,7 +1797,8 @@
       "/stills/still-far-from-home-2.webp",
       "/stills/still-far-from-home-3.webp",
       "/stills/still-far-from-home-4.webp"
-    ]
+    ],
+    "releaseLabel": "2019"
   },
   {
     "id": "shang-chi-1",
@@ -1779,7 +1847,8 @@
       "/stills/still-shang-chi-1-2.webp",
       "/stills/still-shang-chi-1-3.webp",
       "/stills/still-shang-chi-1-4.webp"
-    ]
+    ],
+    "releaseLabel": "2021"
   },
   {
     "id": "eternals-1",
@@ -1828,7 +1897,8 @@
       "/stills/still-eternals-1-2.webp",
       "/stills/still-eternals-1-3.webp",
       "/stills/still-eternals-1-4.webp"
-    ]
+    ],
+    "releaseLabel": "2021"
   },
   {
     "id": "spider-man-no-way-home",
@@ -1906,15 +1976,20 @@
           "id": "wong",
           "state": "作为法师防线核心，提醒咒语风险但无法完全阻止后果。"
         }
+      ],
+      "setupWorks": [
+        "spider-man-brand-new-day",
+        "doctor-strange-2"
       ]
-    }
+    },
+    "releaseLabel": "2021"
   },
   {
     "id": "doctor-strange-2",
     "title": "奇异博士2：疯狂多元宇宙（Doctor Strange in the Multiverse of Madness）",
     "subtitle": "疯狂多元宇宙",
     "year": 2025,
-    "yearLabel": "2025",
+    "yearLabel": "《英雄无归》之后",
     "eraId": "era-multiverse",
     "watchPriority": "must-watch",
     "skipImpact": "如果不看这部，多元宇宙碰撞、猩红女巫的黑化和跨界穿越规则都会缺关键解释。",
@@ -1991,14 +2066,15 @@
           "state": "继续守护卡玛泰姬，但法师防线遭受重创。"
         }
       ]
-    }
+    },
+    "releaseLabel": "2022"
   },
   {
     "id": "thor-4",
     "title": "雷神4：爱与雷霆（Thor: Love and Thunder）",
     "subtitle": "爱与雷霆",
     "year": 2025,
-    "yearLabel": "2025",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，你会少看到雷神的新阶段与神域余波，但不影响多元宇宙主线的连续性。",
@@ -2041,14 +2117,15 @@
       "/stills/still-thor-4-2.webp",
       "/stills/still-thor-4-3.webp",
       "/stills/still-thor-4-4.webp"
-    ]
+    ],
+    "releaseLabel": "2022"
   },
   {
     "id": "black-panther-2",
     "title": "黑豹2：瓦坎达万岁（Black Panther: Wakanda Forever）",
     "subtitle": "瓦坎达的传承",
     "year": 2025,
-    "yearLabel": "2025",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，瓦坎达的继任格局和新黑豹会缺背景；建议在后续涉及瓦坎达的作品前补看。",
@@ -2058,7 +2135,9 @@
     "characters": [
       "shuri",
       "tchalla",
-      "namor"
+      "namor",
+      "mbaku",
+      "namora"
     ],
     "crossUniverseNote": "本片是查德维克·博斯曼（Chadwick Boseman）去世后的传承之作，黑豹（Black Panther）的衣钵在片中正式传给苏睿（Shuri）。",
     "quotes": [
@@ -2091,27 +2170,29 @@
       "/stills/still-black-panther-2-2.webp",
       "/stills/still-black-panther-2-3.webp",
       "/stills/still-black-panther-2-4.webp"
-    ]
+    ],
+    "releaseLabel": "2022"
   },
   {
     "id": "ant-man-3",
     "title": "蚁人3：量子狂潮（Ant-Man and the Wasp: Quantumania）",
     "subtitle": "量子领域的深处",
     "year": 2025,
-    "yearLabel": "2025",
+    "yearLabel": "终局之后",
     "eraId": "era-multiverse",
     "watchPriority": "must-watch",
-    "skipImpact": "如果不看这部，征服者康、量子领域的失控和下一阶段的时间线危机都缺少直接来源。",
+    "skipImpact": "会错过珍妮特在量子领域的过去、被流放的康与康议会之间的冲突。",
     "isMajorEvent": false,
     "order": 1,
-    "summary": "斯科特·朗（Scott Lang）一家被意外吸入量子领域（Quantum Realm），在那里遇见了被放逐的征服者康（Kang the Conqueror）——一个能操控时间线的可怕存在。康（Kang）在量子领域（Quantum Realm）中被困多年，试图借助斯科特一家的皮姆粒子（Pym Particles）逃回现实。本片正式把「康（Kang）」这位多元宇宙（the Multiverse）时代的大反派引入主线，也暗示了时间线战争的逼近。",
+    "summary": "斯科特·朗（Scott Lang）一家被意外吸入量子领域（Quantum Realm），在那里遇见了被放逐的征服者康（Kang the Conqueror）——一个能操控时间线的可怕存在。康（Kang）在量子领域（Quantum Realm）中被困多年，试图借助斯科特一家的皮姆粒子（Pym Particles）逃回现实。",
     "characters": [
       "scott-lang",
       "hank-pym",
       "hope-van-dyne",
-      "kang"
+      "kang",
+      "cassie-lang"
     ],
-    "crossUniverseNote": "征服者康（Kang the Conqueror）是多元宇宙（the Multiverse）时代的核心反派，本质是无数个「康（Kang）」的变体散布在不同时间线。他与《洛基（Loki）》（Loki）剧集中的「遗留之人（He Who Remains）」密切相关，建议结合剧集理解。",
+    "crossUniverseNote": "征服者康和《洛基》中的遗留之人是不同的变体。《蚁人3》展示了康议会，《复仇者联盟5》公开的对手则是毁灭博士。",
     "quotes": [
       "I am Kang. And I have conquered more worlds than you can imagine."
     ],
@@ -2143,7 +2224,7 @@
       "/stills/still-ant-man-3-3.webp",
       "/stills/still-ant-man-3-4.webp"
     ],
-    "storyRole": "把蚁人家庭冒险与康、量子领域和 TVA 之后的多元宇宙战争连接起来。",
+    "storyRole": "斯科特一家阻止被流放的康离开量子领域，片尾出现康议会。",
     "keyTakeaways": [
       "量子领域被揭示为有文明和压迫者的复杂空间。",
       "征服者康被困量子领域并试图重启时间征服。",
@@ -2171,14 +2252,15 @@
           "state": "一个变体被击败，但康议会和更多威胁已经醒来。"
         }
       ]
-    }
+    },
+    "releaseLabel": "2023"
   },
   {
     "id": "guardians-3",
     "title": "银河护卫队3（Guardians of the Galaxy Vol. 3）",
     "subtitle": "最后的告别",
     "year": 2025,
-    "yearLabel": "2025",
+    "yearLabel": "《雷神4》之后",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，护卫队的最终阵容和火箭浣熊身世会缺一块情感拼图，但主线仍可理解。",
@@ -2223,26 +2305,28 @@
       "/stills/still-guardians-3-2.webp",
       "/stills/still-guardians-3-3.webp",
       "/stills/still-guardians-3-4.webp"
-    ]
+    ],
+    "releaseLabel": "2023"
   },
   {
     "id": "the-marvels",
     "title": "惊奇队长2（The Marvels）",
     "subtitle": "光速羁绊",
     "year": 2026,
-    "yearLabel": "2026",
+    "yearLabel": "《惊奇女士》之后",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它主要串联惊奇队长、莫妮卡和卡玛拉·克汗，对多元宇宙主线的依赖较低。",
     "isMajorEvent": false,
     "order": 1,
-    "summary": "卡罗尔·丹佛斯（Carol Danvers）与两个「继承者」产生了神秘的光速纠缠——少女莫妮卡·兰博（Monica Rambeau）和惊奇少女卡玛拉·汗（Kamala Khan）。只要她们同时使用超能力，就会彼此互换位置。为了阻止一场跨星系的战争，三人被迫组队协作，也在并肩作战中理解了彼此。本片串联起《惊奇队长（Captain Marvel）》《惊奇女士（Ms. Marvel）》与《旺达幻视（WandaVision）》三条人物线。",
+    "summary": "卡罗尔·丹佛斯、成年宇航员莫妮卡·兰博和来自泽西市的高中生卡玛拉·汗，因光能相关的能力发生纠缠。三人一动用能力就可能互换位置。她们必须学会协同作战，阻止克里人达尔本夺取其他星球的资源。",
     "characters": [
       "carol-danvers",
       "kamala-khan",
-      "monica-rambeau"
+      "monica-rambeau",
+      "beast"
     ],
-    "crossUniverseNote": "莫妮卡·兰博（Monica Rambeau）在《惊奇队长（Captain Marvel）》中是孩童，成年后于剧集《旺达幻视（WandaVision）》（WandaVision）中觉醒能力；卡玛拉·汗（Kamala Khan）则在剧集《惊奇女士（Ms. Marvel）》（Ms. Marvel）中登场。建议先看两部剧集更连贯。",
+    "crossUniverseNote": "《惊奇队长》里，莫妮卡还是玛丽亚的年幼女儿。《旺达幻视》讲述她成年后获得能力的经过。《惊奇女士》则介绍了崇拜卡罗尔的少女卡玛拉。",
     "quotes": [
       "Higher, further, faster, baby!"
     ],
@@ -2273,14 +2357,15 @@
       "/stills/still-the-marvels-2.webp",
       "/stills/still-the-marvels-3.webp",
       "/stills/still-the-marvels-4.webp"
-    ]
+    ],
+    "releaseLabel": "2023"
   },
   {
     "id": "deadpool-3",
     "title": "死侍与金刚狼（Deadpool & Wolverine）",
     "subtitle": "两种贱客闯多元宇宙",
     "year": 2024,
-    "yearLabel": "2024",
+    "yearLabel": "平行世界 · 地球-10005",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
     "skipImpact": "不看也行；它是跨宇宙喜剧冒险，主要提供死侍与金刚狼的同框体验，不承担主线的必要衔接。",
@@ -2289,7 +2374,8 @@
     "summary": "死侍（Deadpool）所在的宇宙面临被时间变异管理局（the Time Variance Authority, TVA）抹除的危机，他不得不跨越宇宙去寻找那位来自《金刚狼（Wolverine）》（X-Men）系列的老搭档——金刚狼（Wolverine）。两个满嘴俏皮话的变种人一边互怼一边并肩作战，对抗时间变异管理局（the Time Variance Authority）派来的杀手，也直面了「英雄谢幕」的宿命。这是福克斯（Fox）变种人宇宙角色首次正式并入漫威电影宇宙（the Marvel Cinematic Universe），充满对老版 X 战警系列的致敬与告别。",
     "characters": [
       "deadpool",
-      "wolverine"
+      "wolverine",
+      "gambit"
     ],
     "crossUniverseNote": "本片是跨宇宙/版权方人物最密集的作品。死侍（Deadpool）与金刚狼（Wolverine）原属福克斯（Fox）的 X 战警宇宙，与 MCU 是平行世界；在迪士尼收购福克斯后，两个宇宙通过多元宇宙（the Multiverse）正式打通。片中大量老角色客串（如《刀锋战士》《夜魔侠》旧版），属于情怀彩蛋。",
     "quotes": [
@@ -2323,23 +2409,26 @@
       "/stills/still-deadpool-3-2.webp",
       "/stills/still-deadpool-3-3.webp",
       "/stills/still-deadpool-3-4.webp"
-    ]
+    ],
+    "releaseLabel": "2024",
+    "timelineTrack": "parallel"
   },
   {
     "id": "captain-america-4",
     "title": "美国队长4：勇敢新世界（Captain America: Brave New World）",
     "subtitle": "新美队的抉择",
     "year": 2026,
-    "yearLabel": "2026",
+    "yearLabel": "山姆接盾后",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，山姆·威尔逊接任美国队长后的政治局面和罗斯总统线会缺背景。",
     "isMajorEvent": false,
     "order": 2,
-    "summary": "接过盾牌的山姆·威尔逊（Sam Wilson）成为新任美国队长（Captain America），却在就任后卷入一场国际阴谋——新任美国总统罗斯（Thaddeus Ross）在《无敌浩克（The Incredible Hulk）》中的伽马实验后患上了重病，而一场针对总统的暗杀与外星振金（Vibranium）的争夺，让山姆必须在不依赖超能力的情况下证明：任何人都能成为英雄，只要你心中有信念。",
+    "summary": "天神蒂亚穆的身躯在印度洋形成天神岛，各国争夺岛上发现的艾德曼合金（Adamantium）。罗斯总统试图推动国际条约，一场袭击却让山姆·威尔逊和新猎鹰华金·托雷斯开始追查幕后操纵者。山姆的振金装备与条约所涉的资源是两种不同的金属。",
     "characters": [
       "sam-wilson",
-      "general-ross"
+      "general-ross",
+      "joaquin-torres"
     ],
     "crossUniverseNote": "观众须知·衔接：山姆·威尔逊（Sam Wilson）在《复仇者联盟4：终局之战（Avengers: Endgame）》结尾接过美国队长（Captain America）的盾牌，并在剧集《猎鹰与冬兵（The Falcon and the Winter Soldier）》中正式确立「以信念而非血清成为美队（Cap）」的身份。建议先看该剧集，再理解本片中他作为新任美队（Cap）的立场。",
     "quotes": [
@@ -2372,23 +2461,28 @@
       "/stills/still-captain-america-4-2.webp",
       "/stills/still-captain-america-4-3.webp",
       "/stills/still-captain-america-4-4.webp"
-    ]
+    ],
+    "releaseLabel": "2025"
   },
   {
     "id": "thunderbolts",
     "title": "雷霆特攻队（Thunderbolts*）",
-    "subtitle": "反派组成的队伍",
+    "subtitle": "金库里的陌生人",
     "year": 2026,
-    "yearLabel": "2026",
+    "yearLabel": "《美国队长4》之后",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
-    "skipImpact": "如果不看这部，反英雄团队的组成和后续集结动机会缺来源，但不会阻断已上映作品的主线。",
+    "skipImpact": "会错过叶莲娜、巴基等人结成队伍的原因，也难以理解鲍勃为什么害怕动用自己的能力。",
     "isMajorEvent": false,
     "order": 3,
-    "summary": "当世界需要一支「可牺牲」的队伍时，瓦伦蒂娜伯爵夫人召集了一群各怀心思的「反派」——叶莲娜（Yelena）、巴基（Bucky）、幽灵、红色守卫等组成雷霆特攻队（Thunderbolts）。这支由前恶人组成的特别行动队，在任务中逐渐发现自己或许也能成为英雄。本片把多部前作的反派/边缘角色凑成一支队伍，展现「坏人也想当好」的群像。",
+    "summary": "瓦伦蒂娜为销毁秘密实验的证据，把叶莲娜、约翰·沃克和幽灵等人引入地下金库，企图让他们自相残杀。他们在那里遇到一个自称鲍勃的陌生人。红色守卫和巴基也卷入了这场逃亡。",
     "characters": [
       "yelyena-belova",
-      "bucky-barnes"
+      "bucky-barnes",
+      "john-walker",
+      "red-guardian",
+      "ghost",
+      "bob-reynolds"
     ],
     "crossUniverseNote": "",
     "quotes": [
@@ -2421,23 +2515,50 @@
       "/stills/still-thunderbolts-2.webp",
       "/stills/still-thunderbolts-3.webp",
       "/stills/still-thunderbolts-4.webp"
-    ]
+    ],
+    "storyRole": "一群曾被当作工具的人，第一次共同决定要救谁。鲍勃既是实验造出的哨兵，也是纽约危机的中心。",
+    "keyTakeaways": [
+      "鲍勃获得哨兵的力量，另一面「虚无」却让纽约人陷入各自最痛苦的记忆。",
+      "叶莲娜走进虚无寻找鲍勃，队友也跟了进来。大家陪他直面创伤，救回被吞没的人。",
+      "瓦伦蒂娜抢先在镜头前把他们宣布为「新复仇者」（New Avengers）。"
+    ],
+    "aftermath": {
+      "setup": [
+        "山姆也在组建队伍，谁能使用复仇者的名号仍有争议。"
+      ],
+      "payoff": [
+        "金库里彼此提防的陌生人，最终一起走进鲍勃的记忆。"
+      ],
+      "characterStates": [
+        {
+          "id": "bob-reynolds",
+          "state": "担心虚无重现，暂时避免动用能力。"
+        },
+        {
+          "id": "yelyena-belova",
+          "state": "主动走进虚无，选择陪伴鲍勃。"
+        }
+      ]
+    },
+    "releaseLabel": "2025"
   },
   {
     "id": "fantastic-four-1",
     "title": "神奇四侠：初露锋芒（The Fantastic Four: First Steps）",
     "subtitle": "第一家庭登场",
     "year": 2025,
-    "yearLabel": "2025",
+    "yearLabel": "地球-828 · 复古未来的六十年代",
     "eraId": "era-multiverse",
     "watchPriority": "recommended",
     "skipImpact": "如果不看这部，神奇四侠及其宇宙的登场会缺背景；在《秘密战争》前补看价值更高。",
     "isMajorEvent": false,
     "order": 1,
-    "summary": "在另一个平行宇宙的六十年代风格世界中，科学家里德·理查兹（Reed Richards）、苏·斯托姆（Sue Storm）、约翰尼·斯托姆（Johnny Storm）和本·格林（Ben Grimm）在一次太空实验中被宇宙射线照射，分别获得伸缩、隐形、火焰与岩石之力，成为「神奇四侠」（Fantastic Four）。当吞噬星球的宇宙级威胁逼近，这个「第一家庭」必须挺身而出——而他们的宇宙，正与 MCU 主宇宙产生神秘的连接。",
+    "summary": "地球-828 拥有复古未来风格的六十年代。太空任务改变了里德、苏、约翰尼和本。四年后，已是公众英雄的神奇四侠必须面对行星吞噬者的威胁，同时守护自己的家人。",
     "characters": [
       "reed-richards",
-      "sue-storm"
+      "sue-storm",
+      "johnny-storm",
+      "ben-grimm"
     ],
     "crossUniverseNote": "神奇四侠（Fantastic Four）是漫威漫画的「第一家庭」，此前已有福克斯（Fox）的三版电影。本片首次由漫威影业亲自制作，主角团来自另一个平行宇宙，是多元宇宙（the Multiverse）时代的关键新力量。",
     "quotes": [
@@ -2449,14 +2570,16 @@
       "/stills/still-fantastic-four-1-2.webp"
     ],
     "tmdbId": 617126,
-    "overview": "神奇先生、隐形女、霹雳火和石头人面对来自宇宙级威胁“行星吞噬者”及其使者“银影侠”对地球上所有生灵的威胁，四人必须在家庭羁绊与英雄使命间抉择，挺身而出接受这个前所未有的严峻挑战。更令人措手不及的是，这场关乎地球存亡的危机竟与他们有着意想不到的关联。"
+    "overview": "神奇先生、隐形女、霹雳火和石头人面对来自宇宙级威胁“行星吞噬者”及其使者“银影侠”对地球上所有生灵的威胁，四人必须在家庭羁绊与英雄使命间抉择，挺身而出接受这个前所未有的严峻挑战。更令人措手不及的是，这场关乎地球存亡的危机竟与他们有着意想不到的关联。",
+    "releaseLabel": "2025",
+    "timelineTrack": "parallel"
   },
   {
     "id": "spider-man-brand-new-day",
     "title": "蜘蛛侠4：全新日（Spider-Man: Brand New Day）",
     "subtitle": "全新的开始",
     "year": 2026,
-    "yearLabel": "2026",
+    "yearLabel": "《英雄无归》之后",
     "eraId": "era-multiverse",
     "watchPriority": "optional",
     "skipImpact": "会错过彼得在所有人忘记他之后，如何重新平衡普通生活与英雄责任。",
@@ -2497,14 +2620,15 @@
       "/stills/still-spider-man-brand-new-day-2.webp",
       "/stills/still-spider-man-brand-new-day-3.webp",
       "/stills/still-spider-man-brand-new-day-4.webp"
-    ]
+    ],
+    "releaseLabel": "2026"
   },
   {
     "id": "avengers-doomsday",
     "title": "复仇者联盟5：毁灭之日（Avengers: Doomsday）",
     "subtitle": "三个宇宙，一场危机",
     "year": 2026,
-    "yearLabel": "2026 · 已上映",
+    "yearLabel": "跨宇宙 · 年份未定",
     "eraId": "era-multiverse",
     "watchPriority": "must-watch",
     "skipImpact": "会错过复仇者、神奇四侠和 X 战警共同面对毁灭博士的故事。",
@@ -2518,7 +2642,31 @@
       "bucky-barnes",
       "reed-richards",
       "sue-storm",
-      "loki"
+      "loki",
+      "steve-rogers",
+      "scott-lang",
+      "shang-chi",
+      "peggy-carter",
+      "yelyena-belova",
+      "shuri",
+      "namor",
+      "johnny-storm",
+      "ben-grimm",
+      "charles-xavier",
+      "magneto",
+      "cyclops",
+      "mystique",
+      "nightcrawler",
+      "beast",
+      "gambit",
+      "mbaku",
+      "namora",
+      "john-walker",
+      "red-guardian",
+      "ghost",
+      "bob-reynolds",
+      "joaquin-torres",
+      "cassie-lang"
     ],
     "crossUniverseNote": "",
     "quotes": [],
@@ -2543,14 +2691,16 @@
       "复联 5",
       "毁灭之日",
       "复仇者联盟5"
-    ]
+    ],
+    "releaseLabel": "2026",
+    "timelineTrack": "parallel"
   },
   {
     "id": "avengers-secret-wars",
     "title": "复仇者联盟6：秘密战争（Avengers: Secret Wars）",
     "subtitle": "下一部复仇者联盟电影",
     "year": 2027,
-    "yearLabel": "2027 · 待上映",
+    "yearLabel": "剧情时间待确认",
     "eraId": "era-multiverse",
     "isMajorEvent": true,
     "order": 4,
@@ -2569,6 +2719,8 @@
       "复联6",
       "秘密战争",
       "复仇者联盟6"
-    ]
+    ],
+    "releaseLabel": "2027",
+    "timelineTrack": "parallel"
   }
 ]

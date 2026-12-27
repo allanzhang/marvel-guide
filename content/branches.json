@@ -16,9 +16,9 @@
     ["council","量子领域里的康","ant-man-3",["main"],["scott-lang","kang"],"蚁人一家遇见被放逐的征服者康。他和洛基遇到的遗留之人是不同变体，不能把两人的行动视作同一个人的经历。"],
     ["tree","洛基托起时间线","loki",["tva"],["loki"],"第二季结尾，洛基选择维系众多时间线，让不同的人生继续展开。他守住了选择的可能，各个世界仍要面对自己的危机。"],
     ["void","死侍寻找金刚狼","deadpool-3",["mutants","tva"],["deadpool","wolverine"],"死侍为拯救自己的世界，找到了另一个宇宙的金刚狼。他们与 TVA 发生交集。这里的金刚狼有自己的经历。"],
-    ["family","另一颗地球的第一家庭","fantastic-four-1",["four"],["reed-richards","sue-storm"],"在复古未来风格的平行地球，神奇四侠早已家喻户晓。里德和苏既要保护家人，也要为自己的星球寻找出路。"],
+    ["family","另一颗地球的第一家庭","fantastic-four-1",["four"],["reed-richards","sue-storm","johnny-storm","ben-grimm"],"在复古未来风格的平行地球，神奇四侠早已家喻户晓。里德和苏既要保护家人，也要为自己的星球寻找出路。"],
     ["shield","山姆接过责任","captain-america-4",["main"],["sam-wilson","general-ross"],"从史蒂夫交出盾牌到山姆以美国队长的身份行动，新一代英雄开始面对自己的政治与信任危机。"],
-    ["team","另一支队伍集结","thunderbolts",["main"],["bucky-barnes","yelyena-belova"],"巴基和叶莲娜等人走到一起。回看这支队伍，就能看清初代复仇者离开之后，地球上还有哪些力量。"],
-    ["doomsday","毁灭之日，三方相遇","avengers-doomsday",["main","mutants","four"],["victor-von-doom","sam-wilson","reed-richards","sue-storm","thor"],"复仇者、X 战警与神奇四侠共同面对毁灭博士。这里仅展示公开的阵营关系，不涉及结局，也不代表三个世界已经合并。"]
+    ["team","另一支队伍集结","thunderbolts",["main"],["bucky-barnes","yelyena-belova","bob-reynolds","john-walker","red-guardian","ghost"],"叶莲娜等人逃出金库后，与巴基一起面对哨兵的另一面「虚无」。瓦伦蒂娜在记者面前宣布他们是新复仇者。"],
+    ["doomsday","毁灭之日，三方相遇","avengers-doomsday",["main","mutants","four"],["victor-von-doom","sam-wilson","reed-richards","sue-storm","thor","charles-xavier","magneto"],"复仇者、X 战警与神奇四侠共同面对毁灭博士。这里仅展示公开的阵营关系，不涉及结局，也不代表三个世界已经合并。"]
   ]
 }

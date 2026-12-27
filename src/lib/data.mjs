@@ -34,17 +34,18 @@ export const recapStatusMeta = {
 };
 
 export const sortedEras = [...eras].sort((a, b) => a.startYear - b.startYear);
-export const sortedMovies = [...movies].sort((a, b) => a.year - b.year || (a.order || 0) - (b.order || 0));
-export const sortedSeries = [...series].sort((a, b) => a.year - b.year || (a.order || 0) - (b.order || 0));
-// 电影+剧集合并按剧情时序（同一年份电影优先，order 次之）
-export const sortedEntries = [...movies, ...series].sort(
-  (a, b) => a.year - b.year || (a.order || 0) - (b.order || 0)
-);
+// 平行世界与待定剧情单独排在主时间线之后，排序键不作为剧情年份展示。
+export const storyOrder = (a,b) =>
+  Number(!!a.timelineTrack) - Number(!!b.timelineTrack) ||
+  a.year - b.year || (a.order || 0) - (b.order || 0);
+export const sortedMovies = [...movies].sort(storyOrder);
+export const sortedSeries = [...series].sort(storyOrder);
+export const sortedEntries = [...movies, ...series].sort(storyOrder);
 export const isSeries = (item) => item.type === 'series';
 
 const BASE = import.meta.env.BASE_URL || '/';
 export const posterUrl = (id) => `${BASE}posters/poster-${id}.webp`;
-export const portraitUrl = (id) => id === "victor-von-doom" ? workBackdropUrl("avengers-doomsday") : `${BASE}portraits/portrait-${id}.webp`;
+export const portraitUrl = (id) => id === "victor-von-doom" ? workBackdropUrl("avengers-doomsday") : `${BASE}portraits/portrait-${id}.${charById[id]?.monogram ? 'svg' : 'webp'}`;
 export const backdropUrl = (name) => `${BASE}backdrops/${name}.webp`;
 // 大事件条目的横版剧照（仅大事件作品已拉取）
 export const workBackdropUrl = (id) => `${BASE}backdrops/work-${id}.webp`;
