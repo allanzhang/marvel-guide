@@ -18,6 +18,10 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       <div id="modes">
         {['精简','推荐','完整'].map((s,i)=><button data-mode={['short','standard','full'][i]}>{s}<span></span></button>)}
       </div>
+      <div id="conditions" hidden>
+        <span id="scope-hint"></span>
+        <div id="active-filters"></div>
+      </div>
       <details id="preferences">
         <summary>可用时间、只看电影与重温</summary>
         <label>本次预算（分钟）<input type="number" min="1" max="60000" step="1" inputmode="numeric" id="budget" placeholder="不限"/></label>
@@ -113,7 +117,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
   }
   function preferences(){
     if(!budget.validity.valid){budget.reportValidity();return}
-    completed.clear();spent.clear();
+    inherited=false;completed.clear();spent.clear();
     try{localStorage.setItem(prefKey,JSON.stringify({minutes:budget.value,films:films.checked,memory:memory.value,review:[...review]}))}catch{}
     draw();
   }
@@ -130,9 +134,31 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
   get('restart').onclick=()=>{spent.clear();completed.clear();draw()};
   get('clear-prefs').onclick=()=>{budget.value='';films.checked=false;memory.value='clear';review.clear();preferences()};
   get('next-session').onclick=()=>{spent.clear();completed.clear();get('preferences').setAttribute('open','');draw();budget.focus()};
-  get('relax').onclick=()=>{budget.value='';films.checked=false;preferences()};
+  let inherited=Boolean(budget.value||films.checked||memory.value!=='clear');
+  const conditions=get('conditions');
+  function drawFilters(){
+    const row=get('active-filters');
+    row.replaceChildren();
+    function chip(label:string,clear:()=>void){
+      const button=document.createElement('button');
+      button.textContent=label+' ×';
+      button.setAttribute('aria-label','取消'+label);
+      button.onclick=()=>{clear();preferences();(row.querySelector('button')||get('preferences').querySelector('summary'))?.focus()};
+      row.append(button);
+    }
+    if(budget.value)chip('限时 '+durationLabel(Number(budget.value)),()=>budget.value='');
+    if(films.checked)chip('仅电影',()=>films.checked=false);
+    if(memory.value!=='clear')chip(memory.value==='all'?'重温全部':'指定重温',()=>{memory.value='clear';review.clear()});
+    conditions.hidden=!row.childElementCount;
+    get('scope-hint').textContent=inherited?'已沿用上次的筛选条件':'当前筛选条件';
+  }
+  get('relax').onclick=()=>{
+    budget.value='';films.checked=false;preferences();
+    get('queue').querySelector('button')?.focus({preventScroll:true});
+  };
   function draw(){
     const target=works.get(goal.value)!;
+    drawFilters();
     const seen=new Set(all.filter(w=>readWatch(w.id)==='seen').map(w=>w.id));
     get('quick').hidden=target.id!=='avengers-doomsday';
     for(const button of modes){
@@ -201,7 +227,19 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
       get('empty').textContent=pending.length?'全路线还剩 '+pending.length+' 部，可安排下次观看。':'本档前作已补完，可以看目标作品了。';
     }
     else if(queue.length)get('empty').textContent='';
-    else if(reasons.size)get('empty').textContent='当前条件下没有能安排的完整作品。可增加时间、取消筛选或展开未安排的作品读导读。';
+    else if(reasons.size){
+      const blocked=[...reasons.keys()];
+      const excludedSeries=blocked.filter(id=>films.checked&&series.has(id));
+      const tooLong=blocked.filter(id=>minutes[id]>remaining);
+      const why=[];
+      if(excludedSeries.length)why.push('仅电影排除了 '+excludedSeries.length+' 部剧集');
+      if(tooLong.length){
+        const min=Math.min(...tooLong.map(id=>minutes[id]));
+        why.push(tooLong.length===1?'《'+works.get(tooLong[0])!.title+'》需要 '+durationLabel(min)+'，超出 '+durationLabel(min-remaining):
+          tooLong.length+' 部超过可用时间，最短也需 '+durationLabel(min));
+      }
+      get('empty').textContent='当前条件下没有能安排的完整作品。'+why.join('。')+'。';
+    }
     get('queue').replaceChildren();
     done.hidden=!finished;
     done.querySelector('summary')!.textContent='已看 '+finished+' 部 · 可撤销';
@@ -267,7 +305,7 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
   const params=new URLSearchParams(query);
   goal.value=works.has(params.get('target')!)?params.get('target')!:'avengers-doomsday';
   if(instructions.has(params.get('mode')!))mode=params.get('mode')!;
-  goal.onchange=save;
+  goal.onchange=()=>{inherited=true;save()};
   modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode!;save()});
   window.addEventListener('storage',event=>{
     if(!event.key||event.key.startsWith('marvel-guide:watch:'))draw();
@@ -324,4 +362,9 @@ const list=[...movies,...series].map(w=>({id:w.id,title:w.title.split('（')[0],
  .planner progress{margin:8px 0}
  .planner .cover{margin:8px 0}
 }
+#conditions{margin:10px 0;padding-top:8px;border-top:1px solid var(--line)}
+#scope-hint{font-size:13px;color:var(--ink-soft)}
+#active-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#active-filters button{padding:7px 10px;border-radius:20px;color:var(--gold);background:#352b20;border-color:#806441}
+#empty:not(:empty){margin:10px 0;line-height:1.7}
 </style>

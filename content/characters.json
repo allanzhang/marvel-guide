@@ -1348,7 +1348,13 @@
           ]
         }
       ]
-    }
+    },
+    "storyNodes": [
+      "gamora",
+      "gamora",
+      "gamora",
+      "gamora-2014"
+    ]
   },
   {
     "id": "drax",
@@ -1912,7 +1918,14 @@
         }
       ]
     },
-    "safeIntro": "阿斯加德的二王子，擅长幻术和计谋。"
+    "safeIntro": "阿斯加德的二王子，擅长幻术和计谋。",
+    "storyNodes": [
+      "loki",
+      "loki",
+      "loki",
+      "loki",
+      "loki-2012"
+    ]
   },
   {
     "id": "ultron",
@@ -3176,7 +3189,7 @@
     "universe": "sacred",
     "who": "来自遥远未来的时间旅行者，拥有操控时间线、穿越多元宇宙（the Multiverse）的可怕能力。他自称征服者康（Kang the Conqueror），坚信自己命中注定要统御所有时间线——而最可怕的是，他不是一个，而是无数个散布在不同宇宙的变体。",
     "role": "《蚁人3》里被流放的征服者，与《洛基》里的遗留之人是不同的变体。两人的故事解释了为什么有人想控制时间线。",
-    "storyline": "被放逐的征服者康试图借助皮姆粒子离开量子领域。斯科特和霍普阻止了他，其他变体在片尾集会。",
+    "storyline": "被放逐的征服者康试图借助皮姆粒子离开量子领域。斯科特和霍普阻止了他。其他变体在片尾集会。",
     "movies": [
       "ant-man-3"
     ],
@@ -3225,7 +3238,12 @@
     ],
     "appearances": {
       "loki": "变体·遗留之人等"
-    }
+    },
+    "storyNodes": [
+      "kang",
+      "kang",
+      "kang-council"
+    ]
   },
   {
     "id": "kamala-khan",

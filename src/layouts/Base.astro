@@ -2,12 +2,14 @@
 // 全站基础布局：head + 顶部导航 + 页脚
 import '../styles/global.css';
 import '../styles/guide.css';
+import {pageMeta} from '../lib/page-meta.mjs';
 import Search from '../components/Search.astro';
 const { title = '漫威电影世界图鉴', description = '把看过的 MCU 重新串起来：主线复盘、剧情时序、作品图鉴、人物弧线与概念解释。' } = Astro.props;
 const path = Astro.url.pathname;
 const BASE = import.meta.env.BASE_URL || '/';
 // canonical 用 origin（纯域名）+ pathname（Astro 已含 base），避免双 base
 const canonical = `${Astro.url.origin}${path === '/' ? '/' : path}`;
+const {image,alt,crumbs,json}=pageMeta(canonical,BASE,title,description);
 const nav = [
   { href: `${BASE}`, label: '首页' },
   { href: `${BASE}multiverse/`, label: '多元宇宙' },
@@ -42,7 +44,14 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${Astro.url.origin}${BASE}og-cover.svg`} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={alt} />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={alt} />
+  <script is:inline type="application/ld+json" set:html={json}></script>
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -72,6 +81,9 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
   <div role="status" id="watch-note" hidden></div>
   <main>
     <slot />
+    {crumbs.length>1 && <nav class="crumbs container-wide" aria-label="面包屑导航">
+      {crumbs.map((crumb,i)=>i===crumbs.length-1?<span aria-current="page">{crumb.name}</span>:<a href={new URL(crumb.url).pathname}>{crumb.name}</a>)}
+    </nav>}
   </main>
 
   <footer class="site-footer">
@@ -82,3 +94,9 @@ const isActive = (href) => (href === `${BASE}` ? path === `${BASE}` : path.start
   </footer>
 </body>
 </html>
+
+<style>
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;padding-block:24px;color:var(--ink-soft)}
+.crumbs a{color:var(--gold);padding-block:8px}
+.crumbs a::after{content:'›';margin-left:8px;color:var(--ink-soft)}
+</style>

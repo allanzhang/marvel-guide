@@ -1,5 +1,6 @@
 ---
 import {versions,originals} from '../../lib/versions.mjs';
+import { biography, chinese } from '../../lib/biography.mjs';
 import Guard from '../../components/Guard.astro';
 import Base from '../../layouts/Base.astro';
 import { characters, eraById, storyOrder, posterUrl, portraitUrl, sortedMovies, sortedSeries, isSeries, linkConcepts, pageUrl, workById, charById, softenText } from '../../lib/data.mjs';
@@ -9,6 +10,8 @@ export async function getStaticPaths() {
 }
 
 const { c } = Astro.props;
+const events=biography(c);
+const prose=(text)=>linkConcepts(chinese(text));
 const displayName = c.alias ? `${c.name} · ${c.alias}` : c.name;
 const cMovies = sortedMovies.filter((m) => c.movies.includes(m.id));
 const cSeries = sortedSeries.filter((s) => (c.series || []).includes(s.id));
@@ -60,18 +63,30 @@ const universeEn = {
     <a class="explore-link" href={pageUrl('relationships/?person='+c.id)}>{originals[c.id]}</a>
     {versions.filter(v=>v[1]===c.id).map(v=><a class="explore-link" href={pageUrl('relationships/?person='+v[0])}>{v[2]} · {v[3]}</a>)}</section>}
     <section class="pd-section">
-      <h2 class="pd-section__title">他是谁</h2>
-      <p class="pd-section__text" set:html={linkConcepts(c.who)}></p>
+      <h2 class="pd-section__title">人物简介</h2>
+      <p class="pd-section__text" set:html={prose(c.who)}></p>
     </section>
 
     <section class="pd-section">
-      <h2 class="pd-section__title">他的作用</h2>
-      <p class="pd-section__text" set:html={linkConcepts(c.role)}></p>
+      <h2 class="pd-section__title">角色定位</h2>
+      <p class="pd-section__text" set:html={prose(c.role)}></p>
     </section>
 
     <section class="pd-section">
-      <h2 class="pd-section__title">他的故事线</h2>
-      <p class="pd-section__text" set:html={linkConcepts(c.storyline)}></p>
+      <h2 class="pd-section__title">人物经历</h2>
+      <ol class="history">
+        {events.map(({time,text,node})=>(
+          <li>
+            <b>{time}</b>
+            <div>
+              {node && <a class:list={['track',{branch:node!==c.id}]} href={pageUrl('relationships/?person='+node)}>
+                {originals[node] || versions.find(v=>v[0]===node)?.[2]} ↗
+              </a>}
+              <p set:html={prose(text)}></p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
 
     {arcStages.length > 0 && (
@@ -84,8 +99,8 @@ const universeEn = {
               <div class="pd-arc__content">
                 {stage.node && <a class="explore-link" href={pageUrl('relationships/?person='+stage.node)}>{originals[stage.node] || versions.find(v=>v[0]===stage.node)?.[3]} · 关系图谱 ↗</a>}
                 <h3 class="pd-arc__stage-title">{stage.title}</h3>
-                <a class="pd-arc__work" href={pageUrl(`works/${stage.work.id}`)} set:html={softenText(stage.work.title)}></a>
-                <p class="pd-arc__summary" set:html={linkConcepts(stage.summary)}></p>
+                <a class="pd-arc__work" href={pageUrl(`works/${stage.work.id}`)} set:html={softenText(stage.work.title.split("（")[0])}></a>
+                <p class="pd-arc__summary" set:html={prose(stage.summary)}></p>
               </div>
             </li>
           ))}
@@ -102,11 +117,11 @@ const universeEn = {
               <div class="pd-rel__main">
                 <a class="cast pd-rel__cast" href={pageUrl(`characters/${rel.with}`)} title={rel.character.alias || rel.character.name}>
                   <img src={portraitUrl(rel.with)} alt={rel.character.alias || rel.character.name} loading="lazy" />
-                  <span>{rel.character.alias || rel.character.name}</span>
+                  <span>{chinese(rel.character.alias || rel.character.name)}</span>
                 </a>
                 <div class="pd-rel__body">
                   <span class="pd-rel__type">{rel.type}</span>
-                  <p class="pd-rel__evolution" set:html={linkConcepts(rel.evolution)}></p>
+                  <p class="pd-rel__evolution" set:html={prose(rel.evolution)}></p>
                   {rel.works.length > 0 && (
                     <div class="pd-rel__works">
                       {rel.works.map((w) => <span class="pd-rel__work" set:html={softenText(w.title.split('（')[0])}></span>)}
@@ -311,4 +326,11 @@ const universeEn = {
     .pd-rel__body { text-align: left; }
   }
 
+  .history{padding:0;margin:0;list-style:none}
+  .history li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
+  .history b{color:var(--gold);font-size:15px;font-variant-numeric:tabular-nums}
+  .history p{line-height:1.75;font-size:var(--fs-body)}
+  .track{display:inline-block;border-left:3px solid var(--gold);padding:2px 8px;margin:0 0 6px;font-size:14px;color:var(--gold);background:#28241e}
+  .track.branch{border-color:#9cbfff;color:#bbd3ff;background:#18263a}
+  @media(max-width:520px){.history li{grid-template-columns:4em minmax(0,1fr)}}
 </style>

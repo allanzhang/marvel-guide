@@ -183,3 +183,11 @@ SITE_URL=https://allanzhang.github.io/marvel-guide BASE_PATH=/marvel-guide/ npm 
 启动子路径预览后，在安装了 Chrome 和 playwright-core 的环境执行
 `GUIDE_URL=http://127.0.0.1:4325/marvel-guide/ node scripts/check-launch.cjs`。
 该测试使用隔离的浏览器数据，覆盖补课、推荐、防剧透、搜索、移动端首屏与初始传输量。
+
+### 分享卡与人物分支
+
+构建时使用项目已有的 Sharp、海报、肖像和概念图生成静态 JPEG，浏览页面不会加载整套分享卡。建议构建机安装苹方或 Noto Sans CJK SC。Pages 工作流已包含中文字体安装步骤。新增栏目时，在 `src/lib/page-meta.mjs` 中登记名称与素材。
+
+`npm run build` 自动核对所有页面的 Open Graph 和 Twitter 图片地址、图片尺寸、文件重复情况、JSON-LD 实体及面包屑。人物经历中若存在多个版本，在人物数据的 `storyNodes` 按事件顺序指定图谱节点，构建时检查数量和归属。
+
+使用子路径预览运行 `GUIDE_URL=http://127.0.0.1:4325/marvel-guide/ node scripts/check-polish.cjs`，验证跨目标筛选、人物版本、剧透保护和分享资源。正式发布后还需检查目标分享平台抓取的缩略图和缓存。

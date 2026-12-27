@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/gen-sitemap.mjs && node scripts/check-site.mjs && node scripts/check-priority.mjs",
+    "build": "astro build && node scripts/gen-sitemap.mjs && node scripts/check-site.mjs && node scripts/check-priority.mjs && node scripts/check-metadata.mjs",
     "preview": "astro preview",
     "validate": "node scripts/validate-content.mjs && node scripts/check-atlas.mjs && node scripts/check-prep.mjs && node scripts/media.mjs check",
     "media:check": "node scripts/media.mjs check",
