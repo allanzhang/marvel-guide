@@ -1,5 +1,6 @@
 ---
 import Watch from '../../components/Watch.astro';
+import { events } from '../../../content/branches.json';
 import Base from '../../layouts/Base.astro';
 import { workById, sortedEntries, characters, charById, conceptById, eraById, posterUrl, portraitUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../../lib/data.mjs';
 
@@ -9,6 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { w } = Astro.props;
+const branches = events.filter(e=>e[2]===w.id);
 const era = eraById[w.eraId] || {};
 const eraColor = era.color || 'var(--accent)';
 const eraSoft = era.colorSoft || '#f5e6e3';
@@ -87,6 +89,7 @@ const storyStates = (w.aftermath?.characterStates || []).map((state) => ({
       </section>}
       <section class="wd-section">
         <h2>剧情导读</h2>
+        {branches.map(e=><a class="explore-link" href={pageUrl('multiverse/?event='+e[0])}>时间线 · {e[1]} ↗</a>)}
         <p set:html={enrichText(w.summary)}></p>
         {w.overview && (
           <div class="wd-overview">

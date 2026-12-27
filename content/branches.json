@@ -1,0 +1,24 @@
+{
+  "lanes": [
+    ["main","主宇宙","#f2c285"],
+    ["tva","洛基 / TVA","#62e0b0"],
+    ["parallel","其他平行世界","#b5a1ff"],
+    ["mutants","变种人","#6acaff"],
+    ["four","神奇四侠","#ff878f"]
+  ],
+  "events": [
+    ["new-york","纽约大战","avengers-1",["main"],["steve-rogers","tony-stark","loki"],"2012 年，复仇者第一次并肩作战。记住战败后被押送的洛基，后来有人回到了这个时刻。"],
+    ["heist","回到纽约，洛基逃走","endgame",["main","tva"],["loki","tony-stark","scott-lang"],"为了挽回响指造成的损失，复仇者回到过去寻找宝石。行动出了意外，2012 年的洛基拿到宇宙魔方逃走。这条分支通向《洛基》，原来那段历史依然存在。"],
+    ["variant","变体被 TVA 逮捕","loki",["tva"],["loki","kang"],"第一季里，洛基得知有人在裁剪偏离既定轨迹的时间线。他和希尔维追到时间尽头，见到了维持这套秩序的遗留之人。"],
+    ["westview","西景镇的告别","wandavision",["main"],["wanda-maximoff","vision","monica-rambeau"],"旺达撤去笼罩西景镇的结界，也失去了在那里建立的家庭。她对孩子的思念，将她引向其他现实。"],
+    ["spiders","三个彼得相遇","spider-man-no-way-home",["main","parallel"],["peter-parker","stephen-strange"],"失控的咒语把其他世界的访客带到彼得身边。三位蜘蛛侠都叫彼得·帕克，却各有自己的过去。"],
+    ["incursion","奇异博士穿越现实","doctor-strange-2",["main","parallel"],["stephen-strange","america-chavez","wanda-maximoff"],"查韦斯能打开通往不同世界的入口。奇异博士跟着她穿越现实，了解到两个宇宙之间的边界被侵蚀时，碰撞可能毁掉整个世界。"],
+    ["council","量子领域里的康","ant-man-3",["main"],["scott-lang","kang"],"蚁人一家遇见被放逐的征服者康。他和洛基遇到的遗留之人是不同变体，不能把两人的行动视作同一个人的经历。"],
+    ["tree","洛基托起时间线","loki",["tva"],["loki"],"第二季结尾，洛基选择维系众多时间线，让不同的人生继续展开。他守住了选择的可能，各个世界仍要面对自己的危机。"],
+    ["void","死侍寻找金刚狼","deadpool-3",["mutants","tva"],["deadpool","wolverine"],"死侍为拯救自己的世界，找到了另一个宇宙的金刚狼。他们与 TVA 发生交集。这里的金刚狼有自己的经历。"],
+    ["family","另一颗地球的第一家庭","fantastic-four-1",["four"],["reed-richards","sue-storm"],"在复古未来风格的平行地球，神奇四侠早已家喻户晓。里德和苏既要保护家人，也要为自己的星球寻找出路。"],
+    ["shield","山姆接过责任","captain-america-4",["main"],["sam-wilson","general-ross"],"从史蒂夫交出盾牌到山姆以美国队长的身份行动，新一代英雄开始面对自己的政治与信任危机。"],
+    ["team","另一支队伍集结","thunderbolts",["main"],["bucky-barnes","yelyena-belova"],"巴基和叶莲娜等人走到一起。回看这支队伍，就能看清初代复仇者离开之后，地球上还有哪些力量。"],
+    ["doomsday","毁灭之日，三方相遇","avengers-doomsday",["main","mutants","four"],["victor-von-doom","sam-wilson","reed-richards","sue-storm","thor"],"复仇者、X 战警与神奇四侠共同面对毁灭博士。这里仅展示公开的阵营关系，不涉及结局，也不代表三个世界已经合并。"]
+  ]
+}

@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import Explore from '../components/Explore.astro';
+import {workById,charById,pageUrl,portraitUrl} from '../lib/data.mjs';
+import {events,lanes} from '../../content/branches.json';
+import '../styles/atlas.css';
+const pos = id => 14+lanes.findIndex(l=>l[0]===id)*32;
+---
+<Base title="多元宇宙时间线 · 漫威图鉴" description="从纽约大战到毁灭之日，沿五条故事线追踪时间分支、跨宇宙相遇和关键人物。">
+<div class="atlas container-wide">
+  <Explore active="time"/>
+  <h1>多元宇宙时间线</h1>
+  <p>沿着颜色追踪故事，点击交点看不同世界如何相遇。按剧情阅读顺序排列，含前作剧透。</p>
+  <div class="tools" aria-label="筛选故事线">
+    <button data-lane="all" aria-pressed="true">全部</button>
+    {lanes.map(([id,label,color])=><button data-lane={id} style={'--tone:'+color}><i></i>{label}</button>)}
+  </div>
+  <div class="split">
+    <div class="surface" id="tracks">
+      <div class="legend"><span id="total"></span><span>连线表示故事交集，非宇宙合并</span></div>
+      {events.map(([id,title,work,tracks],i)=>{
+        const x=pos(tracks[0]);
+        return <div class="row">
+          <button class="event" data-event={id} data-lanes={tracks.join(' ')} aria-controls={'story-'+id}>
+            <svg viewBox="0 0 158 80" preserveAspectRatio="none" aria-hidden="true">
+              {lanes.map(([lane,,color])=>{
+                const u=pos(lane), hit=tracks.includes(lane);
+                return <g stroke={color} fill="none" opacity={hit?1:0.26} stroke-width={hit?3:1.6}>
+                  <path d={'M'+u+' -1 V81'}/>
+                  {hit && x!==u && <path d={'M'+u+' 0 C'+u+' 33 '+x+' 7 '+x+' 40 S'+u+' 47 '+u+' 80'}/>}
+                  {hit && <circle cx={u} cy="40" r="5" fill={color} stroke="#101622" stroke-width="2"/>}
+                </g>
+              })}
+              <circle cx={x} cy="40" r="10" stroke={lanes.find(l=>l[0]===tracks[0])[2]} fill="none" stroke-width="2"/>
+            </svg>
+            <span class="label"><small>{String(i+1).padStart(2,'0')}　{workById[work].title.split('（')[0]}</small><strong>{title}</strong></span>
+            <span class="arrow">›</span>
+          </button>
+        </div>
+      })}
+    </div>
+    <div class="info" id="story" aria-live="polite">
+    {events.map(([id,title,work,tracks,people,description])=>
+      <article id={'story-'+id} hidden>
+        <img class="still" loading="lazy" src={pageUrl(workById[work].stills[0])} alt=""/>
+        <div class="pad">
+          <span class="gold">{tracks.map(t=>lanes.find(l=>l[0]===t)[1]).join(' × ')}</span>
+          <h2>{title}</h2><p>{description}</p>
+          <a class="source" href={pageUrl('works/'+work)}>回顾《{workById[work].title.split('（')[0]}》 ↗</a>
+          <p>在关系图谱中查看</p>
+          <div class="chips">{people.map(person=><a href={pageUrl('relationships/?person='+person)}><img loading="lazy" alt="" src={portraitUrl(person)}/>{charById[person].name.split('（')[0]}</a>)}</div>
+        </div>
+      </article>
+    )}
+    <div class="steps"><button id="prev">← 上一事件</button><button id="next">下一事件 →</button></div>
+    </div>
+  </div>
+  <a class="back" href={pageUrl('timeline')}>查看完整作品时间线 ↗</a>
+  <noscript>启用 JavaScript 可筛选故事线和展开事件。</noscript>
+</div>
+</Base>
+<script>
+  const rows=Array.from(document.querySelectorAll<HTMLButtonElement>('.event'));
+  const lanes=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lane]'));
+  const story=document.getElementById('story')!;
+  const split=document.querySelector('.split')!;
+  const phone=matchMedia('(max-width:900px)');
+  const prev=document.querySelector<HTMLButtonElement>('#prev')!;
+  const next=document.querySelector<HTMLButtonElement>('#next')!;
+  let visible=rows, current=rows[1], lane='all';
+  function position(){
+    if(phone.matches) current.parentElement!.append(story);
+    else split.append(story);
+  }
+  function display(target:string|null,move=false){
+    visible=rows.filter(r=>lane==='all'||r.dataset.lanes!.split(' ').includes(lane));
+    current=visible.find(r=>r.dataset.event===target)||visible[0];
+    for(const row of rows){
+      row.parentElement!.hidden=!visible.includes(row);
+      row.setAttribute('aria-pressed',String(row===current));
+      document.getElementById('story-'+row.dataset.event)!.hidden=row!==current;
+    }
+    lanes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lane===lane)));
+    const index=visible.indexOf(current);
+    document.getElementById('total')!.textContent=(index+1)+' / '+visible.length+' 个事件';
+    prev.disabled=index===0;
+    next.disabled=index===visible.length-1;
+    position();
+    if(move){
+      const url=new URL(location.href);
+      url.searchParams.set('event',current.dataset.event!);
+      if(lane==='all')url.searchParams.delete('lane');else url.searchParams.set('lane',lane);
+      history.pushState(null,'',url);
+      if(phone.matches||current.getBoundingClientRect().bottom>innerHeight||current.getBoundingClientRect().top<90)
+        current.scrollIntoView({block:phone.matches?'start':'center',behavior:'instant'});
+    }
+  }
+  function restore(){
+    const q=new URLSearchParams(location.search);
+    lane=lanes.find(b=>b.dataset.lane===q.get('lane'))?.dataset.lane||'all';
+    display(q.get('event')||(lane==='all'?'heist':null));
+  }
+  lanes.forEach(b=>b.onclick=()=>{lane=b.dataset.lane!;display(null,true)});
+  rows.forEach(b=>b.onclick=()=>display(b.dataset.event!,true));
+  prev.onclick=()=>display(visible[visible.indexOf(current)-1].dataset.event!,true);
+  next.onclick=()=>display(visible[visible.indexOf(current)+1].dataset.event!,true);
+  phone.addEventListener('change',position);
+  window.addEventListener('popstate',restore);
+  if(new URLSearchParams(location.search).has('event')){
+    requestAnimationFrame(()=>current.scrollIntoView({block:phone.matches?'start':'center',behavior:'instant'}));
+  }
+  restore();
+</script>
+<style>
+.tools i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tone);margin-right:8px}
+.tools button[aria-pressed=true]{border-color:var(--tone,var(--gold));color:var(--tone,var(--gold))}
+.legend,.steps{display:flex;justify-content:space-between;gap:10px;padding:15px 20px;font-size:13px;color:var(--ink-soft);background:#1b2330}
+.legend span:first-child{color:var(--gold)}
+.atlas .event{width:100%;min-height:80px;display:grid;grid-template-columns:32% 1fr 22px;align-items:center;gap:10px;text-align:left;padding:0 16px;border:0;border-radius:0;border-bottom:1px solid #ffffff0d}
+.event svg{width:100%;height:100%;max-width:218px;justify-self:center}
+.event[aria-pressed=true]{background:linear-gradient(100deg,#202d3f,#323031);box-shadow:inset -4px 0 var(--gold)}
+.event:hover{background-color:#202b39}
+.label small,.label strong{display:block;line-height:1.4}
+.label small{font-size:13px;color:var(--ink-soft)}
+.label strong{margin-top:4px;font-size:clamp(15px,1.35vw,20px)}
+.arrow{font-size:26px}
+.source{display:block;color:var(--gold);font-size:15px;margin:16px 0 22px}
+.steps button{padding:6px 10px;font-size:14px}
+@media(max-width:900px){.row .info{border-radius:0;background:#192332}.atlas .event{padding-inline:6px;grid-template-columns:32% 1fr 12px;gap:6px}.legend{padding:12px;font-size:12px}.label small{font-size:11px}.event[aria-pressed=true] .arrow{transform:rotate(90deg)}}
+</style>

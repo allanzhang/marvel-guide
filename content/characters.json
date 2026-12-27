@@ -323,7 +323,24 @@
           "summary": "空难后在昆仑习得铁拳之力，回到纽约夺回家族企业。"
         }
       ],
-      "relationships": []
+      "relationships": [
+        {
+          "with": "luke-cage",
+          "type": "队友",
+          "evolution": "铁拳和卢克·凯奇在纽约联手对抗手合会。",
+          "keyWorks": [
+            "defenders"
+          ]
+        },
+        {
+          "with": "matt-murdock",
+          "type": "队友",
+          "evolution": "铁拳和夜魔侠从互相提防到共同守护纽约。",
+          "keyWorks": [
+            "defenders"
+          ]
+        }
+      ]
     }
   },
   {
@@ -3814,7 +3831,24 @@
           "summary": "杜姆的计划把原本各自行动的英雄推向共同的战场。"
         }
       ],
-      "relationships": []
+      "relationships": [
+        {
+          "with": "reed-richards",
+          "type": "对手",
+          "evolution": "神奇先生和家人所在的世界卷入危机，神奇四侠与其他英雄一起面对杜姆。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ]
+        },
+        {
+          "with": "sam-wilson",
+          "type": "对手",
+          "evolution": "山姆以美国队长的身份与其他英雄共同面对毁灭博士的威胁。",
+          "keyWorks": [
+            "avengers-doomsday"
+          ]
+        }
+      ]
     }
   }
 ]

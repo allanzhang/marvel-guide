@@ -1,0 +1,18 @@
+---
+import {pageUrl} from '../lib/data.mjs';
+const {active}=Astro.props;
+---
+<nav class="explore" aria-label="交互图鉴">
+  <a href={pageUrl('multiverse/')} aria-current={active==='time'?'page':undefined}>
+    <svg viewBox="0 0 26 24"><path d="M2 17h4c7 0 6-11 13-11h5M2 6h4c7 0 6 11 13 11h5"/><circle cx="13" cy="11.5" r="3"/></svg>多元宇宙时间线</a>
+  <a href={pageUrl('relationships/')} aria-current={active==='graph'?'page':undefined}>
+    <svg viewBox="0 0 26 24"><path d="M13 4 4 19h18Z"/><circle cx="13" cy="4" r="3"/><circle cx="4" cy="19" r="3"/><circle cx="22" cy="19" r="3"/></svg>人物关系图谱</a>
+</nav>
+<style>
+.explore{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.explore a{display:flex;gap:9px;align-items:center;color:#d5dce8;border:1px solid #394355;padding:9px 17px;border-radius:24px;font-weight:650;font-size:15px;background:#121925}
+.explore a:hover,.explore a[aria-current]{color:var(--gold);border-color:#bc9360;background:#302821}
+svg{width:21px;fill:var(--paper);stroke:currentColor;stroke-width:1.7}
+@media(max-width:520px){.explore{gap:6px}.explore a{padding:9px 10px;gap:6px;font-size:13px}svg{width:16px}}
+@media(max-width:370px){svg{display:none}}
+</style>

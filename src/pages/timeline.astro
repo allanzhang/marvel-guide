@@ -1,4 +1,5 @@
 ---
+import Explore from '../components/Explore.astro';
 import Base from '../layouts/Base.astro';
 import { sortedEras, sortedEntries, characters, charById, posterUrl, workBackdropUrl, isSeries, enrichText, softenText, cleanNote, pageUrl } from '../lib/data.mjs';
 
@@ -16,6 +17,7 @@ const priorityMeta = {
     <p class="tl-kicker">剧情时序 · 顺着读就懂 · TIMELINE</p>
     <h1 class="tl-page-title">漫威电影世界的时间线 <span class="en">The Marvel Timeline</span></h1>
     <p class="tl-page-desc">以下按故事发生的先后排列，从二战前一直讲到多元宇宙（the Multiverse）时代。每个篇章都有一段导读，帮你在开始前先建立大框架。</p>
+    <div style="margin-top:24px"><Explore active="time" /></div>
   </section>
 
   <!-- 篇章快速跳转侧栏（sticky） -->

@@ -1,5 +1,6 @@
 ---
 import FilterBar from '../../components/FilterBar.astro';
+import Explore from '../../components/Explore.astro';
 import Base from '../../layouts/Base.astro';
 import { characters, groupOrder, portraitUrl, pageUrl } from '../../lib/data.mjs';
 
@@ -12,6 +13,7 @@ const displayName = (c) => (c.alias ? `${c.name} · ${c.alias}` : c.name);
     <p class="ch-kicker">人物群像 · CHARACTERS</p>
     <h1 class="ch-title">人物墙 <span class="en">Marvel Heroes</span></h1>
     <p class="ch-desc">从复仇者（the Avengers）核心到反派堂，认识每个在电影世界里留下印记的人物。点击任意角色，查看他的故事线。</p>
+    <div style="margin-top:24px"><Explore active="graph" /></div>
   </section>
   <FilterBar filters={[['group','全部人物',groupOrder]]} />
 

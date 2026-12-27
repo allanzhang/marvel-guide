@@ -42,6 +42,7 @@ const universeEn = {
         {isCrossUniverse && <span class="pd-hero__universe">{universeLabel}{universeEn && <em class="pd-hero__universe-en"> · {universeEn}</em>}</span>}
         <h1 class="pd-hero__name">{c.name}{c.alias && <span class="pd-hero__name-alias">{c.alias}</span>}</h1>
         <p class="pd-hero__tag">{c.tagline}</p>
+        <a class="explore-link" href={pageUrl('relationships/?person='+c.id)}>查看人物关系图谱 ↗</a>
       </div>
       <div class="pd-hero__portrait">
         <img class="pd-hero__portrait-img" src={portraitUrl(c.id)} alt={displayName} />

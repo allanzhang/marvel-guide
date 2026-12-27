@@ -1,0 +1,95 @@
+---
+import variants from '../../content/variants.json';
+import Base from '../layouts/Base.astro';
+import Explore from '../components/Explore.astro';
+import {characters,sortedEntries,portraitUrl,pageUrl,posterUrl} from '../lib/data.mjs';
+import '../styles/atlas.css';
+const people=characters.map(c=>{
+  const name=c.name.split('（')[0], alias=c.alias.split('（')[0];
+  const label = name.length<=4 ? name : (alias.length<=5 && !['神盾局','永恒族','多元宇宙','天体物理学家','九头蛇'].includes(alias) ? alias : name.split('·')[0]);
+  const variant=variants[c.id];
+  return {variant:variant && {note:variant[1],href:pageUrl('multiverse/?event='+variant[0])},id:c.id,name,alias,label,portrait:portraitUrl(c.id),href:pageUrl('characters/'+c.id),
+    works:[...(c.movies||[]),...(c.series||[])],characterArc:{relationships:c.characterArc.relationships}};
+});
+const works=Object.fromEntries(sortedEntries.map(w=>[w.id,{poster:posterUrl(w.id),label:w.title.split('（')[0],href:pageUrl('works/'+w.id)}]));
+---
+<Base title="人物关系图谱 · 漫威图鉴" description="查看人物关系的来龙去脉，沿着关键作品寻找任意两位角色之间的联系。">
+<div class="atlas container-wide">
+  <Explore active="graph"/>
+  <h1>人物关系图谱</h1>
+  <p>点击头像读关系，切换中心人物继续探索。选择第二个人可查最短关系路径。含剧情剧透。</p>
+  <div id="dataset" hidden data-people={JSON.stringify(people)} data-works={JSON.stringify(works)}></div>
+  <div class="tools">
+    <label>中心人物<select id="center">{people.map(p=><option value={p.id}>{p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
+    <label>查找联系<select id="target"><option value="">选择另一位人物</option>{people.map(p=><option value={p.id}>{p.label===p.name?p.name:p.label+' · '+p.name}</option>)}</select></label>
+    <button id="reset">重置</button>
+  </div>
+  <section id="pathway" hidden aria-live="polite"></section>
+  <div class="split">
+    <div class="surface">
+      <div class="head"><strong id="count"></strong><a id="profile">人物档案 ↗</a></div>
+      <div class="kinds" aria-label="筛选直接关系">
+        {['全部','伙伴盟友','亲密关系','对立冲突','师徒传承'].map(k=><button data-kind={k}>{k}</button>)}
+      </div>
+      <div id="orbit" aria-label="直接关系">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="23"/>
+          <g id="edges"></g>
+        </svg>
+        <div id="nodes"></div>
+      </div>
+      <p class="hint">高亮线表示当前关系 · 中心头像打开档案</p>
+    </div>
+    <aside class="info pad" aria-live="polite">
+      <span class="gold" id="direction"></span>
+      <h2 id="relation"></h2>
+      <p id="note"></p>
+      <div class="tools"><button id="refocus"></button><a id="other" class="gold">人物档案 ↗</a></div>
+      <div id="version" hidden></div>
+      <div id="sources"><h3>关联作品</h3><div id="films"></div></div>
+    </aside>
+  </div>
+  <a class="back" href={pageUrl('characters')}>浏览全部 {people.length} 位人物 ↗</a>
+  <noscript>启用 JavaScript 可查看人物关系图谱。</noscript>
+</div>
+</Base>
+<script>
+  import '../lib/relationships';
+</script>
+<style is:global>
+.atlas .tools label{font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+.atlas .tools select{width:clamp(210px,22vw,320px);height:46px;color:var(--ink)}
+.atlas .head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;gap:10px;border-bottom:1px solid var(--edge);font-size:15px}
+.atlas .head a{color:var(--gold);white-space:nowrap}
+.atlas .hint{font-size:13px;text-align:center;padding:8px 0 16px}
+#orbit{width:min(100%,590px);margin:auto;position:relative;aspect-ratio:1;container-type:inline-size;background:radial-gradient(ellipse,#34446070,transparent 68%)}
+#orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+#orbit circle{stroke:#52637b80;stroke-width:.2;stroke-dasharray:1 1.4}
+#orbit line{stroke:#687c97;stroke-width:.45}
+#orbit line.on{stroke:var(--gold);stroke-width:.8}
+#nodes .node{display:grid;justify-items:center;position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;width:23%;color:var(--ink);font-size:clamp(11px,3.5cqw,16px);font-weight:650;line-height:1.35}
+#nodes .node img{width:clamp(39px,14cqw,80px);aspect-ratio:1;object-fit:cover;object-position:center 27%;border-radius:50%;border:2px solid #67809c;box-shadow:0 0 0 4px #121924}
+#nodes .node span{margin-top:5px;background:#121924e6;border-radius:6px;padding:1px 3px}
+#nodes .node:is(:hover,[aria-pressed=true]){color:var(--gold)}
+#nodes .node:is(:hover,[aria-pressed=true]) img{border-color:var(--gold);box-shadow:0 0 18px #ffc37a66}
+#nodes a.node{top:50%;left:50%;font-size:clamp(12px,4cqw,19px)}
+#nodes a.node img{width:clamp(48px,18cqw,104px);border-color:white}
+#version{margin-top:22px;padding:15px;background:#1c2738;border-radius:10px;font-size:14px}
+#version p{font-size:14px;margin:6px 0}
+.atlas .kinds{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:14px 6px 0}
+.atlas .kinds button{padding:6px 10px;font-size:14px;border-radius:20px}
+.atlas .kinds [aria-pressed=true]{background:#362e25}
+@media(max-width:520px){.atlas .kinds button{padding:6px 5px;font-size:12px}.atlas .kinds{gap:4px}}
+#sources{border-top:1px solid var(--edge);margin-top:23px;padding-top:18px}
+#sources h3{font-size:16px;margin-bottom:10px}
+#films a{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:15px}
+#films img{width:34px;aspect-ratio:2/3;border-radius:4px;object-fit:cover}
+#pathway{margin-top:16px;padding:14px 18px;background:var(--glass);border-left:3px solid var(--gold);border-radius:8px}
+#pathway button{margin:6px 6px 0 0;font-size:14px;padding:6px 10px}
+#refocus{background:#f2cb8c;color:#191919;font-weight:650}
+@media(max-width:780px){
+ .atlas .tools label{width:100%;justify-content:space-between}
+ .atlas .tools select{width:calc(100% - 78px);min-width:0}
+ .atlas .head{padding:14px;font-size:14px}
+}
+</style>

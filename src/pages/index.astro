@@ -1,4 +1,5 @@
 ---
+import Explore from '../components/Explore.astro';
 import Base from '../layouts/Base.astro';
 import { workById, charById, sortedEras, posterUrl, portraitUrl, workBackdropUrl, pageUrl } from '../lib/data.mjs';
 const features = [
@@ -35,6 +36,7 @@ const people = ['victor-von-doom','sam-wilson','thor','loki','reed-richards','su
     </div>
   </section>
   <div class="shelves container-wide">
+    <div class="home-atlas"><Explore /></div>
     <section>
       <header><h2>复联 5 补课片单</h2><div class="tools">
         <button aria-label="上一组作品" data-step="-1">‹</button>
@@ -113,7 +115,8 @@ h1{font-size:clamp(76px,7.7vw,136px);line-height:1.18;letter-spacing:-.055em;mar
 .switches button:before{content:"";display:block;background:#ffffff55;height:4px;border-radius:4px}
 button[aria-pressed=true]:before{background:var(--gold)}
 .shelves section{margin-top:54px}
-.shelves section:first-child{margin-top:12px}
+.home-atlas{padding:16px 0 24px;border-bottom:1px solid var(--line)}
+.home-atlas + section{margin-top:24px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 h2{font-size:clamp(21px,2vw,32px);letter-spacing:-.025em;color:var(--ink)}
 header a,.rail p,.more a{color:var(--ink-soft);font-size:15px}
